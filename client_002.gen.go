@@ -17,6 +17,37 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApplyDatasetItemChangesWithBody Apply changes to dataset items
+//
+// Apply delta changes (add, edit, delete) to a dataset version with conflict detection.
+//
+// This endpoint:
+// - Creates a new version with the applied changes
+// - Validates that baseVersion matches the latest version (unless override=true)
+// - Returns 409 Conflict if baseVersion is stale and override is not set
+//
+// Use `override=true` query parameter to force version creation even with stale baseVersion.
+//
+// Set 'copy_from_dataset_id' and 'copy_from_version_id' together on the request body to read
+// carry-forward rows from the supplied (dataset, version) pair instead of the destination's
+// prior version. When the fields are null, carry-forward rows are read from the destination's
+// prior version.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/{id}/items/changes (the `ApplyDatasetItemChanges` operationId).
+func (c *Client) ApplyDatasetItemChangesWithBody(ctx context.Context, id openapi_types.UUID, params *ApplyDatasetItemChangesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyDatasetItemChangesRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApplyDatasetItemChanges Apply changes to dataset items
 //
 // Apply delta changes (add, edit, delete) to a dataset version with conflict detection.
@@ -7123,6 +7154,56 @@ func NewRunProjectTopicsRequest(server string, projectId openapi_types.UUID, par
 				}
 			}
 
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResetWorkspaceTopicsRequest constructs an http.Request for the ResetWorkspaceTopics method
+func NewResetWorkspaceTopicsRequest(server string, params *ResetWorkspaceTopicsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/internal/topics/reset")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
 		}
 
 		if encoded := queryValues.Encode(); encoded != "" {
@@ -19980,46 +20061,6 @@ func NewFindReportFailuresRequest(server string, params *FindReportFailuresParam
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewCreateReportFailureRequest calls the generic CreateReportFailure builder with application/json body
-func NewCreateReportFailureRequest(server string, body CreateReportFailureJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateReportFailureRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateReportFailureRequestWithBody constructs an http.Request for the CreateReportFailure method, with any body, and a specified content type
-func NewCreateReportFailureRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/report-failures")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }

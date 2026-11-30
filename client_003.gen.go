@@ -17,6 +17,46 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// NewCreateReportFailureRequest calls the generic CreateReportFailure builder with application/json body
+func NewCreateReportFailureRequest(server string, body CreateReportFailureJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateReportFailureRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateReportFailureRequestWithBody constructs an http.Request for the CreateReportFailure method, with any body, and a specified content type
+func NewCreateReportFailureRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/report-failures")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewFindRetentionRulesRequest constructs an http.Request for the FindRetentionRules method
 func NewFindRetentionRulesRequest(server string, params *FindRetentionRulesParams) (*http.Request, error) {
 	var err error
@@ -4807,6 +4847,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/internal/topics/projects/{projectId}/run (the `RunProjectTopics` operationId).
 	RunProjectTopicsWithResponse(ctx context.Context, projectId openapi_types.UUID, params *RunProjectTopicsParams, reqEditors ...RequestEditorFn) (*RunProjectTopicsResponse, error)
+
+	// ResetWorkspaceTopicsWithResponse Forget a workspace's topic lists
+	//
+	// Resets, as the project reset does, every project of the workspace that has a saved list, topics.storage.deleteBatchSize projects per transaction. A project with a run in flight keeps its list and is listed in the answer. The workspace is opted in to topics at stage build or later.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/internal/topics/reset (the `ResetWorkspaceTopics` operationId).
+	ResetWorkspaceTopicsWithResponse(ctx context.Context, params *ResetWorkspaceTopicsParams, reqEditors ...RequestEditorFn) (*ResetWorkspaceTopicsResponse, error)
 
 	// GetDatasetBiInfoWithResponse Get datasets information for BI events
 	//
@@ -9741,6 +9790,40 @@ func (r RunProjectTopicsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RunProjectTopicsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResetWorkspaceTopicsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ResetWorkspaceTopicsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResetWorkspaceTopicsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResetWorkspaceTopicsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResetWorkspaceTopicsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -19935,88 +20018,4 @@ type FindTokenUsageNamesResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r FindTokenUsageNamesResponse) GetJSON200() *TokenUsageNames {
 	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r FindTokenUsageNamesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r FindTokenUsageNamesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r FindTokenUsageNamesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r FindTokenUsageNamesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetRecentActivityResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RecentActivityPagePublic
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ErrorMessagePublic
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorMessagePublic
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetRecentActivityResponse) GetJSON200() *RecentActivityPagePublic {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r GetRecentActivityResponse) GetJSON400() *ErrorMessagePublic {
-	return r.JSON400
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetRecentActivityResponse) GetJSON500() *ErrorMessagePublic {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRecentActivityResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRecentActivityResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRecentActivityResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRecentActivityResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
 }

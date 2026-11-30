@@ -11013,6 +11013,11 @@ type RunProjectTopicsParams struct {
 	IgnoreBackfill *bool   `form:"ignore_backfill,omitempty" json:"ignore_backfill,omitempty"`
 }
 
+// ResetWorkspaceTopicsParams defines parameters for ResetWorkspaceTopics.
+type ResetWorkspaceTopicsParams struct {
+	WorkspaceId string `form:"workspace_id" json:"workspace_id"`
+}
+
 // GetBlueprintByEnvParams defines parameters for GetBlueprintByEnv.
 type GetBlueprintByEnvParams struct {
 	MaskId *openapi_types.UUID `form:"mask_id,omitempty" json:"mask_id,omitempty"`
@@ -12997,6 +13002,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/internal/topics/projects/{projectId}/run (the `RunProjectTopics` operationId).
 	RunProjectTopics(ctx context.Context, projectId openapi_types.UUID, params *RunProjectTopicsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResetWorkspaceTopics Forget a workspace's topic lists
+	//
+	// Resets, as the project reset does, every project of the workspace that has a saved list, topics.storage.deleteBatchSize projects per transaction. A project with a run in flight keeps its list and is listed in the answer. The workspace is opted in to topics at stage build or later.
+	//
+	// Corresponds with POST /v1/internal/topics/reset (the `ResetWorkspaceTopics` operationId).
+	ResetWorkspaceTopics(ctx context.Context, params *ResetWorkspaceTopicsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDatasetBiInfo Get datasets information for BI events
 	//
@@ -17353,6 +17365,23 @@ func (c *Client) RunProjectTopics(ctx context.Context, projectId openapi_types.U
 	return c.Client.Do(req)
 }
 
+// ResetWorkspaceTopics Forget a workspace's topic lists
+//
+// Resets, as the project reset does, every project of the workspace that has a saved list, topics.storage.deleteBatchSize projects per transaction. A project with a run in flight keeps its list and is listed in the answer. The workspace is opted in to topics at stage build or later.
+//
+// Corresponds with POST /v1/internal/topics/reset (the `ResetWorkspaceTopics` operationId).
+func (c *Client) ResetWorkspaceTopics(ctx context.Context, params *ResetWorkspaceTopicsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResetWorkspaceTopicsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetDatasetBiInfo Get datasets information for BI events
 //
 // Get datasets information for BI events per user per workspace.
@@ -19981,37 +20010,6 @@ func (c *Client) StartDatasetExport(ctx context.Context, id openapi_types.UUID, 
 // Corresponds with GET /v1/private/datasets/{id}/items (the `GetDatasetItems` operationId).
 func (c *Client) GetDatasetItems(ctx context.Context, id openapi_types.UUID, params *GetDatasetItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDatasetItemsRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApplyDatasetItemChangesWithBody Apply changes to dataset items
-//
-// Apply delta changes (add, edit, delete) to a dataset version with conflict detection.
-//
-// This endpoint:
-// - Creates a new version with the applied changes
-// - Validates that baseVersion matches the latest version (unless override=true)
-// - Returns 409 Conflict if baseVersion is stale and override is not set
-//
-// Use `override=true` query parameter to force version creation even with stale baseVersion.
-//
-// Set 'copy_from_dataset_id' and 'copy_from_version_id' together on the request body to read
-// carry-forward rows from the supplied (dataset, version) pair instead of the destination's
-// prior version. When the fields are null, carry-forward rows are read from the destination's
-// prior version.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/{id}/items/changes (the `ApplyDatasetItemChanges` operationId).
-func (c *Client) ApplyDatasetItemChangesWithBody(ctx context.Context, id openapi_types.UUID, params *ApplyDatasetItemChangesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyDatasetItemChangesRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}

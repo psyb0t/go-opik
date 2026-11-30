@@ -14,6 +14,90 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetBody returns the raw response body bytes
+func (r FindTokenUsageNamesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FindTokenUsageNamesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FindTokenUsageNamesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FindTokenUsageNamesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRecentActivityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RecentActivityPagePublic
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorMessagePublic
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorMessagePublic
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRecentActivityResponse) GetJSON200() *RecentActivityPagePublic {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetRecentActivityResponse) GetJSON400() *ErrorMessagePublic {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetRecentActivityResponse) GetJSON500() *ErrorMessagePublic {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRecentActivityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRecentActivityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRecentActivityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRecentActivityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type FindAlertsByProjectResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -5229,6 +5313,21 @@ func (c *ClientWithResponses) RunProjectTopicsWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseRunProjectTopicsResponse(rsp)
+}
+
+// ResetWorkspaceTopicsWithResponse Forget a workspace's topic lists
+//
+// Resets, as the project reset does, every project of the workspace that has a saved list, topics.storage.deleteBatchSize projects per transaction. A project with a run in flight keeps its list and is listed in the answer. The workspace is opted in to topics at stage build or later.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/internal/topics/reset (the `ResetWorkspaceTopics` operationId).
+func (c *ClientWithResponses) ResetWorkspaceTopicsWithResponse(ctx context.Context, params *ResetWorkspaceTopicsParams, reqEditors ...RequestEditorFn) (*ResetWorkspaceTopicsResponse, error) {
+	rsp, err := c.ResetWorkspaceTopics(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResetWorkspaceTopicsResponse(rsp)
 }
 
 // GetDatasetBiInfoWithResponse Get datasets information for BI events
@@ -12927,6 +13026,22 @@ func ParseRunProjectTopicsResponse(rsp *http.Response) (*RunProjectTopicsRespons
 	return response, nil
 }
 
+// ParseResetWorkspaceTopicsResponse parses an HTTP response from a ResetWorkspaceTopicsWithResponse call
+func ParseResetWorkspaceTopicsResponse(rsp *http.Response) (*ResetWorkspaceTopicsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResetWorkspaceTopicsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseGetDatasetBiInfoResponse parses an HTTP response from a GetDatasetBiInfoWithResponse call
 func ParseGetDatasetBiInfoResponse(rsp *http.Response) (*GetDatasetBiInfoResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19896,123 +20011,6 @@ func ParseRetrieveProjectResponse(rsp *http.Response) (*RetrieveProjectResponse,
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ErrorMessageDetailed
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectStatsResponse parses an HTTP response from a GetProjectStatsWithResponse call
-func ParseGetProjectStatsResponse(rsp *http.Response) (*GetProjectStatsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectStatsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProjectStatsSummary
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteProjectByIdResponse parses an HTTP response from a DeleteProjectByIdWithResponse call
-func ParseDeleteProjectByIdResponse(rsp *http.Response) (*DeleteProjectByIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteProjectByIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest ErrorMessage
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON409 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectByIdResponse parses an HTTP response from a GetProjectByIdWithResponse call
-func ParseGetProjectByIdResponse(rsp *http.Response) (*GetProjectByIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectByIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProjectPublic
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateProjectResponse parses an HTTP response from a UpdateProjectWithResponse call
-func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateProjectResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ErrorMessage
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorMessage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

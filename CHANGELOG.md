@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.1, 2026-11-30
+
+- Added `ResetWorkspaceTopics` and `ResetWorkspaceTopicsWithResponse` to `Client` and `ClientWithResponses`. They call `POST /v1/internal/topics/reset` to forget the topic lists of every project in a workspace. A project with a run in flight keeps its list and is listed in the answer.
+- Added `ResetWorkspaceTopicsParams` (required `WorkspaceId`), `ResetWorkspaceTopicsResponse`, `NewResetWorkspaceTopicsRequest` and `ParseResetWorkspaceTopicsResponse`.
+- Migration: `ResetWorkspaceTopics` is also on `ClientInterface`, and `ResetWorkspaceTopicsWithResponse` is on `ClientWithResponsesInterface`. Code that implements either interface itself, for example a mock, must add them.
+- Some generated code moved between `client_001.gen.go` to `client_005.gen.go`. No other exported names changed.
+
 ## v0.8.0, 2026-11-27
 
 - Added `RunProjectTopicsNight` and `RunProjectTopicsNightWithResponse` to `Client` and `ClientWithResponses`. They call `POST /v1/internal/topics/projects/{projectId}/night` to queue a project's nightly topics update now and return its run id.

@@ -651,6 +651,168 @@ func (e AttemptStatus) Valid() bool {
 	}
 }
 
+// Defines values for AutomationFilterOperator.
+const (
+	AutomationFilterOperatorContains         AutomationFilterOperator = "contains"
+	AutomationFilterOperatorEmpty            AutomationFilterOperator = "!="
+	AutomationFilterOperatorEndsWith         AutomationFilterOperator = "ends_with"
+	AutomationFilterOperatorEqual            AutomationFilterOperator = "="
+	AutomationFilterOperatorGreaterThan      AutomationFilterOperator = ">"
+	AutomationFilterOperatorGreaterThanEqual AutomationFilterOperator = ">="
+	AutomationFilterOperatorIn               AutomationFilterOperator = "in"
+	AutomationFilterOperatorIsEmpty          AutomationFilterOperator = "is_empty"
+	AutomationFilterOperatorIsNotEmpty       AutomationFilterOperator = "is_not_empty"
+	AutomationFilterOperatorLessThan         AutomationFilterOperator = "<"
+	AutomationFilterOperatorLessThanEqual    AutomationFilterOperator = "<="
+	AutomationFilterOperatorNotContains      AutomationFilterOperator = "not_contains"
+	AutomationFilterOperatorNotIn            AutomationFilterOperator = "not_in"
+	AutomationFilterOperatorStartsWith       AutomationFilterOperator = "starts_with"
+)
+
+// Valid indicates whether the value is a known member of the AutomationFilterOperator enum.
+func (e AutomationFilterOperator) Valid() bool {
+	switch e {
+	case AutomationFilterOperatorContains:
+		return true
+	case AutomationFilterOperatorEmpty:
+		return true
+	case AutomationFilterOperatorEndsWith:
+		return true
+	case AutomationFilterOperatorEqual:
+		return true
+	case AutomationFilterOperatorGreaterThan:
+		return true
+	case AutomationFilterOperatorGreaterThanEqual:
+		return true
+	case AutomationFilterOperatorIn:
+		return true
+	case AutomationFilterOperatorIsEmpty:
+		return true
+	case AutomationFilterOperatorIsNotEmpty:
+		return true
+	case AutomationFilterOperatorLessThan:
+		return true
+	case AutomationFilterOperatorLessThanEqual:
+		return true
+	case AutomationFilterOperatorNotContains:
+		return true
+	case AutomationFilterOperatorNotIn:
+		return true
+	case AutomationFilterOperatorStartsWith:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutomationFilterPublicOperator.
+const (
+	AutomationFilterPublicOperatorContains         AutomationFilterPublicOperator = "contains"
+	AutomationFilterPublicOperatorEmpty            AutomationFilterPublicOperator = "!="
+	AutomationFilterPublicOperatorEndsWith         AutomationFilterPublicOperator = "ends_with"
+	AutomationFilterPublicOperatorEqual            AutomationFilterPublicOperator = "="
+	AutomationFilterPublicOperatorGreaterThan      AutomationFilterPublicOperator = ">"
+	AutomationFilterPublicOperatorGreaterThanEqual AutomationFilterPublicOperator = ">="
+	AutomationFilterPublicOperatorIn               AutomationFilterPublicOperator = "in"
+	AutomationFilterPublicOperatorIsEmpty          AutomationFilterPublicOperator = "is_empty"
+	AutomationFilterPublicOperatorIsNotEmpty       AutomationFilterPublicOperator = "is_not_empty"
+	AutomationFilterPublicOperatorLessThan         AutomationFilterPublicOperator = "<"
+	AutomationFilterPublicOperatorLessThanEqual    AutomationFilterPublicOperator = "<="
+	AutomationFilterPublicOperatorNotContains      AutomationFilterPublicOperator = "not_contains"
+	AutomationFilterPublicOperatorNotIn            AutomationFilterPublicOperator = "not_in"
+	AutomationFilterPublicOperatorStartsWith       AutomationFilterPublicOperator = "starts_with"
+)
+
+// Valid indicates whether the value is a known member of the AutomationFilterPublicOperator enum.
+func (e AutomationFilterPublicOperator) Valid() bool {
+	switch e {
+	case AutomationFilterPublicOperatorContains:
+		return true
+	case AutomationFilterPublicOperatorEmpty:
+		return true
+	case AutomationFilterPublicOperatorEndsWith:
+		return true
+	case AutomationFilterPublicOperatorEqual:
+		return true
+	case AutomationFilterPublicOperatorGreaterThan:
+		return true
+	case AutomationFilterPublicOperatorGreaterThanEqual:
+		return true
+	case AutomationFilterPublicOperatorIn:
+		return true
+	case AutomationFilterPublicOperatorIsEmpty:
+		return true
+	case AutomationFilterPublicOperatorIsNotEmpty:
+		return true
+	case AutomationFilterPublicOperatorLessThan:
+		return true
+	case AutomationFilterPublicOperatorLessThanEqual:
+		return true
+	case AutomationFilterPublicOperatorNotContains:
+		return true
+	case AutomationFilterPublicOperatorNotIn:
+		return true
+	case AutomationFilterPublicOperatorStartsWith:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AutomationFilterWriteOperator.
+const (
+	AutomationFilterWriteOperatorContains         AutomationFilterWriteOperator = "contains"
+	AutomationFilterWriteOperatorEmpty            AutomationFilterWriteOperator = "!="
+	AutomationFilterWriteOperatorEndsWith         AutomationFilterWriteOperator = "ends_with"
+	AutomationFilterWriteOperatorEqual            AutomationFilterWriteOperator = "="
+	AutomationFilterWriteOperatorGreaterThan      AutomationFilterWriteOperator = ">"
+	AutomationFilterWriteOperatorGreaterThanEqual AutomationFilterWriteOperator = ">="
+	AutomationFilterWriteOperatorIn               AutomationFilterWriteOperator = "in"
+	AutomationFilterWriteOperatorIsEmpty          AutomationFilterWriteOperator = "is_empty"
+	AutomationFilterWriteOperatorIsNotEmpty       AutomationFilterWriteOperator = "is_not_empty"
+	AutomationFilterWriteOperatorLessThan         AutomationFilterWriteOperator = "<"
+	AutomationFilterWriteOperatorLessThanEqual    AutomationFilterWriteOperator = "<="
+	AutomationFilterWriteOperatorNotContains      AutomationFilterWriteOperator = "not_contains"
+	AutomationFilterWriteOperatorNotIn            AutomationFilterWriteOperator = "not_in"
+	AutomationFilterWriteOperatorStartsWith       AutomationFilterWriteOperator = "starts_with"
+)
+
+// Valid indicates whether the value is a known member of the AutomationFilterWriteOperator enum.
+func (e AutomationFilterWriteOperator) Valid() bool {
+	switch e {
+	case AutomationFilterWriteOperatorContains:
+		return true
+	case AutomationFilterWriteOperatorEmpty:
+		return true
+	case AutomationFilterWriteOperatorEndsWith:
+		return true
+	case AutomationFilterWriteOperatorEqual:
+		return true
+	case AutomationFilterWriteOperatorGreaterThan:
+		return true
+	case AutomationFilterWriteOperatorGreaterThanEqual:
+		return true
+	case AutomationFilterWriteOperatorIn:
+		return true
+	case AutomationFilterWriteOperatorIsEmpty:
+		return true
+	case AutomationFilterWriteOperatorIsNotEmpty:
+		return true
+	case AutomationFilterWriteOperatorLessThan:
+		return true
+	case AutomationFilterWriteOperatorLessThanEqual:
+		return true
+	case AutomationFilterWriteOperatorNotContains:
+		return true
+	case AutomationFilterWriteOperatorNotIn:
+		return true
+	case AutomationFilterWriteOperatorStartsWith:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AutomationRuleEvaluatorObjectObjectPublicAction.
 const (
 	AutomationRuleEvaluatorObjectObjectPublicActionAnnotationQueueRouter AutomationRuleEvaluatorObjectObjectPublicAction = "annotation_queue_router"
@@ -2679,6 +2841,99 @@ func (e OllieReportStatus) Valid() bool {
 	}
 }
 
+// Defines values for OnlineScoringStatusReason.
+const (
+	OnlineScoringStatusReasonAuthentication      OnlineScoringStatusReason = "authentication"
+	OnlineScoringStatusReasonNoScore             OnlineScoringStatusReason = "no_score"
+	OnlineScoringStatusReasonNotConfigured       OnlineScoringStatusReason = "not_configured"
+	OnlineScoringStatusReasonNotFound            OnlineScoringStatusReason = "not_found"
+	OnlineScoringStatusReasonOther               OnlineScoringStatusReason = "other"
+	OnlineScoringStatusReasonRateLimited         OnlineScoringStatusReason = "rate_limited"
+	OnlineScoringStatusReasonRefused             OnlineScoringStatusReason = "refused"
+	OnlineScoringStatusReasonRejected            OnlineScoringStatusReason = "rejected"
+	OnlineScoringStatusReasonServerError         OnlineScoringStatusReason = "server_error"
+	OnlineScoringStatusReasonTimeout             OnlineScoringStatusReason = "timeout"
+	OnlineScoringStatusReasonUnreachable         OnlineScoringStatusReason = "unreachable"
+	OnlineScoringStatusReasonUnresolvedArguments OnlineScoringStatusReason = "unresolved_arguments"
+)
+
+// Valid indicates whether the value is a known member of the OnlineScoringStatusReason enum.
+func (e OnlineScoringStatusReason) Valid() bool {
+	switch e {
+	case OnlineScoringStatusReasonAuthentication:
+		return true
+	case OnlineScoringStatusReasonNoScore:
+		return true
+	case OnlineScoringStatusReasonNotConfigured:
+		return true
+	case OnlineScoringStatusReasonNotFound:
+		return true
+	case OnlineScoringStatusReasonOther:
+		return true
+	case OnlineScoringStatusReasonRateLimited:
+		return true
+	case OnlineScoringStatusReasonRefused:
+		return true
+	case OnlineScoringStatusReasonRejected:
+		return true
+	case OnlineScoringStatusReasonServerError:
+		return true
+	case OnlineScoringStatusReasonTimeout:
+		return true
+	case OnlineScoringStatusReasonUnreachable:
+		return true
+	case OnlineScoringStatusReasonUnresolvedArguments:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnlineScoringStatusState.
+const (
+	OnlineScoringStatusStateFailed   OnlineScoringStatusState = "failed"
+	OnlineScoringStatusStateRetrying OnlineScoringStatusState = "retrying"
+	OnlineScoringStatusStateSkipped  OnlineScoringStatusState = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the OnlineScoringStatusState enum.
+func (e OnlineScoringStatusState) Valid() bool {
+	switch e {
+	case OnlineScoringStatusStateFailed:
+		return true
+	case OnlineScoringStatusStateRetrying:
+		return true
+	case OnlineScoringStatusStateSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OpenRouterRegionResponseRegion.
+const (
+	OpenRouterRegionResponseRegionEu      OpenRouterRegionResponseRegion = "eu"
+	OpenRouterRegionResponseRegionGlobal  OpenRouterRegionResponseRegion = "global"
+	OpenRouterRegionResponseRegionUnknown OpenRouterRegionResponseRegion = "unknown"
+	OpenRouterRegionResponseRegionUs      OpenRouterRegionResponseRegion = "us"
+)
+
+// Valid indicates whether the value is a known member of the OpenRouterRegionResponseRegion enum.
+func (e OpenRouterRegionResponseRegion) Valid() bool {
+	switch e {
+	case OpenRouterRegionResponseRegionEu:
+		return true
+	case OpenRouterRegionResponseRegionGlobal:
+		return true
+	case OpenRouterRegionResponseRegionUnknown:
+		return true
+	case OpenRouterRegionResponseRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OptimizationUpdateStatus.
 const (
 	OptimizationUpdateStatusCancelled   OptimizationUpdateStatus = "cancelled"
@@ -3600,69 +3855,6 @@ func (e RetentionRuleWriteRetention) Valid() bool {
 	}
 }
 
-// Defines values for ScoreConditionOperator.
-const (
-	ScoreConditionOperatorEqual       ScoreConditionOperator = "="
-	ScoreConditionOperatorGreaterThan ScoreConditionOperator = ">"
-	ScoreConditionOperatorLessThan    ScoreConditionOperator = "<"
-)
-
-// Valid indicates whether the value is a known member of the ScoreConditionOperator enum.
-func (e ScoreConditionOperator) Valid() bool {
-	switch e {
-	case ScoreConditionOperatorEqual:
-		return true
-	case ScoreConditionOperatorGreaterThan:
-		return true
-	case ScoreConditionOperatorLessThan:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ScoreConditionPublicOperator.
-const (
-	ScoreConditionPublicOperatorEqual       ScoreConditionPublicOperator = "="
-	ScoreConditionPublicOperatorGreaterThan ScoreConditionPublicOperator = ">"
-	ScoreConditionPublicOperatorLessThan    ScoreConditionPublicOperator = "<"
-)
-
-// Valid indicates whether the value is a known member of the ScoreConditionPublicOperator enum.
-func (e ScoreConditionPublicOperator) Valid() bool {
-	switch e {
-	case ScoreConditionPublicOperatorEqual:
-		return true
-	case ScoreConditionPublicOperatorGreaterThan:
-		return true
-	case ScoreConditionPublicOperatorLessThan:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ScoreConditionWriteOperator.
-const (
-	ScoreConditionWriteOperatorEqual       ScoreConditionWriteOperator = "="
-	ScoreConditionWriteOperatorGreaterThan ScoreConditionWriteOperator = ">"
-	ScoreConditionWriteOperatorLessThan    ScoreConditionWriteOperator = "<"
-)
-
-// Valid indicates whether the value is a known member of the ScoreConditionWriteOperator enum.
-func (e ScoreConditionWriteOperator) Valid() bool {
-	switch e {
-	case ScoreConditionWriteOperatorEqual:
-		return true
-	case ScoreConditionWriteOperatorGreaterThan:
-		return true
-	case ScoreConditionWriteOperatorLessThan:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for SpanFilterOperator.
 const (
 	SpanFilterOperatorContains         SpanFilterOperator = "contains"
@@ -4545,6 +4737,30 @@ func (e TraceWriteSource) Valid() bool {
 	case TraceWriteSourcePlayground:
 		return true
 	case TraceWriteSourceSdk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnavailableDecisionModelRegion.
+const (
+	UnavailableDecisionModelRegionEu      UnavailableDecisionModelRegion = "eu"
+	UnavailableDecisionModelRegionGlobal  UnavailableDecisionModelRegion = "global"
+	UnavailableDecisionModelRegionUnknown UnavailableDecisionModelRegion = "unknown"
+	UnavailableDecisionModelRegionUs      UnavailableDecisionModelRegion = "us"
+)
+
+// Valid indicates whether the value is a known member of the UnavailableDecisionModelRegion enum.
+func (e UnavailableDecisionModelRegion) Valid() bool {
+	switch e {
+	case UnavailableDecisionModelRegionEu:
+		return true
+	case UnavailableDecisionModelRegionGlobal:
+		return true
+	case UnavailableDecisionModelRegionUnknown:
+		return true
+	case UnavailableDecisionModelRegionUs:
 		return true
 	default:
 		return false
@@ -5777,26 +5993,32 @@ type AnnotationQueueAnnotatorViewWrite struct {
 // AnnotationQueueAutomation defines model for AnnotationQueueAutomation.
 type AnnotationQueueAutomation struct {
 	// ClearMaxItemsInQueue When true, removes the item ceiling so automation adds without bound
-	ClearMaxItemsInQueue *bool       `json:"clear_max_items_in_queue,omitempty"`
-	Conditions           *Conditions `json:"conditions,omitempty"`
-	Enabled              *bool       `json:"enabled,omitempty"`
-	MaxItemsInQueue      *int32      `json:"max_items_in_queue,omitempty"`
+	ClearMaxItemsInQueue *bool `json:"clear_max_items_in_queue,omitempty"`
+	Enabled              *bool `json:"enabled,omitempty"`
+
+	// FilterGroups Items matching every filter of any one group are added. Filters are those of the traces and threads endpoints
+	FilterGroups    *[][]AutomationFilter `json:"filter_groups,omitempty"`
+	MaxItemsInQueue *int32                `json:"max_items_in_queue,omitempty"`
 }
 
 // AnnotationQueueAutomationPublic defines model for AnnotationQueueAutomation_Public.
 type AnnotationQueueAutomationPublic struct {
-	Conditions      *ConditionsPublic `json:"conditions,omitempty"`
-	Enabled         *bool             `json:"enabled,omitempty"`
-	MaxItemsInQueue *int32            `json:"max_items_in_queue,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// FilterGroups Items matching every filter of any one group are added. Filters are those of the traces and threads endpoints
+	FilterGroups    *[][]AutomationFilterPublic `json:"filter_groups,omitempty"`
+	MaxItemsInQueue *int32                      `json:"max_items_in_queue,omitempty"`
 }
 
 // AnnotationQueueAutomationWrite defines model for AnnotationQueueAutomation_Write.
 type AnnotationQueueAutomationWrite struct {
 	// ClearMaxItemsInQueue When true, removes the item ceiling so automation adds without bound
-	ClearMaxItemsInQueue *bool            `json:"clear_max_items_in_queue,omitempty"`
-	Conditions           *ConditionsWrite `json:"conditions,omitempty"`
-	Enabled              *bool            `json:"enabled,omitempty"`
-	MaxItemsInQueue      *int32           `json:"max_items_in_queue,omitempty"`
+	ClearMaxItemsInQueue *bool `json:"clear_max_items_in_queue,omitempty"`
+	Enabled              *bool `json:"enabled,omitempty"`
+
+	// FilterGroups Items matching every filter of any one group are added. Filters are those of the traces and threads endpoints
+	FilterGroups    *[][]AutomationFilterWrite `json:"filter_groups,omitempty"`
+	MaxItemsInQueue *int32                     `json:"max_items_in_queue,omitempty"`
 }
 
 // AnnotationQueueBatchWrite Batch of annotation queues to create
@@ -6032,6 +6254,42 @@ type AuthorizeContext struct {
 	CsrfToken     *string          `json:"csrf_token,omitempty"`
 	Workspaces    *[]WorkspaceInfo `json:"workspaces,omitempty"`
 }
+
+// AutomationFilter Items matching every filter of any one group are added. Filters are those of the traces and threads endpoints
+type AutomationFilter struct {
+	// Field A trace field for trace queues, a thread field for thread queues, as accepted by the traces and threads filters
+	Field    string                   `json:"field"`
+	Key      *string                  `json:"key,omitempty"`
+	Operator AutomationFilterOperator `json:"operator"`
+	Value    *string                  `json:"value,omitempty"`
+}
+
+// AutomationFilterOperator defines model for AutomationFilter.Operator.
+type AutomationFilterOperator string
+
+// AutomationFilterPublic Items matching every filter of any one group are added. Filters are those of the traces and threads endpoints
+type AutomationFilterPublic struct {
+	// Field A trace field for trace queues, a thread field for thread queues, as accepted by the traces and threads filters
+	Field    string                         `json:"field"`
+	Key      *string                        `json:"key,omitempty"`
+	Operator AutomationFilterPublicOperator `json:"operator"`
+	Value    *string                        `json:"value,omitempty"`
+}
+
+// AutomationFilterPublicOperator defines model for AutomationFilterPublic.Operator.
+type AutomationFilterPublicOperator string
+
+// AutomationFilterWrite Items matching every filter of any one group are added. Filters are those of the traces and threads endpoints
+type AutomationFilterWrite struct {
+	// Field A trace field for trace queues, a thread field for thread queues, as accepted by the traces and threads filters
+	Field    string                        `json:"field"`
+	Key      *string                       `json:"key,omitempty"`
+	Operator AutomationFilterWriteOperator `json:"operator"`
+	Value    *string                       `json:"value,omitempty"`
+}
+
+// AutomationFilterWriteOperator defines model for AutomationFilterWrite.Operator.
+type AutomationFilterWriteOperator string
 
 // AutomationRuleEvaluatorObjectObjectPublic defines model for AutomationRuleEvaluatorObjectObject_Public.
 type AutomationRuleEvaluatorObjectObjectPublic struct {
@@ -6478,36 +6736,6 @@ type CompleteMultipartUploadRequestEntityType string
 // CompletionTokensDetails defines model for CompletionTokensDetails.
 type CompletionTokensDetails struct {
 	ReasoningTokens *int32 `json:"reasoningTokens,omitempty"`
-}
-
-// ConditionGroup defines model for ConditionGroup.
-type ConditionGroup struct {
-	Conditions []ScoreCondition `json:"conditions"`
-}
-
-// ConditionGroupPublic defines model for ConditionGroup_Public.
-type ConditionGroupPublic struct {
-	Conditions []ScoreConditionPublic `json:"conditions"`
-}
-
-// ConditionGroupWrite defines model for ConditionGroup_Write.
-type ConditionGroupWrite struct {
-	Conditions []ScoreConditionWrite `json:"conditions"`
-}
-
-// Conditions defines model for Conditions.
-type Conditions struct {
-	Groups []ConditionGroup `json:"groups"`
-}
-
-// ConditionsPublic defines model for Conditions_Public.
-type ConditionsPublic struct {
-	Groups []ConditionGroupPublic `json:"groups"`
-}
-
-// ConditionsWrite defines model for Conditions_Write.
-type ConditionsWrite struct {
-	Groups []ConditionGroupWrite `json:"groups"`
 }
 
 // ConsentRequest defines model for ConsentRequest.
@@ -8724,6 +8952,45 @@ type OllieReportPage struct {
 	Total   *int64         `json:"total,omitempty"`
 }
 
+// OnlineScoringStatus defines model for OnlineScoringStatus.
+type OnlineScoringStatus struct {
+	// Attempt The failed delivery while retrying; 0 otherwise
+	Attempt *int32 `json:"attempt,omitempty"`
+
+	// MaxAttempts Deliveries before giving up while retrying; 0 otherwise
+	MaxAttempts *int32                     `json:"max_attempts,omitempty"`
+	Reason      *OnlineScoringStatusReason `json:"reason,omitempty"`
+	RuleId      *openapi_types.UUID        `json:"rule_id,omitempty"`
+	State       *OnlineScoringStatusState  `json:"state,omitempty"`
+
+	// SuiteAssertion Set for a test suite's assertion judge, whose rule id is not stable
+	SuiteAssertion *bool      `json:"suite_assertion,omitempty"`
+	UpdatedAt      *time.Time `json:"updated_at,omitempty"`
+}
+
+// OnlineScoringStatusReason defines model for OnlineScoringStatus.Reason.
+type OnlineScoringStatusReason string
+
+// OnlineScoringStatusState defines model for OnlineScoringStatus.State.
+type OnlineScoringStatusState string
+
+// OnlineScoringStatusList defines model for OnlineScoringStatusList.
+type OnlineScoringStatusList struct {
+	Content *[]OnlineScoringStatus `json:"content,omitempty"`
+}
+
+// OpenRouterRegionResponse defines model for OpenRouterRegionResponse.
+type OpenRouterRegionResponse struct {
+	// Region Where the workspace's OpenRouter requests go: the host of its OpenRouter provider's base_url, or of the server's default OpenRouter URL when it has none. unknown for a host other than openrouter.ai, eu.openrouter.ai or us.openrouter.ai
+	Region *OpenRouterRegionResponseRegion `json:"region,omitempty"`
+
+	// UnavailableDecisionModels Decision models the server refuses for this workspace, each with the region that doesn't serve it: the server's decisions URL region or the workspace's region
+	UnavailableDecisionModels *[]UnavailableDecisionModel `json:"unavailable_decision_models,omitempty"`
+}
+
+// OpenRouterRegionResponseRegion Where the workspace's OpenRouter requests go: the host of its OpenRouter provider's base_url, or of the server's default OpenRouter URL when it has none. unknown for a host other than openrouter.ai, eu.openrouter.ai or us.openrouter.ai
+type OpenRouterRegionResponseRegion string
+
 // OptimizationPagePublic defines model for OptimizationPage_Public.
 type OptimizationPagePublic struct {
 	Content    *[]OptimizationPublic `json:"content,omitempty"`
@@ -9688,36 +9955,6 @@ type ScopedAnalyticsQueryRequest struct {
 	Query string `json:"query"`
 }
 
-// ScoreCondition defines model for ScoreCondition.
-type ScoreCondition struct {
-	Operator  ScoreConditionOperator `json:"operator"`
-	ScoreName string                 `json:"score_name"`
-	Value     float64                `json:"value"`
-}
-
-// ScoreConditionOperator defines model for ScoreCondition.Operator.
-type ScoreConditionOperator string
-
-// ScoreConditionPublic defines model for ScoreCondition_Public.
-type ScoreConditionPublic struct {
-	Operator  ScoreConditionPublicOperator `json:"operator"`
-	ScoreName string                       `json:"score_name"`
-	Value     float64                      `json:"value"`
-}
-
-// ScoreConditionPublicOperator defines model for ScoreConditionPublic.Operator.
-type ScoreConditionPublicOperator string
-
-// ScoreConditionWrite defines model for ScoreCondition_Write.
-type ScoreConditionWrite struct {
-	Operator  ScoreConditionWriteOperator `json:"operator"`
-	ScoreName string                      `json:"score_name"`
-	Value     float64                     `json:"value"`
-}
-
-// ScoreConditionWriteOperator defines model for ScoreConditionWrite.Operator.
-type ScoreConditionWriteOperator string
-
 // ScoreName defines model for ScoreName.
 type ScoreName struct {
 	Name *string `json:"name,omitempty"`
@@ -10512,6 +10749,15 @@ type TraceWrite struct {
 // TraceWriteSource defines model for TraceWrite.Source.
 type TraceWriteSource string
 
+// UnavailableDecisionModel Decision models the server refuses for this workspace, each with the region that doesn't serve it: the server's decisions URL region or the workspace's region
+type UnavailableDecisionModel struct {
+	Model  *string                         `json:"model,omitempty"`
+	Region *UnavailableDecisionModelRegion `json:"region,omitempty"`
+}
+
+// UnavailableDecisionModelRegion defines model for UnavailableDecisionModel.Region.
+type UnavailableDecisionModelRegion string
+
 // Usage defines model for Usage.
 type Usage struct {
 	CompletionTokens        *int32                   `json:"completionTokens,omitempty"`
@@ -11155,7 +11401,8 @@ type GetEvaluatorByIdParams struct {
 
 // GetEvaluatorLogsByIdParams defines parameters for GetEvaluatorLogsById.
 type GetEvaluatorLogsByIdParams struct {
-	Size *int32 `form:"size,omitempty" json:"size,omitempty"`
+	Size    *int32              `form:"size,omitempty" json:"size,omitempty"`
+	TraceId *openapi_types.UUID `form:"trace_id,omitempty" json:"trace_id,omitempty"`
 }
 
 // FindDashboardsParams defines parameters for FindDashboards.
@@ -13700,6 +13947,13 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/private/automations/evaluators/delete (the `DeleteAutomationRuleEvaluatorBatch` operationId).
 	DeleteAutomationRuleEvaluatorBatch(ctx context.Context, params *DeleteAutomationRuleEvaluatorBatchParams, body DeleteAutomationRuleEvaluatorBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetOnlineScoringStatuses Get why rules have not scored a trace
+	//
+	// Get, per rule, why an experiment trace has no score from it yet: retrying, failed or skipped. A rule with no entry has scored the trace or not reported on it
+	//
+	// Corresponds with GET /v1/private/automations/evaluators/traces/{trace_id}/scoring-statuses (the `GetOnlineScoringStatuses` operationId).
+	GetOnlineScoringStatuses(ctx context.Context, traceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetEvaluatorById Get automation rule evaluator by id
 	//
 	// Get automation rule by id.
@@ -14994,6 +15248,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/private/llm-provider-key/delete (the `DeleteLlmProviderApiKeysBatch` operationId).
 	DeleteLlmProviderApiKeysBatch(ctx context.Context, body DeleteLlmProviderApiKeysBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOpenRouterRegion Get the workspace's OpenRouter region
+	//
+	// Get the OpenRouter region the workspace's OpenRouter requests go to, from its OpenRouter provider's base_url or the server's default OpenRouter URL
+	//
+	// Corresponds with GET /v1/private/llm-provider-key/openrouter/region (the `GetOpenRouterRegion` operationId).
+	GetOpenRouterRegion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLlmProviderApiKeyById Get LLM Provider's ApiKey by id
 	//
@@ -18972,6 +19233,23 @@ func (c *Client) DeleteAutomationRuleEvaluatorBatch(ctx context.Context, params 
 	return c.Client.Do(req)
 }
 
+// GetOnlineScoringStatuses Get why rules have not scored a trace
+//
+// Get, per rule, why an experiment trace has no score from it yet: retrying, failed or skipped. A rule with no entry has scored the trace or not reported on it
+//
+// Corresponds with GET /v1/private/automations/evaluators/traces/{trace_id}/scoring-statuses (the `GetOnlineScoringStatuses` operationId).
+func (c *Client) GetOnlineScoringStatuses(ctx context.Context, traceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOnlineScoringStatusesRequest(c.Server, traceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetEvaluatorById Get automation rule evaluator by id
 //
 // Get automation rule by id.
@@ -19728,288 +20006,6 @@ func (c *Client) StreamDatasetItems(ctx context.Context, body StreamDatasetItems
 // Corresponds with GET /v1/private/datasets/items/{itemId} (the `GetDatasetItemById` operationId).
 func (c *Client) GetDatasetItemById(ctx context.Context, itemId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDatasetItemByIdRequest(c.Server, itemId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchDatasetItemWithBody Partially update dataset item by id
-//
-// Partially update dataset item by id. Only provided fields will be updated.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/private/datasets/items/{itemId} (the `PatchDatasetItem` operationId).
-func (c *Client) PatchDatasetItemWithBody(ctx context.Context, itemId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDatasetItemRequestWithBody(c.Server, itemId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchDatasetItem Partially update dataset item by id
-//
-// Partially update dataset item by id. Only provided fields will be updated.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/private/datasets/items/{itemId} (the `PatchDatasetItem` operationId).
-func (c *Client) PatchDatasetItem(ctx context.Context, itemId openapi_types.UUID, body PatchDatasetItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDatasetItemRequest(c.Server, itemId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetByIdentifierWithBody Get dataset by name
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/retrieve (the `GetDatasetByIdentifier` operationId).
-func (c *Client) GetDatasetByIdentifierWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetByIdentifierRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetByIdentifier Get dataset by name
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/retrieve (the `GetDatasetByIdentifier` operationId).
-func (c *Client) GetDatasetByIdentifier(ctx context.Context, body GetDatasetByIdentifierJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetByIdentifierRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetItemsFromSpansWithBody Create dataset items from spans
-//
-// Create dataset items from spans with enriched metadata.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/{dataset_id}/items/from-spans (the `CreateDatasetItemsFromSpans` operationId).
-func (c *Client) CreateDatasetItemsFromSpansWithBody(ctx context.Context, datasetId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetItemsFromSpansRequestWithBody(c.Server, datasetId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetItemsFromSpans Create dataset items from spans
-//
-// Create dataset items from spans with enriched metadata.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/{dataset_id}/items/from-spans (the `CreateDatasetItemsFromSpans` operationId).
-func (c *Client) CreateDatasetItemsFromSpans(ctx context.Context, datasetId openapi_types.UUID, body CreateDatasetItemsFromSpansJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetItemsFromSpansRequest(c.Server, datasetId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetItemsFromTracesWithBody Create dataset items from traces
-//
-// Create dataset items from traces with enriched metadata.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/{dataset_id}/items/from-traces (the `CreateDatasetItemsFromTraces` operationId).
-func (c *Client) CreateDatasetItemsFromTracesWithBody(ctx context.Context, datasetId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetItemsFromTracesRequestWithBody(c.Server, datasetId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetItemsFromTraces Create dataset items from traces
-//
-// Create dataset items from traces with enriched metadata.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/{dataset_id}/items/from-traces (the `CreateDatasetItemsFromTraces` operationId).
-func (c *Client) CreateDatasetItemsFromTraces(ctx context.Context, datasetId openapi_types.UUID, body CreateDatasetItemsFromTracesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetItemsFromTracesRequest(c.Server, datasetId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDataset Delete dataset by id
-//
-// Corresponds with DELETE /v1/private/datasets/{id} (the `DeleteDataset` operationId).
-func (c *Client) DeleteDataset(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetById Get dataset by id
-//
-// Corresponds with GET /v1/private/datasets/{id} (the `GetDatasetById` operationId).
-func (c *Client) GetDatasetById(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetByIdRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateDatasetWithBody Update dataset by id
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v1/private/datasets/{id} (the `UpdateDataset` operationId).
-func (c *Client) UpdateDatasetWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDatasetRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateDataset Update dataset by id
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v1/private/datasets/{id} (the `UpdateDataset` operationId).
-func (c *Client) UpdateDataset(ctx context.Context, id openapi_types.UUID, body UpdateDatasetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDatasetRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ExpandDatasetWithBody Expand dataset with synthetic samples
-//
-// Generate synthetic dataset samples using LLM based on existing data patterns.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/{id}/expansions (the `ExpandDataset` operationId).
-func (c *Client) ExpandDatasetWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewExpandDatasetRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ExpandDataset Expand dataset with synthetic samples
-//
-// Generate synthetic dataset samples using LLM based on existing data patterns.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/{id}/expansions (the `ExpandDataset` operationId).
-func (c *Client) ExpandDataset(ctx context.Context, id openapi_types.UUID, body ExpandDatasetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewExpandDatasetRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StartDatasetExport Start dataset CSV export
-//
-// Initiates an asynchronous CSV export job for the dataset. Returns immediately with job details for polling.
-//
-// Corresponds with POST /v1/private/datasets/{id}/export (the `StartDatasetExport` operationId).
-func (c *Client) StartDatasetExport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStartDatasetExportRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetItems Get dataset items
-//
-// Corresponds with GET /v1/private/datasets/{id}/items (the `GetDatasetItems` operationId).
-func (c *Client) GetDatasetItems(ctx context.Context, id openapi_types.UUID, params *GetDatasetItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetItemsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}

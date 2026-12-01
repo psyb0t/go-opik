@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-01
+
+- Added `GetOnlineScoringStatuses` and `GetOnlineScoringStatusesWithResponse` to `Client` and `ClientWithResponses`. They call `GET /v1/private/automations/evaluators/traces/{trace_id}/scoring-statuses` to show why rules have not scored a trace. Added `GetOnlineScoringStatusesResponse`, `OnlineScoringStatus`, `OnlineScoringStatusList`, `OnlineScoringStatusState`, `OnlineScoringStatusReason`, `NewGetOnlineScoringStatusesRequest` and `ParseGetOnlineScoringStatusesResponse`.
+- Added `GetOpenRouterRegion` and `GetOpenRouterRegionWithResponse`. They call `GET /v1/private/llm-provider-key/openrouter/region`. Added `OpenRouterRegionResponse`, `OpenRouterRegionResponseRegion`, `GetOpenRouterRegionResponse`, `NewGetOpenRouterRegionRequest` and `ParseGetOpenRouterRegionResponse`.
+- Added `UnavailableDecisionModel` and its `UnavailableDecisionModelRegion` enum, and the `TraceId` field on `GetEvaluatorLogsByIdParams`.
+- Breaking: annotation queue automations now use filters. Added `FilterGroups` to `AnnotationQueueAutomation`, `AnnotationQueueAutomationPublic` and `AnnotationQueueAutomationWrite`, with the new types `AutomationFilter`, `AutomationFilterPublic`, `AutomationFilterWrite` and their operator enums.
+- Breaking: removed the `Conditions` field from the three `AnnotationQueueAutomation` types. Removed `ConditionGroup`, `Conditions`, `ScoreCondition` and their `Public` and `Write` variants, including the `ScoreConditionOperator` enums.
+- Breaking for mocks: the new methods are also on `ClientInterface` and `ClientWithResponsesInterface`. Code that implements either interface itself must add them.
+- Rewrote `TestEqualityOperator` to use `SpanFilterPublic`, because `ScoreCondition` no longer exists. It still checks that a bare `=` operator decodes as a string.
+
 ## v0.8.1, 2026-11-30
 
 - Added `ResetWorkspaceTopics` and `ResetWorkspaceTopicsWithResponse` to `Client` and `ClientWithResponses`. They call `POST /v1/internal/topics/reset` to forget the topic lists of every project in a workspace. A project with a run in flight keeps its list and is listed in the answer.

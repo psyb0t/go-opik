@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"strconv"
 	"testing"
 
 	"github.com/google/uuid"
@@ -236,13 +235,14 @@ func TestCanceledContext(t *testing.T) {
 func TestEqualityOperator(t *testing.T) {
 	t.Parallel()
 
-	var condition opik.ScoreCondition
+	var filter opik.SpanFilterPublic
 
 	err := json.Unmarshal(
-		[]byte(`{"operator":"=","score_name":"quality","value":0.5}`),
-		&condition,
+		[]byte(`{"field":"name","operator":"=","value":"quality"}`),
+		&filter,
 	)
 	require.NoError(t, err)
-	assert.Equal(t, "=", string(condition.Operator))
-	assert.Equal(t, "0.5", strconv.FormatFloat(condition.Value, 'f', -1, 64))
+	require.NotNil(t, filter.Operator)
+	assert.Equal(t, opik.SpanFilterPublicOperatorEqual, *filter.Operator)
+	assert.Equal(t, "=", string(*filter.Operator))
 }

@@ -17,6 +17,21 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetDatasetItemById Get dataset item by id
+//
+// Corresponds with GET /v1/private/datasets/items/{itemId} (the `GetDatasetItemById` operationId).
+func (c *Client) GetDatasetItemById(ctx context.Context, itemId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDatasetItemByIdRequest(c.Server, itemId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PatchDatasetItemWithBody Partially update dataset item by id
 //
 // Partially update dataset item by id. Only provided fields will be updated.
@@ -1498,7 +1513,7 @@ func (c *Client) FindGuardrailModels(ctx context.Context, params *FindGuardrailM
 
 // CreateGuardrailModelWithBody Create guardrail model
 //
-// Create a guardrail model and start its first training run from a labelled JSONL file.
+// Create a guardrail model from its config and start its first training run from a labelled JSONL file; a rule can use the model once a training run completes
 //
 // Takes any type of body and a specified content type.
 //
@@ -1551,7 +1566,7 @@ func (c *Client) GetGuardrailModelById(ctx context.Context, id openapi_types.UUI
 
 // UpdateGuardrailModelWithBody Update guardrail model
 //
-// Update a guardrail model's description; its name never changes
+// Update a guardrail model's description, its config or both; what is absent stays as it is, a blank description removes it, and the name never changes. A new config applies from the next check, with no retrain
 //
 // Takes any type of body and a specified content type.
 //
@@ -1570,7 +1585,7 @@ func (c *Client) UpdateGuardrailModelWithBody(ctx context.Context, id openapi_ty
 
 // UpdateGuardrailModel Update guardrail model
 //
-// Update a guardrail model's description; its name never changes
+// Update a guardrail model's description, its config or both; what is absent stays as it is, a blank description removes it, and the name never changes. A new config applies from the next check, with no retrain
 //
 // Takes a body of the `application/json` content type.
 //
@@ -1985,7 +2000,7 @@ func (c *Client) UpdateInsightsView(ctx context.Context, insightsViewId openapi_
 
 // RunInsightsViewWidgetQueryWithBody Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this insights view over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this insights view, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2004,7 +2019,7 @@ func (c *Client) RunInsightsViewWidgetQueryWithBody(ctx context.Context, insight
 
 // RunInsightsViewWidgetQuery Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this insights view over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this insights view, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -20006,40 +20021,6 @@ func NewSetPromptVersionEnvironmentRequestWithBody(server string, versionId open
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeletePromptRequest constructs an http.Request for the DeletePrompt method
-func NewDeletePromptRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }

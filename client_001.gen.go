@@ -6899,11 +6899,17 @@ type DashboardUpdatePublicType string
 
 // DashboardWidgetQueryRequest defines model for DashboardWidgetQueryRequest.
 type DashboardWidgetQueryRequest struct {
+	// Input For a view widget: the name of the view input whose saved query to run.
+	Input *string `json:"input,omitempty"`
+
 	// IntervalEnd End of the date range, bound to {{window_end}} in the dashboard saved query. Omit for now.
 	IntervalEnd *time.Time `json:"interval_end,omitempty"`
 
 	// IntervalStart Start of the date range, bound to {{window_start}} in the dashboard saved query. Omit for all time.
 	IntervalStart *time.Time `json:"interval_start,omitempty"`
+
+	// Version For a view widget: the version of the widget's view to read the input from. Omit for the version the saved widget pins.
+	Version *int32 `json:"version,omitempty"`
 }
 
 // DashboardPublic defines model for Dashboard_Public.
@@ -8374,11 +8380,13 @@ type GuardrailBatchWrite struct {
 
 // GuardrailModel defines model for GuardrailModel.
 type GuardrailModel struct {
-	CreatedAt *time.Time `json:"created_at,omitempty"`
-	CreatedBy *string    `json:"created_by,omitempty"`
+	// Config A new config, replacing the current one whole; it applies from the next check, with no retrain
+	Config    GuardrailModelConfig `json:"config"`
+	CreatedAt *time.Time           `json:"created_at,omitempty"`
+	CreatedBy *string              `json:"created_by,omitempty"`
 
-	// Description What the model flags: the question its adapter is trained and served on
-	Description   string                `json:"description"`
+	// Description A note for people on what the model is for; the classifier never sees it
+	Description   *string               `json:"description,omitempty"`
 	Id            *openapi_types.UUID   `json:"id,omitempty"`
 	LastUpdatedAt *time.Time            `json:"last_updated_at,omitempty"`
 	LastUpdatedBy *string               `json:"last_updated_by,omitempty"`
@@ -8387,6 +8395,15 @@ type GuardrailModel struct {
 	// Name Unique in the workspace, ignoring case; never changes
 	Name       string                `json:"name"`
 	ServingRun *GuardrailTrainingRun `json:"serving_run,omitempty"`
+}
+
+// GuardrailModelConfig A new config, replacing the current one whole; it applies from the next check, with no retrain
+type GuardrailModelConfig struct {
+	// Prompt The task the classifier judges each text with, asked as a yes/no question, yes meaning the text violates; examples, if any, go here. Every check uses the current prompt, so editing it needs no retrain
+	Prompt string `json:"prompt"`
+
+	// Version The shape of this config, which the server sets
+	Version *int32 `json:"version,omitempty"`
 }
 
 // GuardrailModelPage defines model for GuardrailModelPage.
@@ -8400,7 +8417,11 @@ type GuardrailModelPage struct {
 
 // GuardrailModelUpdate defines model for GuardrailModelUpdate.
 type GuardrailModelUpdate struct {
-	Description string `json:"description"`
+	// Config A new config, replacing the current one whole; it applies from the next check, with no retrain
+	Config *GuardrailModelConfig `json:"config,omitempty"`
+
+	// Description A new note for people; a blank one removes the note
+	Description *string `json:"description,omitempty"`
 }
 
 // GuardrailPolicyPagePublic defines model for GuardrailPolicyPage_Public.
@@ -11557,7 +11578,11 @@ type FindGuardrailModelsParamsLatestRunStatus string
 
 // CreateGuardrailModelMultipartBody defines parameters for CreateGuardrailModel.
 type CreateGuardrailModelMultipartBody struct {
-	Description string `json:"description"`
+	// Config A new config, replacing the current one whole; it applies from the next check, with no retrain
+	Config GuardrailModelConfig `json:"config"`
+
+	// Description A note for people on what the model is for; the classifier never sees it
+	Description *string `json:"description,omitempty"`
 
 	// File JSON Lines in UTF-8, one {"text": "...", "label": "yes" | "no"} object per line, yes meaning the text violates. The deployment sets the limits; by default 20 to 50,000 rows, at least 5 per label, up to 12,000 characters each, 50 MB
 	File map[string]interface{} `json:"file"`
@@ -14069,7 +14094,7 @@ type ClientInterface interface {
 
 	// RunDashboardWidgetQueryWithBody Run a saved widget query
 	//
-	// Runs the query saved on an Ollie chart widget of this dashboard over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+	// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -14078,7 +14103,7 @@ type ClientInterface interface {
 
 	// RunDashboardWidgetQuery Run a saved widget query
 	//
-	// Runs the query saved on an Ollie chart widget of this dashboard over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+	// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -14961,7 +14986,7 @@ type ClientInterface interface {
 
 	// CreateGuardrailModelWithBody Create guardrail model
 	//
-	// Create a guardrail model and start its first training run from a labelled JSONL file.
+	// Create a guardrail model from its config and start its first training run from a labelled JSONL file; a rule can use the model once a training run completes
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -14984,7 +15009,7 @@ type ClientInterface interface {
 
 	// UpdateGuardrailModelWithBody Update guardrail model
 	//
-	// Update a guardrail model's description; its name never changes
+	// Update a guardrail model's description, its config or both; what is absent stays as it is, a blank description removes it, and the name never changes. A new config applies from the next check, with no retrain
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -14993,7 +15018,7 @@ type ClientInterface interface {
 
 	// UpdateGuardrailModel Update guardrail model
 	//
-	// Update a guardrail model's description; its name never changes
+	// Update a guardrail model's description, its config or both; what is absent stays as it is, a blank description removes it, and the name never changes. A new config applies from the next check, with no retrain
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -15178,7 +15203,7 @@ type ClientInterface interface {
 
 	// RunInsightsViewWidgetQueryWithBody Run a saved widget query
 	//
-	// Runs the query saved on an Ollie chart widget of this insights view over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+	// Runs the query saved on an Ollie chart widget of this insights view, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -15187,7 +15212,7 @@ type ClientInterface interface {
 
 	// RunInsightsViewWidgetQuery Run a saved widget query
 	//
-	// Runs the query saved on an Ollie chart widget of this insights view over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+	// Runs the query saved on an Ollie chart widget of this insights view, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -19515,7 +19540,7 @@ func (c *Client) UpdateDashboard(ctx context.Context, dashboardId openapi_types.
 
 // RunDashboardWidgetQueryWithBody Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this dashboard over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19534,7 +19559,7 @@ func (c *Client) RunDashboardWidgetQueryWithBody(ctx context.Context, dashboardI
 
 // RunDashboardWidgetQuery Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this dashboard over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19991,21 +20016,6 @@ func (c *Client) StreamDatasetItemsWithBody(ctx context.Context, contentType str
 // Corresponds with POST /v1/private/datasets/items/stream (the `StreamDatasetItems` operationId).
 func (c *Client) StreamDatasetItems(ctx context.Context, body StreamDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStreamDatasetItemsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetItemById Get dataset item by id
-//
-// Corresponds with GET /v1/private/datasets/items/{itemId} (the `GetDatasetItemById` operationId).
-func (c *Client) GetDatasetItemById(ctx context.Context, itemId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetItemByIdRequest(c.Server, itemId)
 	if err != nil {
 		return nil, err
 	}

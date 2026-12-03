@@ -14,6 +14,39 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActivatePairingSessionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FindProjectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProjectPagePublic
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FindProjectsResponse) GetJSON200() *ProjectPagePublic {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FindProjectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FindProjectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
 // StatusCode returns HTTPResponse.StatusCode
 func (r FindProjectsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
@@ -7346,7 +7379,7 @@ func (c *ClientWithResponses) UpdateDashboardWithResponse(ctx context.Context, d
 
 // RunDashboardWidgetQueryWithBodyWithResponse Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this dashboard over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -7361,7 +7394,7 @@ func (c *ClientWithResponses) RunDashboardWidgetQueryWithBodyWithResponse(ctx co
 
 // RunDashboardWidgetQueryWithResponse Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this dashboard over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8950,7 +8983,7 @@ func (c *ClientWithResponses) FindGuardrailModelsWithResponse(ctx context.Contex
 
 // CreateGuardrailModelWithBodyWithResponse Create guardrail model
 //
-// Create a guardrail model and start its first training run from a labelled JSONL file.
+// Create a guardrail model from its config and start its first training run from a labelled JSONL file; a rule can use the model once a training run completes
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -8995,7 +9028,7 @@ func (c *ClientWithResponses) GetGuardrailModelByIdWithResponse(ctx context.Cont
 
 // UpdateGuardrailModelWithBodyWithResponse Update guardrail model
 //
-// Update a guardrail model's description; its name never changes
+// Update a guardrail model's description, its config or both; what is absent stays as it is, a blank description removes it, and the name never changes. A new config applies from the next check, with no retrain
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9010,7 +9043,7 @@ func (c *ClientWithResponses) UpdateGuardrailModelWithBodyWithResponse(ctx conte
 
 // UpdateGuardrailModelWithResponse Update guardrail model
 //
-// Update a guardrail model's description; its name never changes
+// Update a guardrail model's description, its config or both; what is absent stays as it is, a blank description removes it, and the name never changes. A new config applies from the next check, with no retrain
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9351,7 +9384,7 @@ func (c *ClientWithResponses) UpdateInsightsViewWithResponse(ctx context.Context
 
 // RunInsightsViewWidgetQueryWithBodyWithResponse Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this insights view over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this insights view, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -9366,7 +9399,7 @@ func (c *ClientWithResponses) RunInsightsViewWidgetQueryWithBodyWithResponse(ctx
 
 // RunInsightsViewWidgetQueryWithResponse Run a saved widget query
 //
-// Runs the query saved on an Ollie chart widget of this insights view over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+// Runs the query saved on an Ollie chart widget of this insights view, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.0, 2026-12-03
+
+- Breaking: `Description` is now a `*string` instead of a `string` on `GuardrailModel`, `GuardrailModelUpdate`, `CreateGuardrailModelMultipartBody` and `CreateGuardrailModelMultipartRequestBody`. It is optional, and callers must pass and read a pointer.
+- Added `GuardrailModelConfig` with `Prompt` and `Version` fields. It holds the yes/no prompt a guardrail model judges text with.
+- Added `Config` to `GuardrailModel`, `GuardrailModelUpdate`, `CreateGuardrailModelMultipartBody` and `CreateGuardrailModelMultipartRequestBody`. It is required on create. On update, `Config` replaces the current config whole and applies from the next check with no retrain. A blank `Description` on update removes the note.
+- Added `Input` and `Version` to `DashboardWidgetQueryRequest`, to run the saved query of a view widget input at a pinned view version.
+- Updated doc comments on `UpdateGuardrailModelWithResponse` and `RunInsightsViewWidgetQueryWithResponse`. Some generated code moved between files, with no other exported changes.
+
 ## v0.9.0, 2026-12-01
 
 - Added `GetOnlineScoringStatuses` and `GetOnlineScoringStatusesWithResponse` to `Client` and `ClientWithResponses`. They call `GET /v1/private/automations/evaluators/traces/{trace_id}/scoring-statuses` to show why rules have not scored a trace. Added `GetOnlineScoringStatusesResponse`, `OnlineScoringStatus`, `OnlineScoringStatusList`, `OnlineScoringStatusState`, `OnlineScoringStatusReason`, `NewGetOnlineScoringStatusesRequest` and `ParseGetOnlineScoringStatusesResponse`.

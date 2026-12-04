@@ -17,6 +17,441 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// CreateDatasetWithBody Create dataset
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets (the `CreateDataset` operationId).
+func (c *Client) CreateDatasetWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDatasetRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDataset Create dataset
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/datasets (the `CreateDataset` operationId).
+func (c *Client) CreateDataset(ctx context.Context, body CreateDatasetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDatasetRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDatasetByNameWithBody Delete dataset by name
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/delete (the `DeleteDatasetByName` operationId).
+func (c *Client) DeleteDatasetByNameWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDatasetByNameRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDatasetByName Delete dataset by name
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/datasets/delete (the `DeleteDatasetByName` operationId).
+func (c *Client) DeleteDatasetByName(ctx context.Context, body DeleteDatasetByNameJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDatasetByNameRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDatasetsBatchWithBody Delete datasets
+//
+// Delete datasets batch.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/delete-batch (the `DeleteDatasetsBatch` operationId).
+func (c *Client) DeleteDatasetsBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDatasetsBatchRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDatasetsBatch Delete datasets
+//
+// Delete datasets batch.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/datasets/delete-batch (the `DeleteDatasetsBatch` operationId).
+func (c *Client) DeleteDatasetsBatch(ctx context.Context, body DeleteDatasetsBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDatasetsBatchRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDatasetExportJobs Get all dataset export jobs
+//
+// Retrieves all export jobs for the workspace. This is used to restore the export panel state after page refresh.
+//
+// Corresponds with GET /v1/private/datasets/export-jobs (the `GetDatasetExportJobs` operationId).
+func (c *Client) GetDatasetExportJobs(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDatasetExportJobsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDatasetExportJob Get dataset export job status
+//
+// Retrieves the current status of a dataset export job.
+//
+// Corresponds with GET /v1/private/datasets/export-jobs/{jobId} (the `GetDatasetExportJob` operationId).
+func (c *Client) GetDatasetExportJob(ctx context.Context, jobId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDatasetExportJobRequest(c.Server, jobId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadDatasetExport Download dataset export file
+//
+// Downloads the exported CSV file for a completed export job. This endpoint proxies the file download to avoid exposing internal storage URLs.
+//
+// Corresponds with GET /v1/private/datasets/export-jobs/{jobId}/download (the `DownloadDatasetExport` operationId).
+func (c *Client) DownloadDatasetExport(ctx context.Context, jobId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadDatasetExportRequest(c.Server, jobId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarkDatasetExportJobViewed Mark dataset export job as viewed
+//
+// Marks a dataset export job as viewed by setting the viewed_at timestamp. This is used to track that a user has seen a failed job's error message. This operation is idempotent.
+//
+// Corresponds with PUT /v1/private/datasets/export-jobs/{jobId}/mark-viewed (the `MarkDatasetExportJobViewed` operationId).
+func (c *Client) MarkDatasetExportJobViewed(ctx context.Context, jobId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkDatasetExportJobViewedRequest(c.Server, jobId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOrUpdateDatasetItemsWithBody Create/update dataset items
+//
+// Create/update dataset items based on dataset item id.
+// Each item's 'id' field is the stable identifier and upsert key.
+// Provide it to update an existing item, or omit it to create a new one.
+//
+// Set 'copy_from_dataset_id' and 'copy_from_version_id' together to read carry-forward rows
+// from the supplied (dataset, version) pair instead of the destination's prior version. When
+// the fields are null, carry-forward rows are read from the destination's prior version.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/private/datasets/items (the `CreateOrUpdateDatasetItems` operationId).
+func (c *Client) CreateOrUpdateDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrUpdateDatasetItemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateOrUpdateDatasetItems Create/update dataset items
+//
+// Create/update dataset items based on dataset item id.
+// Each item's 'id' field is the stable identifier and upsert key.
+// Provide it to update an existing item, or omit it to create a new one.
+//
+// Set 'copy_from_dataset_id' and 'copy_from_version_id' together to read carry-forward rows
+// from the supplied (dataset, version) pair instead of the destination's prior version. When
+// the fields are null, carry-forward rows are read from the destination's prior version.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/private/datasets/items (the `CreateOrUpdateDatasetItems` operationId).
+func (c *Client) CreateOrUpdateDatasetItems(ctx context.Context, body CreateOrUpdateDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateOrUpdateDatasetItemsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BatchUpdateDatasetItemsWithBody Batch update dataset items
+//
+// Update multiple dataset items.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/private/datasets/items/batch (the `BatchUpdateDatasetItems` operationId).
+func (c *Client) BatchUpdateDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBatchUpdateDatasetItemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BatchUpdateDatasetItems Batch update dataset items
+//
+// Update multiple dataset items.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/private/datasets/items/batch (the `BatchUpdateDatasetItems` operationId).
+func (c *Client) BatchUpdateDatasetItems(ctx context.Context, body BatchUpdateDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBatchUpdateDatasetItemsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDatasetItemsWithBody Delete dataset items
+//
+// Delete dataset items using one of two modes:
+// 1. **Delete by IDs**: Provide 'item_ids' to delete specific items by their IDs
+// 2. **Delete by filters**: Provide 'dataset_id' with optional 'filters' to delete items matching criteria
+//
+// When using filters, an empty 'filters' array will delete all items in the specified dataset.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/items/delete (the `DeleteDatasetItems` operationId).
+func (c *Client) DeleteDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDatasetItemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteDatasetItems Delete dataset items
+//
+// Delete dataset items using one of two modes:
+// 1. **Delete by IDs**: Provide 'item_ids' to delete specific items by their IDs
+// 2. **Delete by filters**: Provide 'dataset_id' with optional 'filters' to delete items matching criteria
+//
+// When using filters, an empty 'filters' array will delete all items in the specified dataset.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/datasets/items/delete (the `DeleteDatasetItems` operationId).
+func (c *Client) DeleteDatasetItems(ctx context.Context, body DeleteDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDatasetItemsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StreamDatasetExperimentItemsWithBody Stream a dataset's experiment items
+//
+// Stream the experiment items of every regular experiment on a dataset, one experiment item per line.
+// Optimizer trial, mini-batch and mutation experiments are excluded.
+//
+// Rows are ordered by experiment, then dataset item. To read the next page, send the id of the last row
+// received as last_retrieved_id; a page with fewer rows than the limit is the last one. Optionally also
+// send its experiment_id as last_retrieved_experiment_id: it is only used if that row was deleted, to
+// resume from the start of its experiment instead of from the start of the stream.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/items/experiments/items/stream (the `StreamDatasetExperimentItems` operationId).
+func (c *Client) StreamDatasetExperimentItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamDatasetExperimentItemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StreamDatasetExperimentItems Stream a dataset's experiment items
+//
+// Stream the experiment items of every regular experiment on a dataset, one experiment item per line.
+// Optimizer trial, mini-batch and mutation experiments are excluded.
+//
+// Rows are ordered by experiment, then dataset item. To read the next page, send the id of the last row
+// received as last_retrieved_id; a page with fewer rows than the limit is the last one. Optionally also
+// send its experiment_id as last_retrieved_experiment_id: it is only used if that row was deleted, to
+// resume from the start of its experiment instead of from the start of the stream.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/datasets/items/experiments/items/stream (the `StreamDatasetExperimentItems` operationId).
+func (c *Client) StreamDatasetExperimentItems(ctx context.Context, body StreamDatasetExperimentItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamDatasetExperimentItemsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDatasetItemsFromCsvWithBody Create dataset items from CSV file
+//
+// Create dataset items from uploaded CSV file. CSV should have headers in the first row. Processing happens asynchronously in batches.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/items/from-csv (the `CreateDatasetItemsFromCsv` operationId).
+func (c *Client) CreateDatasetItemsFromCsvWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDatasetItemsFromCsvRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDatasetItemsFromJsonWithBody Create dataset items from JSON file
+//
+// Create dataset items from an uploaded JSON or JSONL file. JSON files must contain a top-level array of objects.
+// JSONL files contain one JSON object per non-blank line; multi-line JSON objects are not supported.
+// Reserved keys (id, source, description, tags, evaluators, execution_policy) are extracted into the
+// corresponding DatasetItem fields; all remaining keys form the item's data map and preserve their JSON types.
+// To link dataset items to specific traces or spans use the dedicated /items/from-traces or /items/from-spans endpoints.
+// Processing happens asynchronously in batches. With dataset versioning enabled, a supplied id acts as an upsert key.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/items/from-json (the `CreateDatasetItemsFromJson` operationId).
+func (c *Client) CreateDatasetItemsFromJsonWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDatasetItemsFromJsonRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StreamDatasetItemsWithBody Stream dataset items
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/datasets/items/stream (the `StreamDatasetItems` operationId).
+func (c *Client) StreamDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamDatasetItemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StreamDatasetItems Stream dataset items
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/datasets/items/stream (the `StreamDatasetItems` operationId).
+func (c *Client) StreamDatasetItems(ctx context.Context, body StreamDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamDatasetItemsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetDatasetItemById Get dataset item by id
 //
 // Corresponds with GET /v1/private/datasets/items/{itemId} (the `GetDatasetItemById` operationId).
@@ -2864,6 +3299,116 @@ func (c *Client) EvaluateTracesWithBody(ctx context.Context, contentType string,
 // Corresponds with POST /v1/private/manual-evaluation/traces (the `EvaluateTraces` operationId).
 func (c *Client) EvaluateTraces(ctx context.Context, body EvaluateTracesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEvaluateTracesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FindModelPrices Find model prices
+//
+// The organization's price rows and the list version; an empty list at version 0 when the workspace has no organization
+//
+// Corresponds with GET /v1/private/model-prices (the `FindModelPrices` operationId).
+func (c *Client) FindModelPrices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindModelPricesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplaceModelPricesWithBody Replace model prices
+//
+// Replaces the organization's whole list in one go. With dry_run=true it returns what would change and saves nothing
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/private/model-prices (the `ReplaceModelPrices` operationId).
+func (c *Client) ReplaceModelPricesWithBody(ctx context.Context, params *ReplaceModelPricesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplaceModelPricesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplaceModelPrices Replace model prices
+//
+// Replaces the organization's whole list in one go. With dry_run=true it returns what would change and saves nothing
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/private/model-prices (the `ReplaceModelPrices` operationId).
+func (c *Client) ReplaceModelPrices(ctx context.Context, params *ReplaceModelPricesParams, body ReplaceModelPricesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplaceModelPricesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FindModelPriceHistory Find model price history
+//
+// # Every saved change, newest first
+//
+// Corresponds with GET /v1/private/model-prices/history (the `FindModelPriceHistory` operationId).
+func (c *Client) FindModelPriceHistory(ctx context.Context, params *FindModelPriceHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindModelPriceHistoryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveModelPriceWithBody Resolve a model price
+//
+// # Which price applies to a model in this workspace, and what a span with the given usage would cost
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/model-prices/resolve (the `ResolveModelPrice` operationId).
+func (c *Client) ResolveModelPriceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveModelPriceRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResolveModelPrice Resolve a model price
+//
+// # Which price applies to a model in this workspace, and what a span with the given usage would cost
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/model-prices/resolve (the `ResolveModelPrice` operationId).
+func (c *Client) ResolveModelPrice(ctx context.Context, body ResolveModelPriceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveModelPriceRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17139,6 +17684,206 @@ func NewEvaluateTracesRequestWithBody(server string, contentType string, body io
 	return req, nil
 }
 
+// NewFindModelPricesRequest constructs an http.Request for the FindModelPrices method
+func NewFindModelPricesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/model-prices")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReplaceModelPricesRequest calls the generic ReplaceModelPrices builder with application/json body
+func NewReplaceModelPricesRequest(server string, params *ReplaceModelPricesParams, body ReplaceModelPricesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReplaceModelPricesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewReplaceModelPricesRequestWithBody constructs an http.Request for the ReplaceModelPrices method, with any body, and a specified content type
+func NewReplaceModelPricesRequestWithBody(server string, params *ReplaceModelPricesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/model-prices")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DryRun != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dry_run", *params.DryRun, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFindModelPriceHistoryRequest constructs an http.Request for the FindModelPriceHistory method
+func NewFindModelPriceHistoryRequest(server string, params *FindModelPriceHistoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/model-prices/history")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResolveModelPriceRequest calls the generic ResolveModelPrice builder with application/json body
+func NewResolveModelPriceRequest(server string, body ResolveModelPriceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewResolveModelPriceRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewResolveModelPriceRequestWithBody constructs an http.Request for the ResolveModelPrice method, with any body, and a specified content type
+func NewResolveModelPriceRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/model-prices/resolve")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListModelsRequest calls the generic ListModels builder with application/json body
 func NewListModelsRequest(server string, body ListModelsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -19270,757 +20015,6 @@ func NewGetPromptsByProjectRequest(server string, projectId openapi_types.UUID, 
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewGetReportsRequest constructs an http.Request for the GetReports method
-func NewGetReportsRequest(server string, projectId openapi_types.UUID, params *GetReportsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/reports", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Size != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGenerateReportRequest constructs an http.Request for the GenerateReport method
-func NewGenerateReportRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/reports/generate", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetReportPreferenceRequest constructs an http.Request for the GetReportPreference method
-func NewGetReportPreferenceRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/reports/preferences", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateReportPreferenceRequest calls the generic UpdateReportPreference builder with application/json body
-func NewUpdateReportPreferenceRequest(server string, projectId openapi_types.UUID, body UpdateReportPreferenceJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateReportPreferenceRequestWithBody(server, projectId, "application/json", bodyReader)
-}
-
-// NewUpdateReportPreferenceRequestWithBody constructs an http.Request for the UpdateReportPreference method, with any body, and a specified content type
-func NewUpdateReportPreferenceRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/reports/preferences", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewCompleteReportRequest calls the generic CompleteReport builder with application/json body
-func NewCompleteReportRequest(server string, projectId openapi_types.UUID, reportId openapi_types.UUID, body CompleteReportJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCompleteReportRequestWithBody(server, projectId, reportId, "application/json", bodyReader)
-}
-
-// NewCompleteReportRequestWithBody constructs an http.Request for the CompleteReport method, with any body, and a specified content type
-func NewCompleteReportRequestWithBody(server string, projectId openapi_types.UUID, reportId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "reportId", reportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/reports/%s/complete", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetPromptsRequest constructs an http.Request for the GetPrompts method
-func NewGetPromptsRequest(server string, params *GetPromptsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Size != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProjectId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Sorting != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Filters != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreatePromptRequest calls the generic CreatePrompt builder with application/json body
-func NewCreatePromptRequest(server string, body CreatePromptJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreatePromptRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreatePromptRequestWithBody constructs an http.Request for the CreatePrompt method, with any body, and a specified content type
-func NewCreatePromptRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetPromptByCommitRequest constructs an http.Request for the GetPromptByCommit method
-func NewGetPromptByCommitRequest(server string, commit string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "commit", commit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/by-commit/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDeletePromptsBatchRequest calls the generic DeletePromptsBatch builder with application/json body
-func NewDeletePromptsBatchRequest(server string, body DeletePromptsBatchJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewDeletePromptsBatchRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewDeletePromptsBatchRequestWithBody constructs an http.Request for the DeletePromptsBatch method, with any body, and a specified content type
-func NewDeletePromptsBatchRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/delete")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetPromptsByCommitsRequest calls the generic GetPromptsByCommits builder with application/json body
-func NewGetPromptsByCommitsRequest(server string, body GetPromptsByCommitsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewGetPromptsByCommitsRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewGetPromptsByCommitsRequestWithBody constructs an http.Request for the GetPromptsByCommits method, with any body, and a specified content type
-func NewGetPromptsByCommitsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/retrieve-by-commits")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdatePromptVersionsRequest calls the generic UpdatePromptVersions builder with application/json body
-func NewUpdatePromptVersionsRequest(server string, body UpdatePromptVersionsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdatePromptVersionsRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewUpdatePromptVersionsRequestWithBody constructs an http.Request for the UpdatePromptVersions method, with any body, and a specified content type
-func NewUpdatePromptVersionsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/versions")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewCreatePromptVersionRequest calls the generic CreatePromptVersion builder with application/json body
-func NewCreatePromptVersionRequest(server string, body CreatePromptVersionJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreatePromptVersionRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreatePromptVersionRequestWithBody constructs an http.Request for the CreatePromptVersion method, with any body, and a specified content type
-func NewCreatePromptVersionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/versions")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewRetrievePromptVersionRequest calls the generic RetrievePromptVersion builder with application/json body
-func NewRetrievePromptVersionRequest(server string, body RetrievePromptVersionJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRetrievePromptVersionRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewRetrievePromptVersionRequestWithBody constructs an http.Request for the RetrievePromptVersion method, with any body, and a specified content type
-func NewRetrievePromptVersionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/versions/retrieve")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewRetrievePromptVersionsByIdsRequest calls the generic RetrievePromptVersionsByIds builder with application/json body
-func NewRetrievePromptVersionsByIdsRequest(server string, body RetrievePromptVersionsByIdsJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRetrievePromptVersionsByIdsRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewRetrievePromptVersionsByIdsRequestWithBody constructs an http.Request for the RetrievePromptVersionsByIds method, with any body, and a specified content type
-func NewRetrievePromptVersionsByIdsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/versions/retrieve-by-ids")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetPromptVersionByIdRequest constructs an http.Request for the GetPromptVersionById method
-func NewGetPromptVersionByIdRequest(server string, versionId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "versionId", versionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/versions/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSetPromptVersionEnvironmentRequest calls the generic SetPromptVersionEnvironment builder with application/json body
-func NewSetPromptVersionEnvironmentRequest(server string, versionId openapi_types.UUID, body SetPromptVersionEnvironmentJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSetPromptVersionEnvironmentRequestWithBody(server, versionId, "application/json", bodyReader)
-}
-
-// NewSetPromptVersionEnvironmentRequestWithBody constructs an http.Request for the SetPromptVersionEnvironment method, with any body, and a specified content type
-func NewSetPromptVersionEnvironmentRequestWithBody(server string, versionId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "versionId", versionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/prompts/versions/%s/environments", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }

@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.0, 2026-12-04
+
+- Added `FindModelPrices` and `FindModelPricesWithResponse`. They call `GET /v1/private/model-prices` to list custom model prices. Added `FindModelPricesResponse`, `CustomModelPriceList`, `NewFindModelPricesRequest` and `ParseFindModelPricesResponse`.
+- Added `ReplaceModelPrices`, `ReplaceModelPricesWithBody` and their `WithResponse` forms. They call `PUT /v1/private/model-prices`. `ReplaceModelPricesParams` has a `DryRun` field. Added `CustomModelPriceReplace`, `CustomModelPriceReplaceResult`, `CustomModelPriceProblems`, `Problem`, `ReplaceModelPricesJSONRequestBody`, `ReplaceModelPricesResponse` and the matching `New` and `Parse` helpers.
+- Added `ProblemCode` and its constants, such as `ProblemCodeNoPrice` and `ProblemCodeDuplicateRow`, for validation problems in a price replacement.
+- Added `FindModelPriceHistory` and `FindModelPriceHistoryWithResponse`. They call `GET /v1/private/model-prices/history`. Added `FindModelPriceHistoryParams` with `Page` and `Size`, `CustomModelPriceHistoryPage`, `CustomModelPriceHistoryEntry`, `CustomModelPriceHistoryEntryAction` and `CustomModelPriceChange`.
+- Added `ResolveModelPrice`, `ResolveModelPriceWithBody` and their `WithResponse` forms. They call `POST /v1/private/model-prices/resolve`. Added `CustomModelPriceResolveRequest`, `CustomModelPriceResolution`, `CustomModelPriceResolutionCostSource`, `CustomModelPriceLine`, `CustomModelPriceLineSource`, `CustomModelPriceMatch` and `ResolveModelPriceJSONRequestBody`.
+- Added `CustomModelPriceRow`, `CustomModelPriceRowKind` (`alias` or `fixed`) and `CustomModelPriceAliasOf`.
+- Breaking for mocks: the new methods are also on `ClientInterface` and `ClientWithResponsesInterface`. Code that implements either interface itself must add them.
+- Some generated code moved between files, with no other exported changes.
+
 ## v0.10.0, 2026-12-03
 
 - Breaking: `Description` is now a `*string` instead of a `string` on `GuardrailModel`, `GuardrailModelUpdate`, `CreateGuardrailModelMultipartBody` and `CreateGuardrailModelMultipartRequestBody`. It is optional, and callers must pass and read a pointer.

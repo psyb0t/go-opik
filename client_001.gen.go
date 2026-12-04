@@ -1506,6 +1506,93 @@ func (e CreateSessionRequestType) Valid() bool {
 	}
 }
 
+// Defines values for CustomModelPriceHistoryEntryAction.
+const (
+	CustomModelPriceHistoryEntryActionCreated CustomModelPriceHistoryEntryAction = "created"
+	CustomModelPriceHistoryEntryActionDeleted CustomModelPriceHistoryEntryAction = "deleted"
+	CustomModelPriceHistoryEntryActionUpdated CustomModelPriceHistoryEntryAction = "updated"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceHistoryEntryAction enum.
+func (e CustomModelPriceHistoryEntryAction) Valid() bool {
+	switch e {
+	case CustomModelPriceHistoryEntryActionCreated:
+		return true
+	case CustomModelPriceHistoryEntryActionDeleted:
+		return true
+	case CustomModelPriceHistoryEntryActionUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomModelPriceLineSource.
+const (
+	CustomModelPriceLineSourceBuiltIn      CustomModelPriceLineSource = "built_in"
+	CustomModelPriceLineSourceMetadata     CustomModelPriceLineSource = "metadata"
+	CustomModelPriceLineSourceNone         CustomModelPriceLineSource = "none"
+	CustomModelPriceLineSourceOrganization CustomModelPriceLineSource = "organization"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceLineSource enum.
+func (e CustomModelPriceLineSource) Valid() bool {
+	switch e {
+	case CustomModelPriceLineSourceBuiltIn:
+		return true
+	case CustomModelPriceLineSourceMetadata:
+		return true
+	case CustomModelPriceLineSourceNone:
+		return true
+	case CustomModelPriceLineSourceOrganization:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomModelPriceResolutionCostSource.
+const (
+	CustomModelPriceResolutionCostSourceBuiltIn      CustomModelPriceResolutionCostSource = "built_in"
+	CustomModelPriceResolutionCostSourceMetadata     CustomModelPriceResolutionCostSource = "metadata"
+	CustomModelPriceResolutionCostSourceNone         CustomModelPriceResolutionCostSource = "none"
+	CustomModelPriceResolutionCostSourceOrganization CustomModelPriceResolutionCostSource = "organization"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceResolutionCostSource enum.
+func (e CustomModelPriceResolutionCostSource) Valid() bool {
+	switch e {
+	case CustomModelPriceResolutionCostSourceBuiltIn:
+		return true
+	case CustomModelPriceResolutionCostSourceMetadata:
+		return true
+	case CustomModelPriceResolutionCostSourceNone:
+		return true
+	case CustomModelPriceResolutionCostSourceOrganization:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomModelPriceRowKind.
+const (
+	CustomModelPriceRowKindAlias CustomModelPriceRowKind = "alias"
+	CustomModelPriceRowKindFixed CustomModelPriceRowKind = "fixed"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceRowKind enum.
+func (e CustomModelPriceRowKind) Valid() bool {
+	switch e {
+	case CustomModelPriceRowKindAlias:
+		return true
+	case CustomModelPriceRowKindFixed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DashboardUpdatePublicType.
 const (
 	DashboardUpdatePublicTypeExperiments  DashboardUpdatePublicType = "experiments"
@@ -3027,6 +3114,102 @@ func (e ParamPresence) Valid() bool {
 	case ParamPresenceOptional:
 		return true
 	case ParamPresenceRequired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProblemCode.
+const (
+	ProblemCodeAliasTargetIsAlias    ProblemCode = "alias_target_is_alias"
+	ProblemCodeAliasTargetIsItself   ProblemCode = "alias_target_is_itself"
+	ProblemCodeAliasTargetUnpriced   ProblemCode = "alias_target_unpriced"
+	ProblemCodeCachePriceNotPositive ProblemCode = "cache_price_not_positive"
+	ProblemCodeControlCharacters     ProblemCode = "control_characters"
+	ProblemCodeDuplicateRow          ProblemCode = "duplicate_row"
+	ProblemCodeFieldNotForKind       ProblemCode = "field_not_for_kind"
+	ProblemCodeMissingAliasTarget    ProblemCode = "missing_alias_target"
+	ProblemCodeMissingKind           ProblemCode = "missing_kind"
+	ProblemCodeMissingModel          ProblemCode = "missing_model"
+	ProblemCodeNameNormalized        ProblemCode = "name_normalized"
+	ProblemCodeNameTooLong           ProblemCode = "name_too_long"
+	ProblemCodeNegativePrice         ProblemCode = "negative_price"
+	ProblemCodeNoBase                ProblemCode = "no_base"
+	ProblemCodeNoPrice               ProblemCode = "no_price"
+	ProblemCodeNotANumber            ProblemCode = "not_a_number"
+	ProblemCodeNotAString            ProblemCode = "not_a_string"
+	ProblemCodeNotAnObject           ProblemCode = "not_an_object"
+	ProblemCodeNoteTooLong           ProblemCode = "note_too_long"
+	ProblemCodePriceOutOfRange       ProblemCode = "price_out_of_range"
+	ProblemCodePriceTooHigh          ProblemCode = "price_too_high"
+	ProblemCodePricedPerUnit         ProblemCode = "priced_per_unit"
+	ProblemCodeProviderUnpriced      ProblemCode = "provider_unpriced"
+	ProblemCodeShadowsBuiltin        ProblemCode = "shadows_builtin"
+	ProblemCodeTooManyDecimals       ProblemCode = "too_many_decimals"
+	ProblemCodeTooManyRows           ProblemCode = "too_many_rows"
+	ProblemCodeUnknownField          ProblemCode = "unknown_field"
+	ProblemCodeUnknownKind           ProblemCode = "unknown_kind"
+)
+
+// Valid indicates whether the value is a known member of the ProblemCode enum.
+func (e ProblemCode) Valid() bool {
+	switch e {
+	case ProblemCodeAliasTargetIsAlias:
+		return true
+	case ProblemCodeAliasTargetIsItself:
+		return true
+	case ProblemCodeAliasTargetUnpriced:
+		return true
+	case ProblemCodeCachePriceNotPositive:
+		return true
+	case ProblemCodeControlCharacters:
+		return true
+	case ProblemCodeDuplicateRow:
+		return true
+	case ProblemCodeFieldNotForKind:
+		return true
+	case ProblemCodeMissingAliasTarget:
+		return true
+	case ProblemCodeMissingKind:
+		return true
+	case ProblemCodeMissingModel:
+		return true
+	case ProblemCodeNameNormalized:
+		return true
+	case ProblemCodeNameTooLong:
+		return true
+	case ProblemCodeNegativePrice:
+		return true
+	case ProblemCodeNoBase:
+		return true
+	case ProblemCodeNoPrice:
+		return true
+	case ProblemCodeNotANumber:
+		return true
+	case ProblemCodeNotAString:
+		return true
+	case ProblemCodeNotAnObject:
+		return true
+	case ProblemCodeNoteTooLong:
+		return true
+	case ProblemCodePriceOutOfRange:
+		return true
+	case ProblemCodePriceTooHigh:
+		return true
+	case ProblemCodePricedPerUnit:
+		return true
+	case ProblemCodeProviderUnpriced:
+		return true
+	case ProblemCodeShadowsBuiltin:
+		return true
+	case ProblemCodeTooManyDecimals:
+		return true
+	case ProblemCodeTooManyRows:
+		return true
+	case ProblemCodeUnknownField:
+		return true
+	case ProblemCodeUnknownKind:
 		return true
 	default:
 		return false
@@ -6866,6 +7049,173 @@ type CredentialWrite struct {
 	Value  *string `json:"value,omitempty"`
 }
 
+// CustomModelPriceAliasOf defines model for CustomModelPriceAliasOf.
+type CustomModelPriceAliasOf struct {
+	Model *string `json:"model,omitempty"`
+
+	// Provider Empty means the span's own provider
+	Provider *string `json:"provider,omitempty"`
+}
+
+// CustomModelPriceChange defines model for CustomModelPriceChange.
+type CustomModelPriceChange struct {
+	// After One of the organization's price rows, in the shape the replace endpoint accepts back
+	After *CustomModelPriceRow `json:"after,omitempty"`
+
+	// Before One of the organization's price rows, in the shape the replace endpoint accepts back
+	Before *CustomModelPriceRow `json:"before,omitempty"`
+}
+
+// CustomModelPriceHistoryEntry defines model for CustomModelPriceHistoryEntry.
+type CustomModelPriceHistoryEntry struct {
+	Action *CustomModelPriceHistoryEntryAction `json:"action,omitempty"`
+
+	// After One of the organization's price rows, in the shape the replace endpoint accepts back
+	After *CustomModelPriceRow `json:"after,omitempty"`
+
+	// Before One of the organization's price rows, in the shape the replace endpoint accepts back
+	Before    *CustomModelPriceRow `json:"before,omitempty"`
+	CreatedAt *time.Time           `json:"created_at,omitempty"`
+	CreatedBy *string              `json:"created_by,omitempty"`
+
+	// ListVersion The list version this change produced
+	ListVersion *int64              `json:"list_version,omitempty"`
+	RowId       *openapi_types.UUID `json:"row_id,omitempty"`
+}
+
+// CustomModelPriceHistoryEntryAction defines model for CustomModelPriceHistoryEntry.Action.
+type CustomModelPriceHistoryEntryAction string
+
+// CustomModelPriceHistoryPage defines model for CustomModelPriceHistoryPage.
+type CustomModelPriceHistoryPage struct {
+	Content *[]CustomModelPriceHistoryEntry `json:"content,omitempty"`
+	Page    *int32                          `json:"page,omitempty"`
+	Size    *int32                          `json:"size,omitempty"`
+	Total   *int64                          `json:"total,omitempty"`
+}
+
+// CustomModelPriceLine The rates that went into the cost
+type CustomModelPriceLine struct {
+	Name *string `json:"name,omitempty"`
+
+	// RatePerMillion USD per 1M tokens
+	RatePerMillion *string                     `json:"rate_per_million,omitempty"`
+	Source         *CustomModelPriceLineSource `json:"source,omitempty"`
+}
+
+// CustomModelPriceLineSource defines model for CustomModelPriceLine.Source.
+type CustomModelPriceLineSource string
+
+// CustomModelPriceList defines model for CustomModelPriceList.
+type CustomModelPriceList struct {
+	Rows *[]CustomModelPriceRow `json:"rows,omitempty"`
+
+	// Version Raised by every saved change; send it back as expected_version
+	Version *int64 `json:"version,omitempty"`
+}
+
+// CustomModelPriceMatch Absent when no row prices the model
+type CustomModelPriceMatch struct {
+	// NameForm Which spelling of the name matched, such as exact or date_stripped
+	NameForm *string `json:"name_form,omitempty"`
+	Provider *string `json:"provider,omitempty"`
+
+	// Row One of the organization's price rows, in the shape the replace endpoint accepts back
+	Row *CustomModelPriceRow `json:"row,omitempty"`
+
+	// TargetRow One of the organization's price rows, in the shape the replace endpoint accepts back
+	TargetRow *CustomModelPriceRow `json:"target_row,omitempty"`
+}
+
+// CustomModelPriceProblems defines model for CustomModelPriceProblems.
+type CustomModelPriceProblems struct {
+	Errors   *[]Problem `json:"errors,omitempty"`
+	Warnings *[]Problem `json:"warnings,omitempty"`
+}
+
+// CustomModelPriceReplace defines model for CustomModelPriceReplace.
+type CustomModelPriceReplace struct {
+	// ExpectedVersion The version the rows were read at; a newer list answers 409 and saves nothing
+	ExpectedVersion *int64 `json:"expected_version,omitempty"`
+
+	// Rows The whole list after the change; rows left out are deleted
+	Rows []JsonNode `json:"rows"`
+}
+
+// CustomModelPriceReplaceResult defines model for CustomModelPriceReplaceResult.
+type CustomModelPriceReplaceResult struct {
+	Created *[]CustomModelPriceRow `json:"created,omitempty"`
+	Deleted *[]CustomModelPriceRow `json:"deleted,omitempty"`
+
+	// Saved False for a dry run, and when the rows sent match the stored list
+	Saved     *bool                     `json:"saved,omitempty"`
+	Unchanged *int32                    `json:"unchanged,omitempty"`
+	Updated   *[]CustomModelPriceChange `json:"updated,omitempty"`
+	Version   *int64                    `json:"version,omitempty"`
+	Warnings  *[]Problem                `json:"warnings,omitempty"`
+}
+
+// CustomModelPriceResolution defines model for CustomModelPriceResolution.
+type CustomModelPriceResolution struct {
+	// Cost What a span with this usage costs, in USD
+	Cost       *string                               `json:"cost,omitempty"`
+	CostSource *CustomModelPriceResolutionCostSource `json:"cost_source,omitempty"`
+
+	// Lines The rates that went into the cost
+	Lines *[]CustomModelPriceLine `json:"lines,omitempty"`
+
+	// ListVersion The organization's list version it was priced with; 0 for the built-in list only
+	ListVersion *int64 `json:"list_version,omitempty"`
+
+	// Match Absent when no row prices the model
+	Match    *CustomModelPriceMatch `json:"match,omitempty"`
+	Model    *string                `json:"model,omitempty"`
+	Provider *string                `json:"provider,omitempty"`
+}
+
+// CustomModelPriceResolutionCostSource defines model for CustomModelPriceResolution.CostSource.
+type CustomModelPriceResolutionCostSource string
+
+// CustomModelPriceResolveRequest defines model for CustomModelPriceResolveRequest.
+type CustomModelPriceResolveRequest struct {
+	Model    string  `json:"model"`
+	Provider *string `json:"provider,omitempty"`
+
+	// Usage A span's usage, with the keys an SDK sends; empty prices nothing
+	Usage *map[string]int32 `json:"usage,omitempty"`
+}
+
+// CustomModelPriceRow One of the organization's price rows, in the shape the replace endpoint accepts back
+type CustomModelPriceRow struct {
+	AliasOf *CustomModelPriceAliasOf `json:"alias_of,omitempty"`
+
+	// CacheReadPrice USD per 1M cached input tokens read; absent means the built-in rate
+	CacheReadPrice *string `json:"cache_read_price,omitempty"`
+
+	// CacheWritePrice USD per 1M input tokens written to the cache; absent means the built-in rate
+	CacheWritePrice *string             `json:"cache_write_price,omitempty"`
+	CreatedAt       *time.Time          `json:"created_at,omitempty"`
+	CreatedBy       *string             `json:"created_by,omitempty"`
+	Id              *openapi_types.UUID `json:"id,omitempty"`
+
+	// InputPrice USD per 1M input tokens; absent means the built-in rate
+	InputPrice    *string                  `json:"input_price,omitempty"`
+	Kind          *CustomModelPriceRowKind `json:"kind,omitempty"`
+	LastUpdatedAt *time.Time               `json:"last_updated_at,omitempty"`
+	LastUpdatedBy *string                  `json:"last_updated_by,omitempty"`
+	Model         *string                  `json:"model,omitempty"`
+	Note          *string                  `json:"note,omitempty"`
+
+	// OutputPrice USD per 1M output tokens; absent means the built-in rate
+	OutputPrice *string `json:"output_price,omitempty"`
+
+	// Provider Empty means any provider
+	Provider *string `json:"provider,omitempty"`
+}
+
+// CustomModelPriceRowKind defines model for CustomModelPriceRow.Kind.
+type CustomModelPriceRowKind string
+
 // DashboardPagePublic defines model for DashboardPage_Public.
 type DashboardPagePublic struct {
 	Content    *[]DashboardPublic `json:"content,omitempty"`
@@ -9159,6 +9509,17 @@ type Permission struct {
 	PermissionName  *string `json:"permissionName,omitempty"`
 	PermissionValue *string `json:"permissionValue,omitempty"`
 }
+
+// Problem defines model for Problem.
+type Problem struct {
+	Code    *ProblemCode `json:"code,omitempty"`
+	Field   *string      `json:"field,omitempty"`
+	Message *string      `json:"message,omitempty"`
+	Row     *int32       `json:"row,omitempty"`
+}
+
+// ProblemCode defines model for Problem.Code.
+type ProblemCode string
 
 // ProjectMetricRequestPublic defines model for ProjectMetricRequest_Public.
 type ProjectMetricRequestPublic struct {
@@ -11662,6 +12023,17 @@ type ListJobsParams struct {
 	Size      *int32              `form:"size,omitempty" json:"size,omitempty"`
 }
 
+// ReplaceModelPricesParams defines parameters for ReplaceModelPrices.
+type ReplaceModelPricesParams struct {
+	DryRun *bool `form:"dry_run,omitempty" json:"dry_run,omitempty"`
+}
+
+// FindModelPriceHistoryParams defines parameters for FindModelPriceHistory.
+type FindModelPriceHistoryParams struct {
+	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
+	Size *int32 `form:"size,omitempty" json:"size,omitempty"`
+}
+
 // ReplaceOllieStateParams defines parameters for ReplaceOllieState.
 type ReplaceOllieStateParams struct {
 	ContentLength *int64 `json:"Content-Length,omitempty"`
@@ -12328,6 +12700,12 @@ type EvaluateThreadsJSONRequestBody = ManualEvaluationRequest
 
 // EvaluateTracesJSONRequestBody defines body for EvaluateTraces for application/json ContentType.
 type EvaluateTracesJSONRequestBody = ManualEvaluationRequest
+
+// ReplaceModelPricesJSONRequestBody defines body for ReplaceModelPrices for application/json ContentType.
+type ReplaceModelPricesJSONRequestBody = CustomModelPriceReplace
+
+// ResolveModelPriceJSONRequestBody defines body for ResolveModelPrice for application/json ContentType.
+type ResolveModelPriceJSONRequestBody = CustomModelPriceResolveRequest
 
 // ListModelsJSONRequestBody defines body for ListModels for application/json ContentType.
 type ListModelsJSONRequestBody = OllamaInstanceBaseUrlRequest
@@ -15596,6 +15974,56 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/private/manual-evaluation/traces (the `EvaluateTraces` operationId).
 	EvaluateTraces(ctx context.Context, body EvaluateTracesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FindModelPrices Find model prices
+	//
+	// The organization's price rows and the list version; an empty list at version 0 when the workspace has no organization
+	//
+	// Corresponds with GET /v1/private/model-prices (the `FindModelPrices` operationId).
+	FindModelPrices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplaceModelPricesWithBody Replace model prices
+	//
+	// Replaces the organization's whole list in one go. With dry_run=true it returns what would change and saves nothing
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/private/model-prices (the `ReplaceModelPrices` operationId).
+	ReplaceModelPricesWithBody(ctx context.Context, params *ReplaceModelPricesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplaceModelPrices Replace model prices
+	//
+	// Replaces the organization's whole list in one go. With dry_run=true it returns what would change and saves nothing
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/private/model-prices (the `ReplaceModelPrices` operationId).
+	ReplaceModelPrices(ctx context.Context, params *ReplaceModelPricesParams, body ReplaceModelPricesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FindModelPriceHistory Find model price history
+	//
+	// Every saved change, newest first
+	//
+	// Corresponds with GET /v1/private/model-prices/history (the `FindModelPriceHistory` operationId).
+	FindModelPriceHistory(ctx context.Context, params *FindModelPriceHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveModelPriceWithBody Resolve a model price
+	//
+	// Which price applies to a model in this workspace, and what a span with the given usage would cost
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/model-prices/resolve (the `ResolveModelPrice` operationId).
+	ResolveModelPriceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveModelPrice Resolve a model price
+	//
+	// Which price applies to a model in this workspace, and what a span with the given usage would cost
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/model-prices/resolve (the `ResolveModelPrice` operationId).
+	ResolveModelPrice(ctx context.Context, body ResolveModelPriceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListModelsWithBody List available Ollama models
 	//
@@ -19581,441 +20009,6 @@ func (c *Client) RunDashboardWidgetQuery(ctx context.Context, dashboardId openap
 // Corresponds with GET /v1/private/datasets (the `FindDatasets` operationId).
 func (c *Client) FindDatasets(ctx context.Context, params *FindDatasetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFindDatasetsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetWithBody Create dataset
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets (the `CreateDataset` operationId).
-func (c *Client) CreateDatasetWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDataset Create dataset
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets (the `CreateDataset` operationId).
-func (c *Client) CreateDataset(ctx context.Context, body CreateDatasetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDatasetByNameWithBody Delete dataset by name
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/delete (the `DeleteDatasetByName` operationId).
-func (c *Client) DeleteDatasetByNameWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetByNameRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDatasetByName Delete dataset by name
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/delete (the `DeleteDatasetByName` operationId).
-func (c *Client) DeleteDatasetByName(ctx context.Context, body DeleteDatasetByNameJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetByNameRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDatasetsBatchWithBody Delete datasets
-//
-// Delete datasets batch.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/delete-batch (the `DeleteDatasetsBatch` operationId).
-func (c *Client) DeleteDatasetsBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetsBatchRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDatasetsBatch Delete datasets
-//
-// Delete datasets batch.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/delete-batch (the `DeleteDatasetsBatch` operationId).
-func (c *Client) DeleteDatasetsBatch(ctx context.Context, body DeleteDatasetsBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetsBatchRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetExportJobs Get all dataset export jobs
-//
-// Retrieves all export jobs for the workspace. This is used to restore the export panel state after page refresh.
-//
-// Corresponds with GET /v1/private/datasets/export-jobs (the `GetDatasetExportJobs` operationId).
-func (c *Client) GetDatasetExportJobs(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetExportJobsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDatasetExportJob Get dataset export job status
-//
-// Retrieves the current status of a dataset export job.
-//
-// Corresponds with GET /v1/private/datasets/export-jobs/{jobId} (the `GetDatasetExportJob` operationId).
-func (c *Client) GetDatasetExportJob(ctx context.Context, jobId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDatasetExportJobRequest(c.Server, jobId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DownloadDatasetExport Download dataset export file
-//
-// Downloads the exported CSV file for a completed export job. This endpoint proxies the file download to avoid exposing internal storage URLs.
-//
-// Corresponds with GET /v1/private/datasets/export-jobs/{jobId}/download (the `DownloadDatasetExport` operationId).
-func (c *Client) DownloadDatasetExport(ctx context.Context, jobId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDownloadDatasetExportRequest(c.Server, jobId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// MarkDatasetExportJobViewed Mark dataset export job as viewed
-//
-// Marks a dataset export job as viewed by setting the viewed_at timestamp. This is used to track that a user has seen a failed job's error message. This operation is idempotent.
-//
-// Corresponds with PUT /v1/private/datasets/export-jobs/{jobId}/mark-viewed (the `MarkDatasetExportJobViewed` operationId).
-func (c *Client) MarkDatasetExportJobViewed(ctx context.Context, jobId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewMarkDatasetExportJobViewedRequest(c.Server, jobId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrUpdateDatasetItemsWithBody Create/update dataset items
-//
-// Create/update dataset items based on dataset item id.
-// Each item's 'id' field is the stable identifier and upsert key.
-// Provide it to update an existing item, or omit it to create a new one.
-//
-// Set 'copy_from_dataset_id' and 'copy_from_version_id' together to read carry-forward rows
-// from the supplied (dataset, version) pair instead of the destination's prior version. When
-// the fields are null, carry-forward rows are read from the destination's prior version.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v1/private/datasets/items (the `CreateOrUpdateDatasetItems` operationId).
-func (c *Client) CreateOrUpdateDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrUpdateDatasetItemsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrUpdateDatasetItems Create/update dataset items
-//
-// Create/update dataset items based on dataset item id.
-// Each item's 'id' field is the stable identifier and upsert key.
-// Provide it to update an existing item, or omit it to create a new one.
-//
-// Set 'copy_from_dataset_id' and 'copy_from_version_id' together to read carry-forward rows
-// from the supplied (dataset, version) pair instead of the destination's prior version. When
-// the fields are null, carry-forward rows are read from the destination's prior version.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v1/private/datasets/items (the `CreateOrUpdateDatasetItems` operationId).
-func (c *Client) CreateOrUpdateDatasetItems(ctx context.Context, body CreateOrUpdateDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrUpdateDatasetItemsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// BatchUpdateDatasetItemsWithBody Batch update dataset items
-//
-// Update multiple dataset items.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/private/datasets/items/batch (the `BatchUpdateDatasetItems` operationId).
-func (c *Client) BatchUpdateDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewBatchUpdateDatasetItemsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// BatchUpdateDatasetItems Batch update dataset items
-//
-// Update multiple dataset items.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/private/datasets/items/batch (the `BatchUpdateDatasetItems` operationId).
-func (c *Client) BatchUpdateDatasetItems(ctx context.Context, body BatchUpdateDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewBatchUpdateDatasetItemsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDatasetItemsWithBody Delete dataset items
-//
-// Delete dataset items using one of two modes:
-// 1. **Delete by IDs**: Provide 'item_ids' to delete specific items by their IDs
-// 2. **Delete by filters**: Provide 'dataset_id' with optional 'filters' to delete items matching criteria
-//
-// When using filters, an empty 'filters' array will delete all items in the specified dataset.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/items/delete (the `DeleteDatasetItems` operationId).
-func (c *Client) DeleteDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetItemsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDatasetItems Delete dataset items
-//
-// Delete dataset items using one of two modes:
-// 1. **Delete by IDs**: Provide 'item_ids' to delete specific items by their IDs
-// 2. **Delete by filters**: Provide 'dataset_id' with optional 'filters' to delete items matching criteria
-//
-// When using filters, an empty 'filters' array will delete all items in the specified dataset.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/items/delete (the `DeleteDatasetItems` operationId).
-func (c *Client) DeleteDatasetItems(ctx context.Context, body DeleteDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDatasetItemsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StreamDatasetExperimentItemsWithBody Stream a dataset's experiment items
-//
-// Stream the experiment items of every regular experiment on a dataset, one experiment item per line.
-// Optimizer trial, mini-batch and mutation experiments are excluded.
-//
-// Rows are ordered by experiment, then dataset item. To read the next page, send the id of the last row
-// received as last_retrieved_id; a page with fewer rows than the limit is the last one. Optionally also
-// send its experiment_id as last_retrieved_experiment_id: it is only used if that row was deleted, to
-// resume from the start of its experiment instead of from the start of the stream.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/items/experiments/items/stream (the `StreamDatasetExperimentItems` operationId).
-func (c *Client) StreamDatasetExperimentItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStreamDatasetExperimentItemsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StreamDatasetExperimentItems Stream a dataset's experiment items
-//
-// Stream the experiment items of every regular experiment on a dataset, one experiment item per line.
-// Optimizer trial, mini-batch and mutation experiments are excluded.
-//
-// Rows are ordered by experiment, then dataset item. To read the next page, send the id of the last row
-// received as last_retrieved_id; a page with fewer rows than the limit is the last one. Optionally also
-// send its experiment_id as last_retrieved_experiment_id: it is only used if that row was deleted, to
-// resume from the start of its experiment instead of from the start of the stream.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/items/experiments/items/stream (the `StreamDatasetExperimentItems` operationId).
-func (c *Client) StreamDatasetExperimentItems(ctx context.Context, body StreamDatasetExperimentItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStreamDatasetExperimentItemsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetItemsFromCsvWithBody Create dataset items from CSV file
-//
-// Create dataset items from uploaded CSV file. CSV should have headers in the first row. Processing happens asynchronously in batches.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/items/from-csv (the `CreateDatasetItemsFromCsv` operationId).
-func (c *Client) CreateDatasetItemsFromCsvWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetItemsFromCsvRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDatasetItemsFromJsonWithBody Create dataset items from JSON file
-//
-// Create dataset items from an uploaded JSON or JSONL file. JSON files must contain a top-level array of objects.
-// JSONL files contain one JSON object per non-blank line; multi-line JSON objects are not supported.
-// Reserved keys (id, source, description, tags, evaluators, execution_policy) are extracted into the
-// corresponding DatasetItem fields; all remaining keys form the item's data map and preserve their JSON types.
-// To link dataset items to specific traces or spans use the dedicated /items/from-traces or /items/from-spans endpoints.
-// Processing happens asynchronously in batches. With dataset versioning enabled, a supplied id acts as an upsert key.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/items/from-json (the `CreateDatasetItemsFromJson` operationId).
-func (c *Client) CreateDatasetItemsFromJsonWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDatasetItemsFromJsonRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StreamDatasetItemsWithBody Stream dataset items
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/datasets/items/stream (the `StreamDatasetItems` operationId).
-func (c *Client) StreamDatasetItemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStreamDatasetItemsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StreamDatasetItems Stream dataset items
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/datasets/items/stream (the `StreamDatasetItems` operationId).
-func (c *Client) StreamDatasetItems(ctx context.Context, body StreamDatasetItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStreamDatasetItemsRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}

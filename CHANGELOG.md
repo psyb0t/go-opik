@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.1, 2026-12-05
+
+- Updated the doc comments on `GuardrailsValidationRequest.Validations` and `ValidationDescriptor`. They now say a custom classifier counts as one question toward the 64 question limit, like prompt injection. No code or signature changes.
+
 ## v0.11.0, 2026-12-04
 
 - Added `FindModelPrices` and `FindModelPricesWithResponse`. They call `GET /v1/private/model-prices` to list custom model prices. Added `FindModelPricesResponse`, `CustomModelPriceList`, `NewFindModelPricesRequest` and `ParseFindModelPricesResponse`.

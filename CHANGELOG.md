@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.0, 2026-12-09
+
+- Breaking: `ServiceTogglesConfig.GuardrailsTrainingEnabled` is removed. It is replaced by `GuardrailsFineTuningEnabled`, with JSON key `guardrailsFineTuningEnabled`. Callers must rename the field.
+- Added `DeleteGuardrailModels`, `DeleteGuardrailModelsWithBody` and their `WithResponse` forms. They call `POST /v1/private/guardrails/models/delete` to delete several guardrail models and their runs by id. Added `DeleteGuardrailModelsJSONRequestBody`, `DeleteGuardrailModelsResponse`, `NewDeleteGuardrailModelsRequest`, `NewDeleteGuardrailModelsRequestWithBody` and `ParseDeleteGuardrailModelsResponse`.
+- Added `DeleteGuardrailPolicies`, `DeleteGuardrailPoliciesWithBody` and their `WithResponse` forms. They call `POST /v1/private/guardrails/policies/delete` to delete several guardrail policies and their rules by id. Added `DeleteGuardrailPoliciesJSONRequestBody`, `DeleteGuardrailPoliciesResponse`, `NewDeleteGuardrailPoliciesRequest`, `NewDeleteGuardrailPoliciesRequestWithBody` and `ParseDeleteGuardrailPoliciesResponse`.
+- Added `DownloadGuardrailTrainingRunDataset` and `DownloadGuardrailTrainingRunDatasetWithResponse`. They call `GET /v1/private/guardrails/models/{id}/runs/{runId}/dataset` to download the training rows as JSON Lines. Added `DownloadGuardrailTrainingRunDatasetResponse`, `NewDownloadGuardrailTrainingRunDatasetRequest` and `ParseDownloadGuardrailTrainingRunDatasetResponse`.
+- Added `Metadata` (`*JsonNode`) to `GuardrailTrainingRun`.
+- Breaking for mocks: the new methods are also on `ClientInterface` and `ClientWithResponsesInterface`. Code that implements either interface itself must add them.
+
 ## v0.11.1, 2026-12-05
 
 - Updated the doc comments on `GuardrailsValidationRequest.Validations` and `ValidationDescriptor`. They now say a custom classifier counts as one question toward the 64 question limit, like prompt injection. No code or signature changes.

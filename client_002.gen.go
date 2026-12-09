@@ -17,6 +17,59 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// RunDashboardWidgetQueryWithBody Run a saved widget query
+//
+// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/dashboards/{dashboardId}/widgets/{widgetId}/query (the `RunDashboardWidgetQuery` operationId).
+func (c *Client) RunDashboardWidgetQueryWithBody(ctx context.Context, dashboardId openapi_types.UUID, widgetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRunDashboardWidgetQueryRequestWithBody(c.Server, dashboardId, widgetId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RunDashboardWidgetQuery Run a saved widget query
+//
+// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/dashboards/{dashboardId}/widgets/{widgetId}/query (the `RunDashboardWidgetQuery` operationId).
+func (c *Client) RunDashboardWidgetQuery(ctx context.Context, dashboardId openapi_types.UUID, widgetId string, body RunDashboardWidgetQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRunDashboardWidgetQueryRequest(c.Server, dashboardId, widgetId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FindDatasets Find datasets
+//
+// Corresponds with GET /v1/private/datasets (the `FindDatasets` operationId).
+func (c *Client) FindDatasets(ctx context.Context, params *FindDatasetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindDatasetsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CreateDatasetWithBody Create dataset
 //
 // Takes any type of body and a specified content type.
@@ -1965,6 +2018,44 @@ func (c *Client) CreateGuardrailModelWithBody(ctx context.Context, contentType s
 	return c.Client.Do(req)
 }
 
+// DeleteGuardrailModelsWithBody Delete guardrail models
+//
+// Delete guardrail models by id, with their runs: all of them or none. Ids the workspace does not have are skipped
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/guardrails/models/delete (the `DeleteGuardrailModels` operationId).
+func (c *Client) DeleteGuardrailModelsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteGuardrailModelsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteGuardrailModels Delete guardrail models
+//
+// Delete guardrail models by id, with their runs: all of them or none. Ids the workspace does not have are skipped
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/guardrails/models/delete (the `DeleteGuardrailModels` operationId).
+func (c *Client) DeleteGuardrailModels(ctx context.Context, body DeleteGuardrailModelsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteGuardrailModelsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteGuardrailModel Delete guardrail model
 //
 // Delete a guardrail model and its runs.
@@ -2107,6 +2198,23 @@ func (c *Client) CancelGuardrailTrainingRun(ctx context.Context, id openapi_type
 	return c.Client.Do(req)
 }
 
+// DownloadGuardrailTrainingRunDataset Download guardrail model training run dataset
+//
+// The labelled rows the run trained on, as stored for the trainer: JSON Lines in UTF-8, one {"text", "label"} object per line, sent as an attachment. An attempt after the first serves the file of the attempt it trains on. The file stays until the model is deleted
+//
+// Corresponds with GET /v1/private/guardrails/models/{id}/runs/{runId}/dataset (the `DownloadGuardrailTrainingRunDataset` operationId).
+func (c *Client) DownloadGuardrailTrainingRunDataset(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadGuardrailTrainingRunDatasetRequest(c.Server, id, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // FindGuardrailPolicies Find guardrail policies
 //
 // Find guardrail policies in a workspace.
@@ -2152,6 +2260,44 @@ func (c *Client) CreateGuardrailPolicyWithBody(ctx context.Context, contentType 
 // Corresponds with POST /v1/private/guardrails/policies (the `CreateGuardrailPolicy` operationId).
 func (c *Client) CreateGuardrailPolicy(ctx context.Context, body CreateGuardrailPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateGuardrailPolicyRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteGuardrailPoliciesWithBody Delete guardrail policies
+//
+// Delete guardrail policies by id, with their rules. Ids the workspace does not have are skipped
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/private/guardrails/policies/delete (the `DeleteGuardrailPolicies` operationId).
+func (c *Client) DeleteGuardrailPoliciesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteGuardrailPoliciesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteGuardrailPolicies Delete guardrail policies
+//
+// Delete guardrail policies by id, with their rules. Ids the workspace does not have are skipped
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/private/guardrails/policies/delete (the `DeleteGuardrailPolicies` operationId).
+func (c *Client) DeleteGuardrailPolicies(ctx context.Context, body DeleteGuardrailPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteGuardrailPoliciesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15372,6 +15518,46 @@ func NewCreateGuardrailModelRequestWithBody(server string, contentType string, b
 	return req, nil
 }
 
+// NewDeleteGuardrailModelsRequest calls the generic DeleteGuardrailModels builder with application/json body
+func NewDeleteGuardrailModelsRequest(server string, body DeleteGuardrailModelsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteGuardrailModelsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDeleteGuardrailModelsRequestWithBody constructs an http.Request for the DeleteGuardrailModels method, with any body, and a specified content type
+func NewDeleteGuardrailModelsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/guardrails/models/delete")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewDeleteGuardrailModelRequest constructs an http.Request for the DeleteGuardrailModel method
 func NewDeleteGuardrailModelRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -15678,6 +15864,47 @@ func NewCancelGuardrailTrainingRunRequest(server string, id openapi_types.UUID, 
 	return req, nil
 }
 
+// NewDownloadGuardrailTrainingRunDatasetRequest constructs an http.Request for the DownloadGuardrailTrainingRunDataset method
+func NewDownloadGuardrailTrainingRunDatasetRequest(server string, id openapi_types.UUID, runId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/guardrails/models/%s/runs/%s/dataset", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewFindGuardrailPoliciesRequest constructs an http.Request for the FindGuardrailPolicies method
 func NewFindGuardrailPoliciesRequest(server string, params *FindGuardrailPoliciesParams) (*http.Request, error) {
 	var err error
@@ -15813,6 +16040,46 @@ func NewCreateGuardrailPolicyRequestWithBody(server string, contentType string, 
 	}
 
 	operationPath := fmt.Sprintf("/v1/private/guardrails/policies")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteGuardrailPoliciesRequest calls the generic DeleteGuardrailPolicies builder with application/json body
+func NewDeleteGuardrailPoliciesRequest(server string, body DeleteGuardrailPoliciesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteGuardrailPoliciesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDeleteGuardrailPoliciesRequestWithBody constructs an http.Request for the DeleteGuardrailPolicies method, with any body, and a specified content type
+func NewDeleteGuardrailPoliciesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/private/guardrails/policies/delete")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -19754,248 +20021,6 @@ func NewFindExperimentsByProjectRequest(server string, projectId openapi_types.U
 		if params.ForceSorting != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force_sorting", *params.ForceSorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewFindOptimizationsByProjectRequest constructs an http.Request for the FindOptimizationsByProject method
-func NewFindOptimizationsByProjectRequest(server string, projectId openapi_types.UUID, params *FindOptimizationsByProjectParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/optimizations", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Size != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.DatasetId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset_id", *params.DatasetId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.DatasetName != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset_name", *params.DatasetName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.DatasetDeleted != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dataset_deleted", *params.DatasetDeleted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Filters != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetPromptsByProjectRequest constructs an http.Request for the GetPromptsByProject method
-func NewGetPromptsByProjectRequest(server string, projectId openapi_types.UUID, params *GetPromptsByProjectParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/private/projects/%s/prompts", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Size != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Sorting != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Filters != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

@@ -8857,6 +8857,7 @@ type GuardrailTrainingRun struct {
 	Id            *openapi_types.UUID         `json:"id,omitempty"`
 	LastUpdatedAt *time.Time                  `json:"last_updated_at,omitempty"`
 	LastUpdatedBy *string                     `json:"last_updated_by,omitempty"`
+	Metadata      *JsonNode                   `json:"metadata,omitempty"`
 	ModelId       *openapi_types.UUID         `json:"model_id,omitempty"`
 	Status        *GuardrailTrainingRunStatus `json:"status,omitempty"`
 
@@ -10368,7 +10369,7 @@ type ServiceTogglesConfig struct {
 	ExportEnabled                      bool   `json:"exportEnabled"`
 	GeminiProviderEnabled              bool   `json:"geminiProviderEnabled"`
 	GuardrailsEnabled                  bool   `json:"guardrailsEnabled"`
-	GuardrailsTrainingEnabled          bool   `json:"guardrailsTrainingEnabled"`
+	GuardrailsFineTuningEnabled        bool   `json:"guardrailsFineTuningEnabled"`
 	GuardrailsValidationsEnabled       bool   `json:"guardrailsValidationsEnabled"`
 	ModelPricesEnabled                 bool   `json:"modelPricesEnabled"`
 	OllamaProviderEnabled              bool   `json:"ollamaProviderEnabled"`
@@ -12626,6 +12627,9 @@ type CreateGuardrailsJSONRequestBody = GuardrailBatchWrite
 // CreateGuardrailModelMultipartRequestBody defines body for CreateGuardrailModel for multipart/form-data ContentType.
 type CreateGuardrailModelMultipartRequestBody CreateGuardrailModelMultipartBody
 
+// DeleteGuardrailModelsJSONRequestBody defines body for DeleteGuardrailModels for application/json ContentType.
+type DeleteGuardrailModelsJSONRequestBody = BatchDelete
+
 // UpdateGuardrailModelJSONRequestBody defines body for UpdateGuardrailModel for application/json ContentType.
 type UpdateGuardrailModelJSONRequestBody = GuardrailModelUpdate
 
@@ -12634,6 +12638,9 @@ type RetrainGuardrailModelMultipartRequestBody RetrainGuardrailModelMultipartBod
 
 // CreateGuardrailPolicyJSONRequestBody defines body for CreateGuardrailPolicy for application/json ContentType.
 type CreateGuardrailPolicyJSONRequestBody = GuardrailPolicyWrite
+
+// DeleteGuardrailPoliciesJSONRequestBody defines body for DeleteGuardrailPolicies for application/json ContentType.
+type DeleteGuardrailPoliciesJSONRequestBody = BatchDelete
 
 // UpdateGuardrailPolicyJSONRequestBody defines body for UpdateGuardrailPolicy for application/json ContentType.
 type UpdateGuardrailPolicyJSONRequestBody = GuardrailPolicyWrite
@@ -15371,6 +15378,24 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/private/guardrails/models (the `CreateGuardrailModel` operationId).
 	CreateGuardrailModelWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteGuardrailModelsWithBody Delete guardrail models
+	//
+	// Delete guardrail models by id, with their runs: all of them or none. Ids the workspace does not have are skipped
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/guardrails/models/delete (the `DeleteGuardrailModels` operationId).
+	DeleteGuardrailModelsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteGuardrailModels Delete guardrail models
+	//
+	// Delete guardrail models by id, with their runs: all of them or none. Ids the workspace does not have are skipped
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/guardrails/models/delete (the `DeleteGuardrailModels` operationId).
+	DeleteGuardrailModels(ctx context.Context, body DeleteGuardrailModelsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteGuardrailModel Delete guardrail model
 	//
 	// Delete a guardrail model and its runs.
@@ -15433,6 +15458,13 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/private/guardrails/models/{id}/runs/{runId}/cancel (the `CancelGuardrailTrainingRun` operationId).
 	CancelGuardrailTrainingRun(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DownloadGuardrailTrainingRunDataset Download guardrail model training run dataset
+	//
+	// The labelled rows the run trained on, as stored for the trainer: JSON Lines in UTF-8, one {"text", "label"} object per line, sent as an attachment. An attempt after the first serves the file of the attempt it trains on. The file stays until the model is deleted
+	//
+	// Corresponds with GET /v1/private/guardrails/models/{id}/runs/{runId}/dataset (the `DownloadGuardrailTrainingRunDataset` operationId).
+	DownloadGuardrailTrainingRunDataset(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FindGuardrailPolicies Find guardrail policies
 	//
 	// Find guardrail policies in a workspace.
@@ -15457,6 +15489,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/private/guardrails/policies (the `CreateGuardrailPolicy` operationId).
 	CreateGuardrailPolicy(ctx context.Context, body CreateGuardrailPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteGuardrailPoliciesWithBody Delete guardrail policies
+	//
+	// Delete guardrail policies by id, with their rules. Ids the workspace does not have are skipped
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/guardrails/policies/delete (the `DeleteGuardrailPolicies` operationId).
+	DeleteGuardrailPoliciesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteGuardrailPolicies Delete guardrail policies
+	//
+	// Delete guardrail policies by id, with their rules. Ids the workspace does not have are skipped
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/guardrails/policies/delete (the `DeleteGuardrailPolicies` operationId).
+	DeleteGuardrailPolicies(ctx context.Context, body DeleteGuardrailPoliciesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteGuardrailPolicy Delete guardrail policy
 	//
@@ -19956,59 +20006,6 @@ func (c *Client) UpdateDashboardWithBody(ctx context.Context, dashboardId openap
 // Corresponds with PATCH /v1/private/dashboards/{dashboardId} (the `UpdateDashboard` operationId).
 func (c *Client) UpdateDashboard(ctx context.Context, dashboardId openapi_types.UUID, body UpdateDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateDashboardRequest(c.Server, dashboardId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RunDashboardWidgetQueryWithBody Run a saved widget query
-//
-// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/dashboards/{dashboardId}/widgets/{widgetId}/query (the `RunDashboardWidgetQuery` operationId).
-func (c *Client) RunDashboardWidgetQueryWithBody(ctx context.Context, dashboardId openapi_types.UUID, widgetId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRunDashboardWidgetQueryRequestWithBody(c.Server, dashboardId, widgetId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RunDashboardWidgetQuery Run a saved widget query
-//
-// Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/dashboards/{dashboardId}/widgets/{widgetId}/query (the `RunDashboardWidgetQuery` operationId).
-func (c *Client) RunDashboardWidgetQuery(ctx context.Context, dashboardId openapi_types.UUID, widgetId string, body RunDashboardWidgetQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRunDashboardWidgetQueryRequest(c.Server, dashboardId, widgetId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FindDatasets Find datasets
-//
-// Corresponds with GET /v1/private/datasets (the `FindDatasets` operationId).
-func (c *Client) FindDatasets(ctx context.Context, params *FindDatasetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindDatasetsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}

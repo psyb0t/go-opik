@@ -17,6 +17,25 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// UpdateDashboard Update dashboard
+//
+// Update dashboard by id. Partial updates are supported - only provided fields will be updated.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/private/dashboards/{dashboardId} (the `UpdateDashboard` operationId).
+func (c *Client) UpdateDashboard(ctx context.Context, dashboardId openapi_types.UUID, body UpdateDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateDashboardRequest(c.Server, dashboardId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RunDashboardWidgetQueryWithBody Run a saved widget query
 //
 // Runs the query saved on an Ollie chart widget of this dashboard, or the query of the given input of the view version a view widget pins, over the given date range and returns its rows. The query is read from the saved widget; the request carries no SQL. Returns 501 when Ollie or Custom Charts is not enabled for the workspace.
@@ -11592,6 +11611,18 @@ func NewFindDashboardsRequest(server string, params *FindDashboardsParams) (*htt
 
 		}
 
+		if params.DashboardIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dashboard_ids", *params.DashboardIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Sorting != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sorting", *params.Sorting, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -16321,6 +16352,18 @@ func NewFindInsightsViewsRequest(server string, params *FindInsightsViewsParams)
 		if params.ProjectId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InsightsViewIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "insights_view_ids", *params.InsightsViewIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

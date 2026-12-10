@@ -7238,13 +7238,18 @@ type DashboardSavedQuery struct {
 
 // DashboardUpdatePublic defines model for DashboardUpdate_Public.
 type DashboardUpdatePublic struct {
-	Config      *JsonNodePublic            `json:"config,omitempty"`
-	Description *string                    `json:"description,omitempty"`
-	Name        *string                    `json:"name,omitempty"`
-	Type        *DashboardUpdatePublicType `json:"type,omitempty"`
+	Config      *JsonNodePublic `json:"config,omitempty"`
+	Description *string         `json:"description,omitempty"`
+	Name        *string         `json:"name,omitempty"`
+
+	// Type Deprecated: the dashboard type will be removed and dashboards will accept any widget type
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Type *DashboardUpdatePublicType `json:"type,omitempty"`
 }
 
-// DashboardUpdatePublicType defines model for DashboardUpdatePublic.Type.
+// DashboardUpdatePublicType Deprecated: the dashboard type will be removed and dashboards will accept any widget type
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DashboardUpdatePublicType string
 
 // DashboardWidgetQueryRequest defines model for DashboardWidgetQueryRequest.
@@ -7274,16 +7279,21 @@ type DashboardPublic struct {
 	Name          string              `json:"name"`
 
 	// ProjectId Project ID. Takes precedence over project_name when both are provided.
-	ProjectId   *openapi_types.UUID   `json:"project_id,omitempty"`
-	Scope       *DashboardPublicScope `json:"scope,omitempty"`
-	Type        *DashboardPublicType  `json:"type,omitempty"`
-	WorkspaceId *string               `json:"workspace_id,omitempty"`
+	ProjectId *openapi_types.UUID   `json:"project_id,omitempty"`
+	Scope     *DashboardPublicScope `json:"scope,omitempty"`
+
+	// Type Deprecated: the dashboard type will be removed and dashboards will accept any widget type
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Type        *DashboardPublicType `json:"type,omitempty"`
+	WorkspaceId *string              `json:"workspace_id,omitempty"`
 }
 
 // DashboardPublicScope defines model for DashboardPublic.Scope.
 type DashboardPublicScope string
 
-// DashboardPublicType defines model for DashboardPublic.Type.
+// DashboardPublicType Deprecated: the dashboard type will be removed and dashboards will accept any widget type
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DashboardPublicType string
 
 // DashboardWrite defines model for Dashboard_Write.
@@ -7296,11 +7306,16 @@ type DashboardWrite struct {
 	ProjectId *openapi_types.UUID `json:"project_id,omitempty"`
 
 	// ProjectName For project scope, specify either project_id or project_name. If project_name is provided and the project does not exist, it will be created. Ignored when project_id is provided. If neither is provided, the dashboard is created at workspace level.
-	ProjectName *string             `json:"project_name,omitempty"`
-	Type        *DashboardWriteType `json:"type,omitempty"`
+	ProjectName *string `json:"project_name,omitempty"`
+
+	// Type Deprecated: the dashboard type will be removed and dashboards will accept any widget type
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Type *DashboardWriteType `json:"type,omitempty"`
 }
 
-// DashboardWriteType defines model for DashboardWrite.Type.
+// DashboardWriteType Deprecated: the dashboard type will be removed and dashboards will accept any widget type
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DashboardWriteType string
 
 // DataPointNumberPublic defines model for DataPointNumber_Public.
@@ -11790,12 +11805,13 @@ type GetEvaluatorLogsByIdParams struct {
 
 // FindDashboardsParams defines parameters for FindDashboards.
 type FindDashboardsParams struct {
-	Page      *int32              `form:"page,omitempty" json:"page,omitempty"`
-	Size      *int32              `form:"size,omitempty" json:"size,omitempty"`
-	Name      *string             `form:"name,omitempty" json:"name,omitempty"`
-	ProjectId *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
-	Sorting   *string             `form:"sorting,omitempty" json:"sorting,omitempty"`
-	Filters   *string             `form:"filters,omitempty" json:"filters,omitempty"`
+	Page         *int32              `form:"page,omitempty" json:"page,omitempty"`
+	Size         *int32              `form:"size,omitempty" json:"size,omitempty"`
+	Name         *string             `form:"name,omitempty" json:"name,omitempty"`
+	ProjectId    *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+	DashboardIds *string             `form:"dashboard_ids,omitempty" json:"dashboard_ids,omitempty"`
+	Sorting      *string             `form:"sorting,omitempty" json:"sorting,omitempty"`
+	Filters      *string             `form:"filters,omitempty" json:"filters,omitempty"`
 }
 
 // FindDatasetsParams defines parameters for FindDatasets.
@@ -11946,7 +11962,7 @@ type CreateGuardrailModelMultipartBody struct {
 	// Description A note for people on what the model is for; the classifier never sees it
 	Description *string `json:"description,omitempty"`
 
-	// File JSON Lines in UTF-8, one {"text": "...", "label": "yes" | "no"} object per line, yes meaning the text violates. The deployment sets the limits; by default 20 to 50,000 rows, at least 5 per label, up to 12,000 characters each, 50 MB
+	// File JSON Lines in UTF-8, one {"text": "...", "label": "yes" | "no"} object per line, yes meaning the text violates. The deployment sets the limits; by default 20 to 5,000 rows, at least 5 per label, up to 12,000 characters each, 10 MB
 	File map[string]interface{} `json:"file"`
 	Name string                 `json:"name"`
 }
@@ -11959,7 +11975,7 @@ type FindGuardrailTrainingRunsParams struct {
 
 // RetrainGuardrailModelMultipartBody defines parameters for RetrainGuardrailModel.
 type RetrainGuardrailModelMultipartBody struct {
-	// File JSON Lines in UTF-8, one {"text": "...", "label": "yes" | "no"} object per line, yes meaning the text violates. The deployment sets the limits; by default 20 to 50,000 rows, at least 5 per label, up to 12,000 characters each, 50 MB
+	// File JSON Lines in UTF-8, one {"text": "...", "label": "yes" | "no"} object per line, yes meaning the text violates. The deployment sets the limits; by default 20 to 5,000 rows, at least 5 per label, up to 12,000 characters each, 10 MB
 	File map[string]interface{} `json:"file"`
 }
 
@@ -11978,12 +11994,13 @@ type FindGuardrailPoliciesParamsExecutionScope string
 
 // FindInsightsViewsParams defines parameters for FindInsightsViews.
 type FindInsightsViewsParams struct {
-	Page      *int32              `form:"page,omitempty" json:"page,omitempty"`
-	Size      *int32              `form:"size,omitempty" json:"size,omitempty"`
-	Name      *string             `form:"name,omitempty" json:"name,omitempty"`
-	ProjectId *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
-	Sorting   *string             `form:"sorting,omitempty" json:"sorting,omitempty"`
-	Filters   *string             `form:"filters,omitempty" json:"filters,omitempty"`
+	Page            *int32              `form:"page,omitempty" json:"page,omitempty"`
+	Size            *int32              `form:"size,omitempty" json:"size,omitempty"`
+	Name            *string             `form:"name,omitempty" json:"name,omitempty"`
+	ProjectId       *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+	InsightsViewIds *string             `form:"insights_view_ids,omitempty" json:"insights_view_ids,omitempty"`
+	Sorting         *string             `form:"sorting,omitempty" json:"sorting,omitempty"`
+	Filters         *string             `form:"filters,omitempty" json:"filters,omitempty"`
 }
 
 // ListRunnersParams defines parameters for ListRunners.
@@ -19987,25 +20004,6 @@ func (c *Client) GetDashboardById(ctx context.Context, dashboardId openapi_types
 // Corresponds with PATCH /v1/private/dashboards/{dashboardId} (the `UpdateDashboard` operationId).
 func (c *Client) UpdateDashboardWithBody(ctx context.Context, dashboardId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateDashboardRequestWithBody(c.Server, dashboardId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateDashboard Update dashboard
-//
-// Update dashboard by id. Partial updates are supported - only provided fields will be updated.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/private/dashboards/{dashboardId} (the `UpdateDashboard` operationId).
-func (c *Client) UpdateDashboard(ctx context.Context, dashboardId openapi_types.UUID, body UpdateDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDashboardRequest(c.Server, dashboardId, body)
 	if err != nil {
 		return nil, err
 	}

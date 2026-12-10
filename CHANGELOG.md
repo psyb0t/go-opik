@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.1, 2026-12-10
+
+- Added `DashboardIds` (`*string`, query key `dashboard_ids`) to `FindDashboardsParams`. `FindDashboards` sends it when set.
+- Added `InsightsViewIds` (`*string`, query key `insights_view_ids`) to `FindInsightsViewsParams`. `FindInsightsViews` sends it when set.
+- Added `JSON400` (`*ErrorMessagePublic`) and `GetJSON400` to `FindDashboardsResponse` and `FindInsightsViewsResponse`. Their parse functions now decode a 400 JSON response into it.
+- Marked the `Type` field and the `DashboardPublicType`, `DashboardWriteType` and `DashboardUpdatePublicType` types as deprecated on `DashboardPublic`, `DashboardWrite` and `DashboardUpdatePublic`. Upstream says dashboard type will be removed and dashboards will accept any widget type. Nothing is removed yet.
+- Updated the `File` doc comment on `CreateGuardrailModelMultipartBody`: the default row limit is now 20 to 5,000, not 20 to 50,000.
+
 ## v0.12.0, 2026-12-09
 
 - Breaking: `ServiceTogglesConfig.GuardrailsTrainingEnabled` is removed. It is replaced by `GuardrailsFineTuningEnabled`, with JSON key `guardrailsFineTuningEnabled`. Callers must rename the field.

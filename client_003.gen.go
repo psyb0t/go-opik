@@ -14498,11 +14498,18 @@ type FindDashboardsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DashboardPagePublic
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorMessagePublic
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r FindDashboardsResponse) GetJSON200() *DashboardPagePublic {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r FindDashboardsResponse) GetJSON400() *ErrorMessagePublic {
+	return r.JSON400
 }
 
 // GetBody returns the raw response body bytes
@@ -18801,11 +18808,18 @@ type FindInsightsViewsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DashboardPagePublic
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorMessagePublic
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r FindInsightsViewsResponse) GetJSON200() *DashboardPagePublic {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r FindInsightsViewsResponse) GetJSON400() *ErrorMessagePublic {
+	return r.JSON400
 }
 
 // GetBody returns the raw response body bytes
@@ -20006,14 +20020,4 @@ type CreateBridgeCommandResponse struct {
 	JSON429 *ErrorMessage
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *CreateBridgeCommandResponse201Headers
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateBridgeCommandResponse) GetJSON201() *BridgeCommandSubmitResponse {
-	return r.JSON201
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r CreateBridgeCommandResponse) GetJSON404() *ErrorMessage {
-	return r.JSON404
 }

@@ -14,6 +14,16 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateBridgeCommandResponse) GetJSON201() *BridgeCommandSubmitResponse {
+	return r.JSON201
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateBridgeCommandResponse) GetJSON404() *ErrorMessage {
+	return r.JSON404
+}
+
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
 func (r CreateBridgeCommandResponse) GetJSON409() *ErrorMessage {
 	return r.JSON409
@@ -17515,6 +17525,13 @@ func ParseFindDashboardsResponse(rsp *http.Response) (*FindDashboardsResponse, e
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorMessagePublic
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	}
 

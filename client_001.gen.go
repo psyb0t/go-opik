@@ -1506,6 +1506,30 @@ func (e CreateSessionRequestType) Valid() bool {
 	}
 }
 
+// Defines values for CustomModelPriceCatalogEntryType.
+const (
+	CustomModelPriceCatalogEntryTypeAlias    CustomModelPriceCatalogEntryType = "alias"
+	CustomModelPriceCatalogEntryTypeCustom   CustomModelPriceCatalogEntryType = "custom"
+	CustomModelPriceCatalogEntryTypeDefault  CustomModelPriceCatalogEntryType = "default"
+	CustomModelPriceCatalogEntryTypeOverride CustomModelPriceCatalogEntryType = "override"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceCatalogEntryType enum.
+func (e CustomModelPriceCatalogEntryType) Valid() bool {
+	switch e {
+	case CustomModelPriceCatalogEntryTypeAlias:
+		return true
+	case CustomModelPriceCatalogEntryTypeCustom:
+		return true
+	case CustomModelPriceCatalogEntryTypeDefault:
+		return true
+	case CustomModelPriceCatalogEntryTypeOverride:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CustomModelPriceHistoryEntryAction.
 const (
 	CustomModelPriceHistoryEntryActionCreated CustomModelPriceHistoryEntryAction = "created"
@@ -7057,6 +7081,46 @@ type CustomModelPriceAliasOf struct {
 	Provider *string `json:"provider,omitempty"`
 }
 
+// CustomModelPriceCatalog defines model for CustomModelPriceCatalog.
+type CustomModelPriceCatalog struct {
+	// Entries The organization's rows by model and provider, then the built-in prices, by provider and model, less those a row of the same model and provider replaces
+	Entries *[]CustomModelPriceCatalogEntry `json:"entries,omitempty"`
+
+	// Version The list's version, as the list returns it; send it back as expected_version
+	Version *int64 `json:"version,omitempty"`
+}
+
+// CustomModelPriceCatalogEntry A model the organization can price with: one of its rows, or a built-in price no row of the same model and provider replaces
+type CustomModelPriceCatalogEntry struct {
+	// AliasPrices Rates in USD per 1M tokens, in the format price rows use; null when not set
+	AliasPrices *CustomModelPriceRates `json:"alias_prices,omitempty"`
+
+	// BuiltIn Rates in USD per 1M tokens, in the format price rows use; null when not set
+	BuiltIn *CustomModelPriceRates `json:"built_in,omitempty"`
+
+	// Mode The built-in price's mode, such as chat or embedding; null without a built-in price
+	Mode *string `json:"mode,omitempty"`
+
+	// Model The row's model as saved, or the built-in price's model as its price file spells it
+	Model *string `json:"model,omitempty"`
+
+	// PricedBy For a default, the organization's row under another name or provider that prices its spans now; null otherwise
+	PricedBy *CustomModelPriceRowRef `json:"priced_by,omitempty"`
+
+	// Prices Rates in USD per 1M tokens, in the format price rows use; null when not set
+	Prices *CustomModelPriceRates `json:"prices,omitempty"`
+
+	// Provider Empty means any provider
+	Provider *string `json:"provider,omitempty"`
+
+	// Row One of the organization's price rows, in the shape the replace endpoint accepts back
+	Row  *CustomModelPriceRow              `json:"row,omitempty"`
+	Type *CustomModelPriceCatalogEntryType `json:"type,omitempty"`
+}
+
+// CustomModelPriceCatalogEntryType defines model for CustomModelPriceCatalogEntry.Type.
+type CustomModelPriceCatalogEntryType string
+
 // CustomModelPriceChange defines model for CustomModelPriceChange.
 type CustomModelPriceChange struct {
 	// After One of the organization's price rows, in the shape the replace endpoint accepts back
@@ -7131,6 +7195,17 @@ type CustomModelPriceMatch struct {
 type CustomModelPriceProblems struct {
 	Errors   *[]Problem `json:"errors,omitempty"`
 	Warnings *[]Problem `json:"warnings,omitempty"`
+}
+
+// CustomModelPriceRates Rates in USD per 1M tokens, in the format price rows use; null when not set
+type CustomModelPriceRates struct {
+	// CacheReadPrice Cached input tokens read
+	CacheReadPrice *string `json:"cache_read_price,omitempty"`
+
+	// CacheWritePrice Input tokens written to the cache
+	CacheWritePrice *string `json:"cache_write_price,omitempty"`
+	InputPrice      *string `json:"input_price,omitempty"`
+	OutputPrice     *string `json:"output_price,omitempty"`
 }
 
 // CustomModelPriceReplace defines model for CustomModelPriceReplace.
@@ -7215,6 +7290,14 @@ type CustomModelPriceRow struct {
 
 // CustomModelPriceRowKind defines model for CustomModelPriceRow.Kind.
 type CustomModelPriceRowKind string
+
+// CustomModelPriceRowRef For a default, the organization's row under another name or provider that prices its spans now; null otherwise
+type CustomModelPriceRowRef struct {
+	Model *string `json:"model,omitempty"`
+
+	// Provider Empty means any provider
+	Provider *string `json:"provider,omitempty"`
+}
 
 // DashboardPagePublic defines model for DashboardPage_Public.
 type DashboardPagePublic struct {
@@ -9524,6 +9607,18 @@ type PercentageValuesPublic struct {
 type Permission struct {
 	PermissionName  *string `json:"permissionName,omitempty"`
 	PermissionValue *string `json:"permissionValue,omitempty"`
+}
+
+// PinnedInsightsView defines model for PinnedInsightsView.
+type PinnedInsightsView struct {
+	Id   *openapi_types.UUID `json:"id,omitempty"`
+	Name *string             `json:"name,omitempty"`
+}
+
+// PinnedInsightsViews defines model for PinnedInsightsViews.
+type PinnedInsightsViews struct {
+	Defaults *[]PinnedInsightsView `json:"defaults,omitempty"`
+	Pinned   *[]PinnedInsightsView `json:"pinned,omitempty"`
 }
 
 // Problem defines model for Problem.
@@ -12001,6 +12096,12 @@ type FindInsightsViewsParams struct {
 	InsightsViewIds *string             `form:"insights_view_ids,omitempty" json:"insights_view_ids,omitempty"`
 	Sorting         *string             `form:"sorting,omitempty" json:"sorting,omitempty"`
 	Filters         *string             `form:"filters,omitempty" json:"filters,omitempty"`
+}
+
+// FindPinnedInsightsViewsParams defines parameters for FindPinnedInsightsViews.
+type FindPinnedInsightsViewsParams struct {
+	ProjectId       openapi_types.UUID `form:"project_id" json:"project_id"`
+	InsightsViewIds *string            `form:"insights_view_ids,omitempty" json:"insights_view_ids,omitempty"`
 }
 
 // ListRunnersParams defines parameters for ListRunners.
@@ -15616,6 +15717,13 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/private/insights-views/delete-batch (the `DeleteInsightsViewsBatch` operationId).
 	DeleteInsightsViewsBatch(ctx context.Context, body DeleteInsightsViewsBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FindPinnedInsightsViews Find pinned insights views
+	//
+	// Find the requested insights views of a project and the project's default insights views. The first call for a project creates its default insights views
+	//
+	// Corresponds with GET /v1/private/insights-views/pinned (the `FindPinnedInsightsViews` operationId).
+	FindPinnedInsightsViews(ctx context.Context, params *FindPinnedInsightsViewsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteInsightsView Delete insights view
 	//
 	// Delete insights view by id.
@@ -16066,6 +16174,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/private/model-prices (the `ReplaceModelPrices` operationId).
 	ReplaceModelPrices(ctx context.Context, params *ReplaceModelPricesParams, body ReplaceModelPricesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FindModelPriceCatalog Find the model price catalog
+	//
+	// Every model the organization can price with: its rows by model and provider, then the built-in prices no row replaces, by provider and model, each with its type and the rates a new span pays. Only the built-in prices, at version 0, when the workspace has no organization
+	//
+	// Corresponds with GET /v1/private/model-prices/catalog (the `FindModelPriceCatalog` operationId).
+	FindModelPriceCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FindModelPriceHistory Find model price history
 	//
@@ -19896,114 +20011,6 @@ func (c *Client) FindDashboards(ctx context.Context, params *FindDashboardsParam
 // Corresponds with POST /v1/private/dashboards (the `CreateDashboard` operationId).
 func (c *Client) CreateDashboardWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDashboardRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDashboard Create dashboard
-//
-// Create a new dashboard in a workspace.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/dashboards (the `CreateDashboard` operationId).
-func (c *Client) CreateDashboard(ctx context.Context, body CreateDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDashboardRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDashboardsBatchWithBody Delete dashboards
-//
-// Delete dashboards batch.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/dashboards/delete-batch (the `DeleteDashboardsBatch` operationId).
-func (c *Client) DeleteDashboardsBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDashboardsBatchRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDashboardsBatch Delete dashboards
-//
-// Delete dashboards batch.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/dashboards/delete-batch (the `DeleteDashboardsBatch` operationId).
-func (c *Client) DeleteDashboardsBatch(ctx context.Context, body DeleteDashboardsBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDashboardsBatchRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDashboard Delete dashboard
-//
-// Delete dashboard by id.
-//
-// Corresponds with DELETE /v1/private/dashboards/{dashboardId} (the `DeleteDashboard` operationId).
-func (c *Client) DeleteDashboard(ctx context.Context, dashboardId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDashboardRequest(c.Server, dashboardId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDashboardById Get dashboard by id
-//
-// Corresponds with GET /v1/private/dashboards/{dashboardId} (the `GetDashboardById` operationId).
-func (c *Client) GetDashboardById(ctx context.Context, dashboardId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDashboardByIdRequest(c.Server, dashboardId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateDashboardWithBody Update dashboard
-//
-// Update dashboard by id. Partial updates are supported - only provided fields will be updated.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/private/dashboards/{dashboardId} (the `UpdateDashboard` operationId).
-func (c *Client) UpdateDashboardWithBody(ctx context.Context, dashboardId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDashboardRequestWithBody(c.Server, dashboardId, contentType, body)
 	if err != nil {
 		return nil, err
 	}

@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.13.0, 2026-12-11
+
+- Added `FindModelPriceCatalog` and `FindModelPriceCatalogWithResponse`. They call `GET /v1/private/model-prices/catalog` to list the models the organization can price with. Added `FindModelPriceCatalogResponse`, `NewFindModelPriceCatalogRequest` and `ParseFindModelPriceCatalogResponse`.
+- Added `CustomModelPriceCatalog` (`Entries`, `Version`), `CustomModelPriceCatalogEntry`, `CustomModelPriceRates` and `CustomModelPriceRowRef` for the catalog response. Added `CustomModelPriceCatalogEntryType` with the constants `CustomModelPriceCatalogEntryTypeAlias`, `CustomModelPriceCatalogEntryTypeCustom`, `CustomModelPriceCatalogEntryTypeDefault` and `CustomModelPriceCatalogEntryTypeOverride`.
+- Added `FindPinnedInsightsViews` and `FindPinnedInsightsViewsWithResponse`. They call `GET /v1/private/insights-views/pinned`. Added `FindPinnedInsightsViewsParams` (`ProjectId`, `InsightsViewIds`), `FindPinnedInsightsViewsResponse`, `PinnedInsightsView`, `PinnedInsightsViews`, `NewFindPinnedInsightsViewsRequest` and `ParseFindPinnedInsightsViewsResponse`.
+- Breaking for mocks: the new methods are also on `ClientInterface` and `ClientWithResponsesInterface`. Code that implements either interface itself must add them.
+- Raised the `go` directive in `go.mod` to 1.26.12. Go 1.26.12 fixes three standard library `net/http` vulnerabilities, including GO-2026-7049, that `govulncheck` reported. The development image `Dockerfile.dev` and the setup guide use the same version.
+
 ## v0.12.1, 2026-12-10
 
 - Added `DashboardIds` (`*string`, query key `dashboard_ids`) to `FindDashboardsParams`. `FindDashboards` sends it when set.

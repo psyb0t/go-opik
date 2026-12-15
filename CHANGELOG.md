@@ -2,6 +2,19 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.14.0, 2026-12-15
+
+- Added `SaveDashboardQuery`, `SaveDashboardQueryWithBody` and their `WithResponse` forms. They call `POST /v1/private/dashboard-saved-queries` to save a chart query. Added `SaveDashboardQueryJSONRequestBody`, `SaveDashboardQueryResponse`, `SaveDashboardQueryResponse201Headers`, `NewSaveDashboardQueryRequest`, `NewSaveDashboardQueryRequestWithBody` and `ParseSaveDashboardQueryResponse`.
+- Added `GetDashboardQuery` and `GetDashboardQueryWithResponse`. They call `GET /v1/private/dashboard-saved-queries/{id}`. Added `GetDashboardQueryResponse`, `NewGetDashboardQueryRequest` and `ParseGetDashboardQueryResponse`.
+- Added `ResolveModelPrices`, `ResolveModelPricesWithBody` and their `WithResponse` forms. They call `POST /v1/private/model-prices/resolve/batch`. Added `ResolveModelPricesJSONRequestBody`, `ResolveModelPricesResponse`, `CustomModelPriceResolveBatch`, `CustomModelPriceResolutions`, `NewResolveModelPricesRequest`, `NewResolveModelPricesRequestWithBody` and `ParseResolveModelPricesResponse`.
+- Added custom price fields: `CustomModelPriceField`, `CustomModelPriceFieldChange`, `CustomModelPriceRate`, `CustomModelPriceUnitLine`, and the enums `CustomModelPriceFieldCategory` and `CustomModelPriceFieldUnit` with their constants.
+- Added `Fields`, `BuiltInFields` and `CustomRatesEnabled` to `CustomModelPriceCatalog` and `CustomModelPriceList`. Added `Fields` to `CustomModelPriceReplace`, `FieldsCreated`, `FieldsUpdated` and `FieldsDeleted` to `CustomModelPriceReplaceResult`, `CustomRates` to `CustomModelPriceRow` and `UnitLines` to `CustomModelPriceResolution`.
+- Added `Entity`, `BeforeField` and `AfterField` to `CustomModelPriceHistoryEntry`, with `CustomModelPriceHistoryEntryEntity` (`Field`, `Price`).
+- Added 17 `ProblemCode` constants for field and rate validation, for example `ProblemCodeCustomRatesDisabled`, `ProblemCodeDuplicateField`, `ProblemCodeRateNeverBills` and `ProblemCodeUnknownUnit`.
+- Added `CustomRatesEnabled` and `CustomRatesOrganizations` to `ServiceTogglesConfig`.
+- Added `JSON400`, `JSON429`, `JSON503` and their getters to `CreateDashboardSavedQueryResponse`.
+- Breaking for mocks: the new methods are also on `ClientInterface` and `ClientWithResponsesInterface`. Code that implements either interface itself must add them.
+
 ## v0.13.0, 2026-12-11
 
 - Added `FindModelPriceCatalog` and `FindModelPriceCatalogWithResponse`. They call `GET /v1/private/model-prices/catalog` to list the models the organization can price with. Added `FindModelPriceCatalogResponse`, `NewFindModelPriceCatalogRequest` and `ParseFindModelPriceCatalogResponse`.

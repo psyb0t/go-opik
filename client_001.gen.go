@@ -1530,6 +1530,72 @@ func (e CustomModelPriceCatalogEntryType) Valid() bool {
 	}
 }
 
+// Defines values for CustomModelPriceFieldCategory.
+const (
+	CustomModelPriceFieldCategoryAudio   CustomModelPriceFieldCategory = "audio"
+	CustomModelPriceFieldCategoryImage   CustomModelPriceFieldCategory = "image"
+	CustomModelPriceFieldCategoryOther   CustomModelPriceFieldCategory = "other"
+	CustomModelPriceFieldCategoryRequest CustomModelPriceFieldCategory = "request"
+	CustomModelPriceFieldCategoryVideo   CustomModelPriceFieldCategory = "video"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceFieldCategory enum.
+func (e CustomModelPriceFieldCategory) Valid() bool {
+	switch e {
+	case CustomModelPriceFieldCategoryAudio:
+		return true
+	case CustomModelPriceFieldCategoryImage:
+		return true
+	case CustomModelPriceFieldCategoryOther:
+		return true
+	case CustomModelPriceFieldCategoryRequest:
+		return true
+	case CustomModelPriceFieldCategoryVideo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomModelPriceFieldUnit.
+const (
+	CustomModelPriceFieldUnitCharacter   CustomModelPriceFieldUnit = "character"
+	CustomModelPriceFieldUnitFrame       CustomModelPriceFieldUnit = "frame"
+	CustomModelPriceFieldUnitImage       CustomModelPriceFieldUnit = "image"
+	CustomModelPriceFieldUnitMillisecond CustomModelPriceFieldUnit = "millisecond"
+	CustomModelPriceFieldUnitMinute      CustomModelPriceFieldUnit = "minute"
+	CustomModelPriceFieldUnitRequest     CustomModelPriceFieldUnit = "request"
+	CustomModelPriceFieldUnitSecond      CustomModelPriceFieldUnit = "second"
+	CustomModelPriceFieldUnitToken       CustomModelPriceFieldUnit = "token"
+	CustomModelPriceFieldUnitUnit        CustomModelPriceFieldUnit = "unit"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceFieldUnit enum.
+func (e CustomModelPriceFieldUnit) Valid() bool {
+	switch e {
+	case CustomModelPriceFieldUnitCharacter:
+		return true
+	case CustomModelPriceFieldUnitFrame:
+		return true
+	case CustomModelPriceFieldUnitImage:
+		return true
+	case CustomModelPriceFieldUnitMillisecond:
+		return true
+	case CustomModelPriceFieldUnitMinute:
+		return true
+	case CustomModelPriceFieldUnitRequest:
+		return true
+	case CustomModelPriceFieldUnitSecond:
+		return true
+	case CustomModelPriceFieldUnitToken:
+		return true
+	case CustomModelPriceFieldUnitUnit:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CustomModelPriceHistoryEntryAction.
 const (
 	CustomModelPriceHistoryEntryActionCreated CustomModelPriceHistoryEntryAction = "created"
@@ -1545,6 +1611,24 @@ func (e CustomModelPriceHistoryEntryAction) Valid() bool {
 	case CustomModelPriceHistoryEntryActionDeleted:
 		return true
 	case CustomModelPriceHistoryEntryActionUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomModelPriceHistoryEntryEntity.
+const (
+	CustomModelPriceHistoryEntryEntityField CustomModelPriceHistoryEntryEntity = "field"
+	CustomModelPriceHistoryEntryEntityPrice CustomModelPriceHistoryEntryEntity = "price"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceHistoryEntryEntity enum.
+func (e CustomModelPriceHistoryEntryEntity) Valid() bool {
+	switch e {
+	case CustomModelPriceHistoryEntryEntityField:
+		return true
+	case CustomModelPriceHistoryEntryEntityPrice:
 		return true
 	default:
 		return false
@@ -3146,34 +3230,51 @@ func (e ParamPresence) Valid() bool {
 
 // Defines values for ProblemCode.
 const (
-	ProblemCodeAliasTargetIsAlias    ProblemCode = "alias_target_is_alias"
-	ProblemCodeAliasTargetIsItself   ProblemCode = "alias_target_is_itself"
-	ProblemCodeAliasTargetUnpriced   ProblemCode = "alias_target_unpriced"
-	ProblemCodeCachePriceNotPositive ProblemCode = "cache_price_not_positive"
-	ProblemCodeControlCharacters     ProblemCode = "control_characters"
-	ProblemCodeDuplicateRow          ProblemCode = "duplicate_row"
-	ProblemCodeFieldNotForKind       ProblemCode = "field_not_for_kind"
-	ProblemCodeMissingAliasTarget    ProblemCode = "missing_alias_target"
-	ProblemCodeMissingKind           ProblemCode = "missing_kind"
-	ProblemCodeMissingModel          ProblemCode = "missing_model"
-	ProblemCodeNameNormalized        ProblemCode = "name_normalized"
-	ProblemCodeNameTooLong           ProblemCode = "name_too_long"
-	ProblemCodeNegativePrice         ProblemCode = "negative_price"
-	ProblemCodeNoBase                ProblemCode = "no_base"
-	ProblemCodeNoPrice               ProblemCode = "no_price"
-	ProblemCodeNotANumber            ProblemCode = "not_a_number"
-	ProblemCodeNotAString            ProblemCode = "not_a_string"
-	ProblemCodeNotAnObject           ProblemCode = "not_an_object"
-	ProblemCodeNoteTooLong           ProblemCode = "note_too_long"
-	ProblemCodePriceOutOfRange       ProblemCode = "price_out_of_range"
-	ProblemCodePriceTooHigh          ProblemCode = "price_too_high"
-	ProblemCodePricedPerUnit         ProblemCode = "priced_per_unit"
-	ProblemCodeProviderUnpriced      ProblemCode = "provider_unpriced"
-	ProblemCodeShadowsBuiltin        ProblemCode = "shadows_builtin"
-	ProblemCodeTooManyDecimals       ProblemCode = "too_many_decimals"
-	ProblemCodeTooManyRows           ProblemCode = "too_many_rows"
-	ProblemCodeUnknownField          ProblemCode = "unknown_field"
-	ProblemCodeUnknownKind           ProblemCode = "unknown_kind"
+	ProblemCodeAliasTargetIsAlias       ProblemCode = "alias_target_is_alias"
+	ProblemCodeAliasTargetIsItself      ProblemCode = "alias_target_is_itself"
+	ProblemCodeAliasTargetNeedsProvider ProblemCode = "alias_target_needs_provider"
+	ProblemCodeAliasTargetUnpriced      ProblemCode = "alias_target_unpriced"
+	ProblemCodeCachePriceNotPositive    ProblemCode = "cache_price_not_positive"
+	ProblemCodeControlCharacters        ProblemCode = "control_characters"
+	ProblemCodeCustomRatesDisabled      ProblemCode = "custom_rates_disabled"
+	ProblemCodeDuplicateField           ProblemCode = "duplicate_field"
+	ProblemCodeDuplicateRow             ProblemCode = "duplicate_row"
+	ProblemCodeFieldNotForKind          ProblemCode = "field_not_for_kind"
+	ProblemCodeInvalidFieldKey          ProblemCode = "invalid_field_key"
+	ProblemCodeInvalidRatePer           ProblemCode = "invalid_rate_per"
+	ProblemCodeMissingAliasTarget       ProblemCode = "missing_alias_target"
+	ProblemCodeMissingKind              ProblemCode = "missing_kind"
+	ProblemCodeMissingLabel             ProblemCode = "missing_label"
+	ProblemCodeMissingModel             ProblemCode = "missing_model"
+	ProblemCodeNameNormalized           ProblemCode = "name_normalized"
+	ProblemCodeNameTooLong              ProblemCode = "name_too_long"
+	ProblemCodeNegativePrice            ProblemCode = "negative_price"
+	ProblemCodeNoBase                   ProblemCode = "no_base"
+	ProblemCodeNoPrice                  ProblemCode = "no_price"
+	ProblemCodeNotAList                 ProblemCode = "not_a_list"
+	ProblemCodeNotANumber               ProblemCode = "not_a_number"
+	ProblemCodeNotAString               ProblemCode = "not_a_string"
+	ProblemCodeNotAnObject              ProblemCode = "not_an_object"
+	ProblemCodeNoteTooLong              ProblemCode = "note_too_long"
+	ProblemCodePriceOutOfRange          ProblemCode = "price_out_of_range"
+	ProblemCodePriceTooHigh             ProblemCode = "price_too_high"
+	ProblemCodePricedPerUnit            ProblemCode = "priced_per_unit"
+	ProblemCodeProviderUnpriced         ProblemCode = "provider_unpriced"
+	ProblemCodeRateFieldInUse           ProblemCode = "rate_field_in_use"
+	ProblemCodeRateNeverBills           ProblemCode = "rate_never_bills"
+	ProblemCodeRateNotPositive          ProblemCode = "rate_not_positive"
+	ProblemCodeRatedFieldChanged        ProblemCode = "rated_field_changed"
+	ProblemCodeReservedKey              ProblemCode = "reserved_key"
+	ProblemCodeShadowsBuiltin           ProblemCode = "shadows_builtin"
+	ProblemCodeTooManyDecimals          ProblemCode = "too_many_decimals"
+	ProblemCodeTooManyFields            ProblemCode = "too_many_fields"
+	ProblemCodeTooManyRates             ProblemCode = "too_many_rates"
+	ProblemCodeTooManyRows              ProblemCode = "too_many_rows"
+	ProblemCodeUnknownCategory          ProblemCode = "unknown_category"
+	ProblemCodeUnknownField             ProblemCode = "unknown_field"
+	ProblemCodeUnknownKind              ProblemCode = "unknown_kind"
+	ProblemCodeUnknownRateField         ProblemCode = "unknown_rate_field"
+	ProblemCodeUnknownUnit              ProblemCode = "unknown_unit"
 )
 
 // Valid indicates whether the value is a known member of the ProblemCode enum.
@@ -3183,19 +3284,31 @@ func (e ProblemCode) Valid() bool {
 		return true
 	case ProblemCodeAliasTargetIsItself:
 		return true
+	case ProblemCodeAliasTargetNeedsProvider:
+		return true
 	case ProblemCodeAliasTargetUnpriced:
 		return true
 	case ProblemCodeCachePriceNotPositive:
 		return true
 	case ProblemCodeControlCharacters:
 		return true
+	case ProblemCodeCustomRatesDisabled:
+		return true
+	case ProblemCodeDuplicateField:
+		return true
 	case ProblemCodeDuplicateRow:
 		return true
 	case ProblemCodeFieldNotForKind:
 		return true
+	case ProblemCodeInvalidFieldKey:
+		return true
+	case ProblemCodeInvalidRatePer:
+		return true
 	case ProblemCodeMissingAliasTarget:
 		return true
 	case ProblemCodeMissingKind:
+		return true
+	case ProblemCodeMissingLabel:
 		return true
 	case ProblemCodeMissingModel:
 		return true
@@ -3208,6 +3321,8 @@ func (e ProblemCode) Valid() bool {
 	case ProblemCodeNoBase:
 		return true
 	case ProblemCodeNoPrice:
+		return true
+	case ProblemCodeNotAList:
 		return true
 	case ProblemCodeNotANumber:
 		return true
@@ -3225,15 +3340,35 @@ func (e ProblemCode) Valid() bool {
 		return true
 	case ProblemCodeProviderUnpriced:
 		return true
+	case ProblemCodeRateFieldInUse:
+		return true
+	case ProblemCodeRateNeverBills:
+		return true
+	case ProblemCodeRateNotPositive:
+		return true
+	case ProblemCodeRatedFieldChanged:
+		return true
+	case ProblemCodeReservedKey:
+		return true
 	case ProblemCodeShadowsBuiltin:
 		return true
 	case ProblemCodeTooManyDecimals:
 		return true
+	case ProblemCodeTooManyFields:
+		return true
+	case ProblemCodeTooManyRates:
+		return true
 	case ProblemCodeTooManyRows:
+		return true
+	case ProblemCodeUnknownCategory:
 		return true
 	case ProblemCodeUnknownField:
 		return true
 	case ProblemCodeUnknownKind:
+		return true
+	case ProblemCodeUnknownRateField:
+		return true
+	case ProblemCodeUnknownUnit:
 		return true
 	default:
 		return false
@@ -7083,8 +7218,17 @@ type CustomModelPriceAliasOf struct {
 
 // CustomModelPriceCatalog defines model for CustomModelPriceCatalog.
 type CustomModelPriceCatalog struct {
+	// BuiltInFields Fields every organization can rate without defining them; absent when custom rates are off
+	BuiltInFields *[]CustomModelPriceField `json:"built_in_fields,omitempty"`
+
+	// CustomRatesEnabled Whether this organization can define fields and set custom rates
+	CustomRatesEnabled *bool `json:"custom_rates_enabled,omitempty"`
+
 	// Entries The organization's rows by model and provider, then the built-in prices, by provider and model, less those a row of the same model and provider replaces
 	Entries *[]CustomModelPriceCatalogEntry `json:"entries,omitempty"`
+
+	// Fields The organization's priced fields, as the list returns them; absent when custom rates are off
+	Fields *[]CustomModelPriceField `json:"fields,omitempty"`
 
 	// Version The list's version, as the list returns it; send it back as expected_version
 	Version *int64 `json:"version,omitempty"`
@@ -7130,6 +7274,42 @@ type CustomModelPriceChange struct {
 	Before *CustomModelPriceRow `json:"before,omitempty"`
 }
 
+// CustomModelPriceField A usage key the organization prices, in the shape the replace endpoint accepts back
+type CustomModelPriceField struct {
+	// BuiltIn True for a field every organization has; it can be rated but not edited
+	BuiltIn   *bool                          `json:"built_in,omitempty"`
+	Category  *CustomModelPriceFieldCategory `json:"category,omitempty"`
+	CreatedAt *time.Time                     `json:"created_at,omitempty"`
+	CreatedBy *string                        `json:"created_by,omitempty"`
+
+	// FieldKey The usage key spans carry, as sent; original_usage. is dropped
+	FieldKey      *string             `json:"field_key,omitempty"`
+	Id            *openapi_types.UUID `json:"id,omitempty"`
+	Label         *string             `json:"label,omitempty"`
+	LastUpdatedAt *time.Time          `json:"last_updated_at,omitempty"`
+	LastUpdatedBy *string             `json:"last_updated_by,omitempty"`
+	Note          *string             `json:"note,omitempty"`
+
+	// RatePer The rates on rows are quoted per this many units
+	RatePer *int64                     `json:"rate_per,omitempty"`
+	Unit    *CustomModelPriceFieldUnit `json:"unit,omitempty"`
+}
+
+// CustomModelPriceFieldCategory defines model for CustomModelPriceField.Category.
+type CustomModelPriceFieldCategory string
+
+// CustomModelPriceFieldUnit defines model for CustomModelPriceField.Unit.
+type CustomModelPriceFieldUnit string
+
+// CustomModelPriceFieldChange defines model for CustomModelPriceFieldChange.
+type CustomModelPriceFieldChange struct {
+	// After A usage key the organization prices, in the shape the replace endpoint accepts back
+	After *CustomModelPriceField `json:"after,omitempty"`
+
+	// Before A usage key the organization prices, in the shape the replace endpoint accepts back
+	Before *CustomModelPriceField `json:"before,omitempty"`
+}
+
 // CustomModelPriceHistoryEntry defines model for CustomModelPriceHistoryEntry.
 type CustomModelPriceHistoryEntry struct {
 	Action *CustomModelPriceHistoryEntryAction `json:"action,omitempty"`
@@ -7137,10 +7317,19 @@ type CustomModelPriceHistoryEntry struct {
 	// After One of the organization's price rows, in the shape the replace endpoint accepts back
 	After *CustomModelPriceRow `json:"after,omitempty"`
 
+	// AfterField A usage key the organization prices, in the shape the replace endpoint accepts back
+	AfterField *CustomModelPriceField `json:"after_field,omitempty"`
+
 	// Before One of the organization's price rows, in the shape the replace endpoint accepts back
-	Before    *CustomModelPriceRow `json:"before,omitempty"`
-	CreatedAt *time.Time           `json:"created_at,omitempty"`
-	CreatedBy *string              `json:"created_by,omitempty"`
+	Before *CustomModelPriceRow `json:"before,omitempty"`
+
+	// BeforeField A usage key the organization prices, in the shape the replace endpoint accepts back
+	BeforeField *CustomModelPriceField `json:"before_field,omitempty"`
+	CreatedAt   *time.Time             `json:"created_at,omitempty"`
+	CreatedBy   *string                `json:"created_by,omitempty"`
+
+	// Entity price for a row's change, field for a priced field's
+	Entity *CustomModelPriceHistoryEntryEntity `json:"entity,omitempty"`
 
 	// ListVersion The list version this change produced
 	ListVersion *int64              `json:"list_version,omitempty"`
@@ -7149,6 +7338,9 @@ type CustomModelPriceHistoryEntry struct {
 
 // CustomModelPriceHistoryEntryAction defines model for CustomModelPriceHistoryEntry.Action.
 type CustomModelPriceHistoryEntryAction string
+
+// CustomModelPriceHistoryEntryEntity price for a row's change, field for a priced field's
+type CustomModelPriceHistoryEntryEntity string
 
 // CustomModelPriceHistoryPage defines model for CustomModelPriceHistoryPage.
 type CustomModelPriceHistoryPage struct {
@@ -7172,7 +7364,15 @@ type CustomModelPriceLineSource string
 
 // CustomModelPriceList defines model for CustomModelPriceList.
 type CustomModelPriceList struct {
-	Rows *[]CustomModelPriceRow `json:"rows,omitempty"`
+	// BuiltInFields Fields every organization can rate without defining them; absent when custom rates are off
+	BuiltInFields *[]CustomModelPriceField `json:"built_in_fields,omitempty"`
+
+	// CustomRatesEnabled Whether this organization can define fields and set custom rates
+	CustomRatesEnabled *bool `json:"custom_rates_enabled,omitempty"`
+
+	// Fields The organization's priced fields; absent when custom rates are off
+	Fields *[]CustomModelPriceField `json:"fields,omitempty"`
+	Rows   *[]CustomModelPriceRow   `json:"rows,omitempty"`
 
 	// Version Raised by every saved change; send it back as expected_version
 	Version *int64 `json:"version,omitempty"`
@@ -7197,6 +7397,15 @@ type CustomModelPriceProblems struct {
 	Warnings *[]Problem `json:"warnings,omitempty"`
 }
 
+// CustomModelPriceRate A custom rate on a price row: rate per the field's rate_per units of its usage key
+type CustomModelPriceRate struct {
+	// FieldKey A priced field's usage key, or a built-in field's
+	FieldKey *string `json:"field_key,omitempty"`
+
+	// Rate USD per the field's rate_per units
+	Rate *string `json:"rate,omitempty"`
+}
+
 // CustomModelPriceRates Rates in USD per 1M tokens, in the format price rows use; null when not set
 type CustomModelPriceRates struct {
 	// CacheReadPrice Cached input tokens read
@@ -7213,6 +7422,9 @@ type CustomModelPriceReplace struct {
 	// ExpectedVersion The version the rows were read at; a newer list answers 409 and saves nothing
 	ExpectedVersion *int64 `json:"expected_version,omitempty"`
 
+	// Fields The whole list of priced fields after the change; absent keeps the saved fields, empty deletes them
+	Fields *[]JsonNode `json:"fields,omitempty"`
+
 	// Rows The whole list after the change; rows left out are deleted
 	Rows []JsonNode `json:"rows"`
 }
@@ -7221,6 +7433,11 @@ type CustomModelPriceReplace struct {
 type CustomModelPriceReplaceResult struct {
 	Created *[]CustomModelPriceRow `json:"created,omitempty"`
 	Deleted *[]CustomModelPriceRow `json:"deleted,omitempty"`
+
+	// FieldsCreated Fields this save adds; absent when it leaves the fields as they are
+	FieldsCreated *[]CustomModelPriceField       `json:"fields_created,omitempty"`
+	FieldsDeleted *[]CustomModelPriceField       `json:"fields_deleted,omitempty"`
+	FieldsUpdated *[]CustomModelPriceFieldChange `json:"fields_updated,omitempty"`
 
 	// Saved False for a dry run, and when the rows sent match the stored list
 	Saved     *bool                     `json:"saved,omitempty"`
@@ -7246,12 +7463,26 @@ type CustomModelPriceResolution struct {
 	Match    *CustomModelPriceMatch `json:"match,omitempty"`
 	Model    *string                `json:"model,omitempty"`
 	Provider *string                `json:"provider,omitempty"`
+
+	// UnitLines What each custom rate added; absent when none applied
+	UnitLines *[]CustomModelPriceUnitLine `json:"unit_lines,omitempty"`
 }
 
 // CustomModelPriceResolutionCostSource defines model for CustomModelPriceResolution.CostSource.
 type CustomModelPriceResolutionCostSource string
 
-// CustomModelPriceResolveRequest defines model for CustomModelPriceResolveRequest.
+// CustomModelPriceResolutions defines model for CustomModelPriceResolutions.
+type CustomModelPriceResolutions struct {
+	Items *[]CustomModelPriceResolution `json:"items,omitempty"`
+}
+
+// CustomModelPriceResolveBatch defines model for CustomModelPriceResolveBatch.
+type CustomModelPriceResolveBatch struct {
+	// Items Up to 100 spans, priced with one load of the prices
+	Items []CustomModelPriceResolveRequest `json:"items"`
+}
+
+// CustomModelPriceResolveRequest Up to 100 spans, priced with one load of the prices
 type CustomModelPriceResolveRequest struct {
 	Model    string  `json:"model"`
 	Provider *string `json:"provider,omitempty"`
@@ -7268,10 +7499,13 @@ type CustomModelPriceRow struct {
 	CacheReadPrice *string `json:"cache_read_price,omitempty"`
 
 	// CacheWritePrice USD per 1M input tokens written to the cache; absent means the built-in rate
-	CacheWritePrice *string             `json:"cache_write_price,omitempty"`
-	CreatedAt       *time.Time          `json:"created_at,omitempty"`
-	CreatedBy       *string             `json:"created_by,omitempty"`
-	Id              *openapi_types.UUID `json:"id,omitempty"`
+	CacheWritePrice *string    `json:"cache_write_price,omitempty"`
+	CreatedAt       *time.Time `json:"created_at,omitempty"`
+	CreatedBy       *string    `json:"created_by,omitempty"`
+
+	// CustomRates Rates for priced fields; absent when custom rates are off. Left out of a replace, the saved rates stay
+	CustomRates *[]CustomModelPriceRate `json:"custom_rates,omitempty"`
+	Id          *openapi_types.UUID     `json:"id,omitempty"`
 
 	// InputPrice USD per 1M input tokens; absent means the built-in rate
 	InputPrice    *string                  `json:"input_price,omitempty"`
@@ -7297,6 +7531,22 @@ type CustomModelPriceRowRef struct {
 
 	// Provider Empty means any provider
 	Provider *string `json:"provider,omitempty"`
+}
+
+// CustomModelPriceUnitLine What one of the organization's custom rates added on top of the token cost
+type CustomModelPriceUnitLine struct {
+	// Amount The amount the usage carries under the key
+	Amount *int64 `json:"amount,omitempty"`
+
+	// Cost amount × rate ÷ rate_per, in USD
+	Cost     *string `json:"cost,omitempty"`
+	FieldKey *string `json:"field_key,omitempty"`
+	Label    *string `json:"label,omitempty"`
+
+	// Rate USD per rate_per units
+	Rate    *string `json:"rate,omitempty"`
+	RatePer *int64  `json:"rate_per,omitempty"`
+	Unit    *string `json:"unit,omitempty"`
 }
 
 // DashboardPagePublic defines model for DashboardPage_Public.
@@ -10462,39 +10712,41 @@ type ScoreNamePublic struct {
 
 // ServiceTogglesConfig defines model for ServiceTogglesConfig.
 type ServiceTogglesConfig struct {
-	AgentInsightsEnabled               bool   `json:"agentInsightsEnabled"`
-	AgentInsightsGuidanceEnabled       bool   `json:"agentInsightsGuidanceEnabled"`
-	AlertsEnabled                      bool   `json:"alertsEnabled"`
-	AnnotationQueueAutomationEnabled   bool   `json:"annotationQueueAutomationEnabled"`
-	AnthropicProviderEnabled           bool   `json:"anthropicProviderEnabled"`
-	BedrockProviderEnabled             bool   `json:"bedrockProviderEnabled"`
-	CostIntelligenceEnabled            bool   `json:"costIntelligenceEnabled"`
-	CustomChartsEnabledForWorkspace    *bool  `json:"customChartsEnabledForWorkspace,omitempty"`
-	CustomllmProviderEnabled           bool   `json:"customllmProviderEnabled"`
-	DatasetExportEnabled               bool   `json:"datasetExportEnabled"`
-	DatasetVersioningEnabled           bool   `json:"datasetVersioningEnabled"`
-	DefaultPageSize                    *int32 `json:"defaultPageSize,omitempty"`
-	DemoDataEnabled                    bool   `json:"demoDataEnabled"`
-	EventBridgeAlertsEnabled           bool   `json:"eventBridgeAlertsEnabled"`
-	ExportEnabled                      bool   `json:"exportEnabled"`
-	GeminiProviderEnabled              bool   `json:"geminiProviderEnabled"`
-	GuardrailsEnabled                  bool   `json:"guardrailsEnabled"`
-	GuardrailsFineTuningEnabled        bool   `json:"guardrailsFineTuningEnabled"`
-	GuardrailsValidationsEnabled       bool   `json:"guardrailsValidationsEnabled"`
-	ModelPricesEnabled                 bool   `json:"modelPricesEnabled"`
-	OllamaProviderEnabled              bool   `json:"ollamaProviderEnabled"`
-	OllieEnabled                       bool   `json:"ollieEnabled"`
-	OpenaiProviderEnabled              bool   `json:"openaiProviderEnabled"`
-	OpenrouterProviderEnabled          bool   `json:"openrouterProviderEnabled"`
-	OpikAIEnabled                      bool   `json:"opikAIEnabled"`
-	ProjectHomepageEnabled             bool   `json:"projectHomepageEnabled"`
-	PythonEvaluatorEnabled             bool   `json:"pythonEvaluatorEnabled"`
-	SpanLlmAsJudgeEnabled              bool   `json:"spanLlmAsJudgeEnabled"`
-	SpanUserDefinedMetricPythonEnabled bool   `json:"spanUserDefinedMetricPythonEnabled"`
-	TopicsEnabled                      *bool  `json:"topicsEnabled,omitempty"`
-	TraceThreadPythonEvaluatorEnabled  bool   `json:"traceThreadPythonEvaluatorEnabled"`
-	VertexaiProviderEnabled            bool   `json:"vertexaiProviderEnabled"`
-	WelcomeWizardEnabled               bool   `json:"welcomeWizardEnabled"`
+	AgentInsightsEnabled               bool    `json:"agentInsightsEnabled"`
+	AgentInsightsGuidanceEnabled       bool    `json:"agentInsightsGuidanceEnabled"`
+	AlertsEnabled                      bool    `json:"alertsEnabled"`
+	AnnotationQueueAutomationEnabled   bool    `json:"annotationQueueAutomationEnabled"`
+	AnthropicProviderEnabled           bool    `json:"anthropicProviderEnabled"`
+	BedrockProviderEnabled             bool    `json:"bedrockProviderEnabled"`
+	CostIntelligenceEnabled            bool    `json:"costIntelligenceEnabled"`
+	CustomChartsEnabledForWorkspace    *bool   `json:"customChartsEnabledForWorkspace,omitempty"`
+	CustomRatesEnabled                 bool    `json:"customRatesEnabled"`
+	CustomRatesOrganizations           *string `json:"customRatesOrganizations,omitempty"`
+	CustomllmProviderEnabled           bool    `json:"customllmProviderEnabled"`
+	DatasetExportEnabled               bool    `json:"datasetExportEnabled"`
+	DatasetVersioningEnabled           bool    `json:"datasetVersioningEnabled"`
+	DefaultPageSize                    *int32  `json:"defaultPageSize,omitempty"`
+	DemoDataEnabled                    bool    `json:"demoDataEnabled"`
+	EventBridgeAlertsEnabled           bool    `json:"eventBridgeAlertsEnabled"`
+	ExportEnabled                      bool    `json:"exportEnabled"`
+	GeminiProviderEnabled              bool    `json:"geminiProviderEnabled"`
+	GuardrailsEnabled                  bool    `json:"guardrailsEnabled"`
+	GuardrailsFineTuningEnabled        bool    `json:"guardrailsFineTuningEnabled"`
+	GuardrailsValidationsEnabled       bool    `json:"guardrailsValidationsEnabled"`
+	ModelPricesEnabled                 bool    `json:"modelPricesEnabled"`
+	OllamaProviderEnabled              bool    `json:"ollamaProviderEnabled"`
+	OllieEnabled                       bool    `json:"ollieEnabled"`
+	OpenaiProviderEnabled              bool    `json:"openaiProviderEnabled"`
+	OpenrouterProviderEnabled          bool    `json:"openrouterProviderEnabled"`
+	OpikAIEnabled                      bool    `json:"opikAIEnabled"`
+	ProjectHomepageEnabled             bool    `json:"projectHomepageEnabled"`
+	PythonEvaluatorEnabled             bool    `json:"pythonEvaluatorEnabled"`
+	SpanLlmAsJudgeEnabled              bool    `json:"spanLlmAsJudgeEnabled"`
+	SpanUserDefinedMetricPythonEnabled bool    `json:"spanUserDefinedMetricPythonEnabled"`
+	TopicsEnabled                      *bool   `json:"topicsEnabled,omitempty"`
+	TraceThreadPythonEvaluatorEnabled  bool    `json:"traceThreadPythonEvaluatorEnabled"`
+	VertexaiProviderEnabled            bool    `json:"vertexaiProviderEnabled"`
+	WelcomeWizardEnabled               bool    `json:"welcomeWizardEnabled"`
 }
 
 // SpanBatchUpdate Request to batch update multiple spans
@@ -12610,6 +12862,9 @@ type UpdateAutomationRuleEvaluatorJSONRequestBody = AutomationRuleEvaluatorUpdat
 // CreateChatCompletionsJSONRequestBody defines body for CreateChatCompletions for application/json ContentType.
 type CreateChatCompletionsJSONRequestBody = ChatCompletionRequest
 
+// SaveDashboardQueryJSONRequestBody defines body for SaveDashboardQuery for application/json ContentType.
+type SaveDashboardQueryJSONRequestBody = DashboardSavedQuery
+
 // CreateDashboardJSONRequestBody defines body for CreateDashboard for application/json ContentType.
 type CreateDashboardJSONRequestBody = DashboardWrite
 
@@ -12831,6 +13086,9 @@ type ReplaceModelPricesJSONRequestBody = CustomModelPriceReplace
 
 // ResolveModelPriceJSONRequestBody defines body for ResolveModelPrice for application/json ContentType.
 type ResolveModelPriceJSONRequestBody = CustomModelPriceResolveRequest
+
+// ResolveModelPricesJSONRequestBody defines body for ResolveModelPrices for application/json ContentType.
+type ResolveModelPricesJSONRequestBody = CustomModelPriceResolveBatch
 
 // ListModelsJSONRequestBody defines body for ListModels for application/json ContentType.
 type ListModelsJSONRequestBody = OllamaInstanceBaseUrlRequest
@@ -13734,7 +13992,7 @@ type ClientInterface interface {
 
 	// CreateDashboardSavedQueryWithBody Save a chart query
 	//
-	// Saves the query of an Ollie chart so a dashboard widget can reference it by id.
+	// Saves the query of an Ollie chart so a dashboard widget can reference it by id. The SQL is checked as a widget run would check it, and rejected with 400 if a run would reject it.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -13743,7 +14001,7 @@ type ClientInterface interface {
 
 	// CreateDashboardSavedQuery Save a chart query
 	//
-	// Saves the query of an Ollie chart so a dashboard widget can reference it by id.
+	// Saves the query of an Ollie chart so a dashboard widget can reference it by id. The SQL is checked as a widget run would check it, and rejected with 400 if a run would reject it.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -14521,6 +14779,31 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/private/chat/completions (the `CreateChatCompletions` operationId).
 	CreateChatCompletions(ctx context.Context, body CreateChatCompletionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveDashboardQueryWithBody Save a chart query
+	//
+	// Saves the SQL of a chart so an ollie_chart dashboard widget or a view input can reference it by id and run it over the dashboard's date range, through the {{window_start}} and {{window_end}} placeholders. The SQL is checked as a widget run would check it, and rejected with 400 if a run would reject it. Returns 501 when Custom Charts or its public endpoints are not enabled.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/dashboard-saved-queries (the `SaveDashboardQuery` operationId).
+	SaveDashboardQueryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveDashboardQuery Save a chart query
+	//
+	// Saves the SQL of a chart so an ollie_chart dashboard widget or a view input can reference it by id and run it over the dashboard's date range, through the {{window_start}} and {{window_end}} placeholders. The SQL is checked as a widget run would check it, and rejected with 400 if a run would reject it. Returns 501 when Custom Charts or its public endpoints are not enabled.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/dashboard-saved-queries (the `SaveDashboardQuery` operationId).
+	SaveDashboardQuery(ctx context.Context, body SaveDashboardQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDashboardQuery Get a chart query
+	//
+	// Gets a saved chart query of the caller's workspace by id, its SQL as saved, placeholders included. Returns 501 when Custom Charts or its public endpoints are not enabled.
+	//
+	// Corresponds with GET /v1/private/dashboard-saved-queries/{id} (the `GetDashboardQuery` operationId).
+	GetDashboardQuery(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FindDashboards Find dashboards
 	//
@@ -15719,7 +16002,7 @@ type ClientInterface interface {
 
 	// FindPinnedInsightsViews Find pinned insights views
 	//
-	// Find the requested insights views of a project and the project's default insights views. The first call for a project creates its default insights views
+	// Find the requested insights views of a project and the project's default insights views. Not read-only: the first call for a project creates its default insights views, once per project, also for a user who may only view dashboards. A default that was deleted is not created again
 	//
 	// Corresponds with GET /v1/private/insights-views/pinned (the `FindPinnedInsightsViews` operationId).
 	FindPinnedInsightsViews(ctx context.Context, params *FindPinnedInsightsViewsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -16206,6 +16489,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/private/model-prices/resolve (the `ResolveModelPrice` operationId).
 	ResolveModelPrice(ctx context.Context, body ResolveModelPriceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveModelPricesWithBody Resolve model prices
+	//
+	// resolve for up to 100 spans, priced with one load of the prices, in the order sent
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/model-prices/resolve/batch (the `ResolveModelPrices` operationId).
+	ResolveModelPricesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveModelPrices Resolve model prices
+	//
+	// resolve for up to 100 spans, priced with one load of the prices, in the order sent
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/model-prices/resolve/batch (the `ResolveModelPrices` operationId).
+	ResolveModelPrices(ctx context.Context, body ResolveModelPricesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListModelsWithBody List available Ollama models
 	//
@@ -18157,7 +18458,7 @@ func (c *Client) ExecuteAnalyticsQuery(ctx context.Context, projectId openapi_ty
 
 // CreateDashboardSavedQueryWithBody Save a chart query
 //
-// Saves the query of an Ollie chart so a dashboard widget can reference it by id.
+// Saves the query of an Ollie chart so a dashboard widget can reference it by id. The SQL is checked as a widget run would check it, and rejected with 400 if a run would reject it.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18176,7 +18477,7 @@ func (c *Client) CreateDashboardSavedQueryWithBody(ctx context.Context, contentT
 
 // CreateDashboardSavedQuery Save a chart query
 //
-// Saves the query of an Ollie chart so a dashboard widget can reference it by id.
+// Saves the query of an Ollie chart so a dashboard widget can reference it by id. The SQL is checked as a widget run would check it, and rejected with 400 if a run would reject it.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19705,312 +20006,6 @@ func (c *Client) CompleteMultiPartUpload(ctx context.Context, body CompleteMulti
 // Corresponds with POST /v1/private/attachment/upload-start (the `StartMultiPartUpload` operationId).
 func (c *Client) StartMultiPartUploadWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStartMultiPartUploadRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StartMultiPartUpload Start multipart attachment upload
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/attachment/upload-start (the `StartMultiPartUpload` operationId).
-func (c *Client) StartMultiPartUpload(ctx context.Context, body StartMultiPartUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStartMultiPartUploadRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CheckAccessWithBody Check user access to workspace
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/auth (the `CheckAccess` operationId).
-func (c *Client) CheckAccessWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCheckAccessRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CheckAccess Check user access to workspace
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/auth (the `CheckAccess` operationId).
-func (c *Client) CheckAccess(ctx context.Context, body CheckAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCheckAccessRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWorkspaceName User's default workspace name
-//
-// Corresponds with GET /v1/private/auth/workspace (the `GetWorkspaceName` operationId).
-func (c *Client) GetWorkspaceName(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWorkspaceNameRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FindEvaluators Find project Evaluators
-//
-// Corresponds with GET /v1/private/automations/evaluators (the `FindEvaluators` operationId).
-func (c *Client) FindEvaluators(ctx context.Context, params *FindEvaluatorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindEvaluatorsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAutomationRuleEvaluatorWithBody Create automation rule evaluator
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/automations/evaluators (the `CreateAutomationRuleEvaluator` operationId).
-func (c *Client) CreateAutomationRuleEvaluatorWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAutomationRuleEvaluatorRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAutomationRuleEvaluator Create automation rule evaluator
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/automations/evaluators (the `CreateAutomationRuleEvaluator` operationId).
-func (c *Client) CreateAutomationRuleEvaluator(ctx context.Context, body CreateAutomationRuleEvaluatorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAutomationRuleEvaluatorRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAutomationRuleEvaluatorBatchWithBody Delete automation rule evaluators
-//
-// Delete automation rule evaluators batch.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/automations/evaluators/delete (the `DeleteAutomationRuleEvaluatorBatch` operationId).
-func (c *Client) DeleteAutomationRuleEvaluatorBatchWithBody(ctx context.Context, params *DeleteAutomationRuleEvaluatorBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAutomationRuleEvaluatorBatchRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAutomationRuleEvaluatorBatch Delete automation rule evaluators
-//
-// Delete automation rule evaluators batch.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/automations/evaluators/delete (the `DeleteAutomationRuleEvaluatorBatch` operationId).
-func (c *Client) DeleteAutomationRuleEvaluatorBatch(ctx context.Context, params *DeleteAutomationRuleEvaluatorBatchParams, body DeleteAutomationRuleEvaluatorBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAutomationRuleEvaluatorBatchRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOnlineScoringStatuses Get why rules have not scored a trace
-//
-// Get, per rule, why an experiment trace has no score from it yet: retrying, failed or skipped. A rule with no entry has scored the trace or not reported on it
-//
-// Corresponds with GET /v1/private/automations/evaluators/traces/{trace_id}/scoring-statuses (the `GetOnlineScoringStatuses` operationId).
-func (c *Client) GetOnlineScoringStatuses(ctx context.Context, traceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOnlineScoringStatusesRequest(c.Server, traceId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetEvaluatorById Get automation rule evaluator by id
-//
-// Get automation rule by id.
-//
-// Corresponds with GET /v1/private/automations/evaluators/{id} (the `GetEvaluatorById` operationId).
-func (c *Client) GetEvaluatorById(ctx context.Context, id openapi_types.UUID, params *GetEvaluatorByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetEvaluatorByIdRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAutomationRuleEvaluatorWithBody Update Automation Rule Evaluator by id
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/private/automations/evaluators/{id} (the `UpdateAutomationRuleEvaluator` operationId).
-func (c *Client) UpdateAutomationRuleEvaluatorWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAutomationRuleEvaluatorRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAutomationRuleEvaluator Update Automation Rule Evaluator by id
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/private/automations/evaluators/{id} (the `UpdateAutomationRuleEvaluator` operationId).
-func (c *Client) UpdateAutomationRuleEvaluator(ctx context.Context, id openapi_types.UUID, body UpdateAutomationRuleEvaluatorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAutomationRuleEvaluatorRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetEvaluatorLogsById Get automation rule evaluator logs by id
-//
-// Corresponds with GET /v1/private/automations/evaluators/{id}/logs (the `GetEvaluatorLogsById` operationId).
-func (c *Client) GetEvaluatorLogsById(ctx context.Context, id openapi_types.UUID, params *GetEvaluatorLogsByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetEvaluatorLogsByIdRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateChatCompletionsWithBody Create chat completions
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/chat/completions (the `CreateChatCompletions` operationId).
-func (c *Client) CreateChatCompletionsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateChatCompletionsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateChatCompletions Create chat completions
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/chat/completions (the `CreateChatCompletions` operationId).
-func (c *Client) CreateChatCompletions(ctx context.Context, body CreateChatCompletionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateChatCompletionsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FindDashboards Find dashboards
-//
-// Find dashboards in a workspace.
-//
-// Corresponds with GET /v1/private/dashboards (the `FindDashboards` operationId).
-func (c *Client) FindDashboards(ctx context.Context, params *FindDashboardsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindDashboardsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDashboardWithBody Create dashboard
-//
-// Create a new dashboard in a workspace.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/dashboards (the `CreateDashboard` operationId).
-func (c *Client) CreateDashboardWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDashboardRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}

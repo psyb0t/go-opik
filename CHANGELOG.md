@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.14.1, 2026-12-16
+
+- Added `ProblemCodeFarFromSaved` (`far_from_saved`) to the `ProblemCode` values. `ProblemCode.Valid` accepts it.
+- Added `CostVersion` and `RowProviders` fields to `CustomModelPriceResolution`. `CostVersion` is the `total_estimated_cost_version` a span priced this way gets. `RowProviders` lists the providers of the organization's rows for a model that has no provider and no price.
+- Added `ListVersion` to `CustomModelPriceResolveRequest`. It prices a span with the organization's rows as they were at that list version.
+- Added `JSON429` and `GetJSON429` to `TestWebhookResponse`. `ParseTestWebhookResponse` now decodes a 429 JSON body into it.
+
 ## v0.14.0, 2026-12-15
 
 - Added `SaveDashboardQuery`, `SaveDashboardQueryWithBody` and their `WithResponse` forms. They call `POST /v1/private/dashboard-saved-queries` to save a chart query. Added `SaveDashboardQueryJSONRequestBody`, `SaveDashboardQueryResponse`, `SaveDashboardQueryResponse201Headers`, `NewSaveDashboardQueryRequest`, `NewSaveDashboardQueryRequestWithBody` and `ParseSaveDashboardQueryResponse`.

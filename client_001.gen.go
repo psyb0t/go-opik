@@ -3239,6 +3239,7 @@ const (
 	ProblemCodeCustomRatesDisabled      ProblemCode = "custom_rates_disabled"
 	ProblemCodeDuplicateField           ProblemCode = "duplicate_field"
 	ProblemCodeDuplicateRow             ProblemCode = "duplicate_row"
+	ProblemCodeFarFromSaved             ProblemCode = "far_from_saved"
 	ProblemCodeFieldNotForKind          ProblemCode = "field_not_for_kind"
 	ProblemCodeInvalidFieldKey          ProblemCode = "invalid_field_key"
 	ProblemCodeInvalidRatePer           ProblemCode = "invalid_rate_per"
@@ -3297,6 +3298,8 @@ func (e ProblemCode) Valid() bool {
 	case ProblemCodeDuplicateField:
 		return true
 	case ProblemCodeDuplicateRow:
+		return true
+	case ProblemCodeFarFromSaved:
 		return true
 	case ProblemCodeFieldNotForKind:
 		return true
@@ -7453,6 +7456,9 @@ type CustomModelPriceResolution struct {
 	Cost       *string                               `json:"cost,omitempty"`
 	CostSource *CustomModelPriceResolutionCostSource `json:"cost_source,omitempty"`
 
+	// CostVersion The total_estimated_cost_version a span priced this way gets; blank for no cost
+	CostVersion *string `json:"cost_version,omitempty"`
+
 	// Lines The rates that went into the cost
 	Lines *[]CustomModelPriceLine `json:"lines,omitempty"`
 
@@ -7463,6 +7469,9 @@ type CustomModelPriceResolution struct {
 	Match    *CustomModelPriceMatch `json:"match,omitempty"`
 	Model    *string                `json:"model,omitempty"`
 	Provider *string                `json:"provider,omitempty"`
+
+	// RowProviders For a model with no provider and no price: the providers of the organization's rows for it, which only spans with that provider use; absent otherwise
+	RowProviders *[]string `json:"row_providers,omitempty"`
 
 	// UnitLines What each custom rate added; absent when none applied
 	UnitLines *[]CustomModelPriceUnitLine `json:"unit_lines,omitempty"`
@@ -7484,8 +7493,10 @@ type CustomModelPriceResolveBatch struct {
 
 // CustomModelPriceResolveRequest Up to 100 spans, priced with one load of the prices
 type CustomModelPriceResolveRequest struct {
-	Model    string  `json:"model"`
-	Provider *string `json:"provider,omitempty"`
+	// ListVersion Prices with the organization's rows as they were at this list version, as a span stamped with it was; 0 for built-in prices only. Absent prices with the current list
+	ListVersion *int64  `json:"list_version,omitempty"`
+	Model       string  `json:"model"`
+	Provider    *string `json:"provider,omitempty"`
 
 	// Usage A span's usage, with the keys an SDK sends; empty prices nothing
 	Usage *map[string]int32 `json:"usage,omitempty"`

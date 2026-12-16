@@ -13934,6 +13934,8 @@ type TestWebhookResponse struct {
 	JSON200 *WebhookTestResult
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *ErrorMessage
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorMessage
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13944,6 +13946,11 @@ func (r TestWebhookResponse) GetJSON200() *WebhookTestResult {
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r TestWebhookResponse) GetJSON422() *ErrorMessage {
 	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r TestWebhookResponse) GetJSON429() *ErrorMessage {
+	return r.JSON429
 }
 
 // GetBody returns the raw response body bytes
@@ -20009,12 +20016,4 @@ func (r FindPinnedInsightsViewsResponse) StatusCode() int {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r FindPinnedInsightsViewsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
 }

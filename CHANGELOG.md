@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.15.0, 2026-12-18
+
+- Added evaluation starter methods on `Client` and `ClientWithResponses`: `GetEvaluationStarters` (`GET /v1/private/evaluation-starters`), `StartEvaluationStarterBuild` and `StartEvaluationStarterBuildWithBody` (`POST /v1/private/evaluation-starters/builds`), `GetEvaluationStarterBuild` (`GET /v1/private/evaluation-starters/builds/{id}`), `CreateFromEvaluationStarterProposal` and `CreateFromEvaluationStarterProposalWithBody` (`POST /v1/private/evaluation-starters/proposals`), `DismissEvaluationStarters` (`PUT .../dismissal`) and `UndoEvaluationStartersDismissal` (`DELETE .../dismissal`). Each has a `WithResponse` form.
+- Added `ReportEvaluationStarterBuild`, `ReportEvaluationStarterBuildWithBody` and their `WithResponse` forms. They call `POST /v1/internal/evaluation-starters/builds/{id}/report`.
+- Added the matching request and response types, `New...Request` builders and `Parse...Response` functions, for example `GetEvaluationStartersParams`, `StartEvaluationStarterBuildJSONRequestBody`, `GetEvaluationStarterBuildResponse` and `ParseGetEvaluationStartersResponse`.
+- Added the model types `EvaluationStarterOffer`, `EvaluationStarterOption`, `EvaluationStarterBuild`, `EvaluationStarterBuildRequest`, `EvaluationStarterBuildReport`, `EvaluationStarterProposal`, `EvaluationStarterCase` and `EvaluationStarterCheck`, with their enums and constants such as `EvaluationStarterOfferStateStarters` and `EvaluationStarterBuildStatusReady`.
+- Added `EvaluationStartersEnabled` to `ServiceTogglesConfig`.
+- Added `StripAttachments` (`*bool`, key `strip_attachments`) to `SpanSearchStreamRequestPublic`.
+- Added `Type` (`*CustomModelPriceMatchType`) to `CustomModelPriceMatch`, with the constants `CustomModelPriceMatchTypeAlias`, `CustomModelPriceMatchTypeCustom`, `CustomModelPriceMatchTypeDefault` and `CustomModelPriceMatchTypeOverride`.
+- Breaking for mocks: the new methods are also on `ClientInterface` and `ClientWithResponsesInterface`. Code that implements either interface itself must add them.
+
 ## v0.14.1, 2026-12-16
 
 - Added `ProblemCodeFarFromSaved` (`far_from_saved`) to the `ProblemCode` values. `ProblemCode.Valid` accepts it.

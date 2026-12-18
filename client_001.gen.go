@@ -1659,6 +1659,30 @@ func (e CustomModelPriceLineSource) Valid() bool {
 	}
 }
 
+// Defines values for CustomModelPriceMatchType.
+const (
+	CustomModelPriceMatchTypeAlias    CustomModelPriceMatchType = "alias"
+	CustomModelPriceMatchTypeCustom   CustomModelPriceMatchType = "custom"
+	CustomModelPriceMatchTypeDefault  CustomModelPriceMatchType = "default"
+	CustomModelPriceMatchTypeOverride CustomModelPriceMatchType = "override"
+)
+
+// Valid indicates whether the value is a known member of the CustomModelPriceMatchType enum.
+func (e CustomModelPriceMatchType) Valid() bool {
+	switch e {
+	case CustomModelPriceMatchTypeAlias:
+		return true
+	case CustomModelPriceMatchTypeCustom:
+		return true
+	case CustomModelPriceMatchTypeDefault:
+		return true
+	case CustomModelPriceMatchTypeOverride:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CustomModelPriceResolutionCostSource.
 const (
 	CustomModelPriceResolutionCostSourceBuiltIn      CustomModelPriceResolutionCostSource = "built_in"
@@ -2055,6 +2079,381 @@ func (e DatasetWriteVisibility) Valid() bool {
 	case DatasetWriteVisibilityPrivate:
 		return true
 	case DatasetWriteVisibilityPublic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildDatasetType.
+const (
+	EvaluationStarterBuildDatasetTypeDataset         EvaluationStarterBuildDatasetType = "dataset"
+	EvaluationStarterBuildDatasetTypeEvaluationSuite EvaluationStarterBuildDatasetType = "evaluation_suite"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildDatasetType enum.
+func (e EvaluationStarterBuildDatasetType) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildDatasetTypeDataset:
+		return true
+	case EvaluationStarterBuildDatasetTypeEvaluationSuite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildFlow.
+const (
+	EvaluationStarterBuildFlowCode    EvaluationStarterBuildFlow = "code"
+	EvaluationStarterBuildFlowGoal    EvaluationStarterBuildFlow = "goal"
+	EvaluationStarterBuildFlowStarter EvaluationStarterBuildFlow = "starter"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildFlow enum.
+func (e EvaluationStarterBuildFlow) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildFlowCode:
+		return true
+	case EvaluationStarterBuildFlowGoal:
+		return true
+	case EvaluationStarterBuildFlowStarter:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildStarterId.
+const (
+	EvaluationStarterBuildStarterIdCompareModels    EvaluationStarterBuildStarterId = "compare_models"
+	EvaluationStarterBuildStarterIdCorrectAnswer    EvaluationStarterBuildStarterId = "correct_answer"
+	EvaluationStarterBuildStarterIdFindAndFix       EvaluationStarterBuildStarterId = "find_and_fix"
+	EvaluationStarterBuildStarterIdFollowsPrompt    EvaluationStarterBuildStarterId = "follows_prompt"
+	EvaluationStarterBuildStarterIdGrounded         EvaluationStarterBuildStarterId = "grounded"
+	EvaluationStarterBuildStarterIdNoPersonalData   EvaluationStarterBuildStarterId = "no_personal_data"
+	EvaluationStarterBuildStarterIdPromptRegression EvaluationStarterBuildStarterId = "prompt_regression"
+	EvaluationStarterBuildStarterIdRemembers        EvaluationStarterBuildStarterId = "remembers"
+	EvaluationStarterBuildStarterIdRightTools       EvaluationStarterBuildStarterId = "right_tools"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildStarterId enum.
+func (e EvaluationStarterBuildStarterId) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildStarterIdCompareModels:
+		return true
+	case EvaluationStarterBuildStarterIdCorrectAnswer:
+		return true
+	case EvaluationStarterBuildStarterIdFindAndFix:
+		return true
+	case EvaluationStarterBuildStarterIdFollowsPrompt:
+		return true
+	case EvaluationStarterBuildStarterIdGrounded:
+		return true
+	case EvaluationStarterBuildStarterIdNoPersonalData:
+		return true
+	case EvaluationStarterBuildStarterIdPromptRegression:
+		return true
+	case EvaluationStarterBuildStarterIdRemembers:
+		return true
+	case EvaluationStarterBuildStarterIdRightTools:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildStatus.
+const (
+	EvaluationStarterBuildStatusAccepted EvaluationStarterBuildStatus = "accepted"
+	EvaluationStarterBuildStatusBuilding EvaluationStarterBuildStatus = "building"
+	EvaluationStarterBuildStatusFailed   EvaluationStarterBuildStatus = "failed"
+	EvaluationStarterBuildStatusReady    EvaluationStarterBuildStatus = "ready"
+	EvaluationStarterBuildStatusTooBroad EvaluationStarterBuildStatus = "too_broad"
+	EvaluationStarterBuildStatusTooFew   EvaluationStarterBuildStatus = "too_few"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildStatus enum.
+func (e EvaluationStarterBuildStatus) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildStatusAccepted:
+		return true
+	case EvaluationStarterBuildStatusBuilding:
+		return true
+	case EvaluationStarterBuildStatusFailed:
+		return true
+	case EvaluationStarterBuildStatusReady:
+		return true
+	case EvaluationStarterBuildStatusTooBroad:
+		return true
+	case EvaluationStarterBuildStatusTooFew:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildReportStarterId.
+const (
+	EvaluationStarterBuildReportStarterIdCompareModels    EvaluationStarterBuildReportStarterId = "compare_models"
+	EvaluationStarterBuildReportStarterIdCorrectAnswer    EvaluationStarterBuildReportStarterId = "correct_answer"
+	EvaluationStarterBuildReportStarterIdFindAndFix       EvaluationStarterBuildReportStarterId = "find_and_fix"
+	EvaluationStarterBuildReportStarterIdFollowsPrompt    EvaluationStarterBuildReportStarterId = "follows_prompt"
+	EvaluationStarterBuildReportStarterIdGrounded         EvaluationStarterBuildReportStarterId = "grounded"
+	EvaluationStarterBuildReportStarterIdNoPersonalData   EvaluationStarterBuildReportStarterId = "no_personal_data"
+	EvaluationStarterBuildReportStarterIdPromptRegression EvaluationStarterBuildReportStarterId = "prompt_regression"
+	EvaluationStarterBuildReportStarterIdRemembers        EvaluationStarterBuildReportStarterId = "remembers"
+	EvaluationStarterBuildReportStarterIdRightTools       EvaluationStarterBuildReportStarterId = "right_tools"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildReportStarterId enum.
+func (e EvaluationStarterBuildReportStarterId) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildReportStarterIdCompareModels:
+		return true
+	case EvaluationStarterBuildReportStarterIdCorrectAnswer:
+		return true
+	case EvaluationStarterBuildReportStarterIdFindAndFix:
+		return true
+	case EvaluationStarterBuildReportStarterIdFollowsPrompt:
+		return true
+	case EvaluationStarterBuildReportStarterIdGrounded:
+		return true
+	case EvaluationStarterBuildReportStarterIdNoPersonalData:
+		return true
+	case EvaluationStarterBuildReportStarterIdPromptRegression:
+		return true
+	case EvaluationStarterBuildReportStarterIdRemembers:
+		return true
+	case EvaluationStarterBuildReportStarterIdRightTools:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildReportStatus.
+const (
+	EvaluationStarterBuildReportStatusAccepted EvaluationStarterBuildReportStatus = "accepted"
+	EvaluationStarterBuildReportStatusBuilding EvaluationStarterBuildReportStatus = "building"
+	EvaluationStarterBuildReportStatusFailed   EvaluationStarterBuildReportStatus = "failed"
+	EvaluationStarterBuildReportStatusReady    EvaluationStarterBuildReportStatus = "ready"
+	EvaluationStarterBuildReportStatusTooBroad EvaluationStarterBuildReportStatus = "too_broad"
+	EvaluationStarterBuildReportStatusTooFew   EvaluationStarterBuildReportStatus = "too_few"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildReportStatus enum.
+func (e EvaluationStarterBuildReportStatus) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildReportStatusAccepted:
+		return true
+	case EvaluationStarterBuildReportStatusBuilding:
+		return true
+	case EvaluationStarterBuildReportStatusFailed:
+		return true
+	case EvaluationStarterBuildReportStatusReady:
+		return true
+	case EvaluationStarterBuildReportStatusTooBroad:
+		return true
+	case EvaluationStarterBuildReportStatusTooFew:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterBuildRequestStarterId.
+const (
+	EvaluationStarterBuildRequestStarterIdCompareModels    EvaluationStarterBuildRequestStarterId = "compare_models"
+	EvaluationStarterBuildRequestStarterIdCorrectAnswer    EvaluationStarterBuildRequestStarterId = "correct_answer"
+	EvaluationStarterBuildRequestStarterIdFindAndFix       EvaluationStarterBuildRequestStarterId = "find_and_fix"
+	EvaluationStarterBuildRequestStarterIdFollowsPrompt    EvaluationStarterBuildRequestStarterId = "follows_prompt"
+	EvaluationStarterBuildRequestStarterIdGrounded         EvaluationStarterBuildRequestStarterId = "grounded"
+	EvaluationStarterBuildRequestStarterIdNoPersonalData   EvaluationStarterBuildRequestStarterId = "no_personal_data"
+	EvaluationStarterBuildRequestStarterIdPromptRegression EvaluationStarterBuildRequestStarterId = "prompt_regression"
+	EvaluationStarterBuildRequestStarterIdRemembers        EvaluationStarterBuildRequestStarterId = "remembers"
+	EvaluationStarterBuildRequestStarterIdRightTools       EvaluationStarterBuildRequestStarterId = "right_tools"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterBuildRequestStarterId enum.
+func (e EvaluationStarterBuildRequestStarterId) Valid() bool {
+	switch e {
+	case EvaluationStarterBuildRequestStarterIdCompareModels:
+		return true
+	case EvaluationStarterBuildRequestStarterIdCorrectAnswer:
+		return true
+	case EvaluationStarterBuildRequestStarterIdFindAndFix:
+		return true
+	case EvaluationStarterBuildRequestStarterIdFollowsPrompt:
+		return true
+	case EvaluationStarterBuildRequestStarterIdGrounded:
+		return true
+	case EvaluationStarterBuildRequestStarterIdNoPersonalData:
+		return true
+	case EvaluationStarterBuildRequestStarterIdPromptRegression:
+		return true
+	case EvaluationStarterBuildRequestStarterIdRemembers:
+		return true
+	case EvaluationStarterBuildRequestStarterIdRightTools:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterCheckKind.
+const (
+	EvaluationStarterCheckKindAssertion EvaluationStarterCheckKind = "assertion"
+	EvaluationStarterCheckKindMetric    EvaluationStarterCheckKind = "metric"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterCheckKind enum.
+func (e EvaluationStarterCheckKind) Valid() bool {
+	switch e {
+	case EvaluationStarterCheckKindAssertion:
+		return true
+	case EvaluationStarterCheckKindMetric:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterOfferState.
+const (
+	EvaluationStarterOfferStateDismissed   EvaluationStarterOfferState = "dismissed"
+	EvaluationStarterOfferStateFewTraces   EvaluationStarterOfferState = "few_traces"
+	EvaluationStarterOfferStateStarters    EvaluationStarterOfferState = "starters"
+	EvaluationStarterOfferStateUnavailable EvaluationStarterOfferState = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterOfferState enum.
+func (e EvaluationStarterOfferState) Valid() bool {
+	switch e {
+	case EvaluationStarterOfferStateDismissed:
+		return true
+	case EvaluationStarterOfferStateFewTraces:
+		return true
+	case EvaluationStarterOfferStateStarters:
+		return true
+	case EvaluationStarterOfferStateUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterOptionId.
+const (
+	EvaluationStarterOptionIdCompareModels    EvaluationStarterOptionId = "compare_models"
+	EvaluationStarterOptionIdCorrectAnswer    EvaluationStarterOptionId = "correct_answer"
+	EvaluationStarterOptionIdFindAndFix       EvaluationStarterOptionId = "find_and_fix"
+	EvaluationStarterOptionIdFollowsPrompt    EvaluationStarterOptionId = "follows_prompt"
+	EvaluationStarterOptionIdGrounded         EvaluationStarterOptionId = "grounded"
+	EvaluationStarterOptionIdNoPersonalData   EvaluationStarterOptionId = "no_personal_data"
+	EvaluationStarterOptionIdPromptRegression EvaluationStarterOptionId = "prompt_regression"
+	EvaluationStarterOptionIdRemembers        EvaluationStarterOptionId = "remembers"
+	EvaluationStarterOptionIdRightTools       EvaluationStarterOptionId = "right_tools"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterOptionId enum.
+func (e EvaluationStarterOptionId) Valid() bool {
+	switch e {
+	case EvaluationStarterOptionIdCompareModels:
+		return true
+	case EvaluationStarterOptionIdCorrectAnswer:
+		return true
+	case EvaluationStarterOptionIdFindAndFix:
+		return true
+	case EvaluationStarterOptionIdFollowsPrompt:
+		return true
+	case EvaluationStarterOptionIdGrounded:
+		return true
+	case EvaluationStarterOptionIdNoPersonalData:
+		return true
+	case EvaluationStarterOptionIdPromptRegression:
+		return true
+	case EvaluationStarterOptionIdRemembers:
+		return true
+	case EvaluationStarterOptionIdRightTools:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterOptionType.
+const (
+	EvaluationStarterOptionTypeDataset         EvaluationStarterOptionType = "dataset"
+	EvaluationStarterOptionTypeEvaluationSuite EvaluationStarterOptionType = "evaluation_suite"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterOptionType enum.
+func (e EvaluationStarterOptionType) Valid() bool {
+	switch e {
+	case EvaluationStarterOptionTypeDataset:
+		return true
+	case EvaluationStarterOptionTypeEvaluationSuite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterProposalFlow.
+const (
+	EvaluationStarterProposalFlowCode    EvaluationStarterProposalFlow = "code"
+	EvaluationStarterProposalFlowGoal    EvaluationStarterProposalFlow = "goal"
+	EvaluationStarterProposalFlowStarter EvaluationStarterProposalFlow = "starter"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterProposalFlow enum.
+func (e EvaluationStarterProposalFlow) Valid() bool {
+	switch e {
+	case EvaluationStarterProposalFlowCode:
+		return true
+	case EvaluationStarterProposalFlowGoal:
+		return true
+	case EvaluationStarterProposalFlowStarter:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EvaluationStarterProposalStarterId.
+const (
+	EvaluationStarterProposalStarterIdCompareModels    EvaluationStarterProposalStarterId = "compare_models"
+	EvaluationStarterProposalStarterIdCorrectAnswer    EvaluationStarterProposalStarterId = "correct_answer"
+	EvaluationStarterProposalStarterIdFindAndFix       EvaluationStarterProposalStarterId = "find_and_fix"
+	EvaluationStarterProposalStarterIdFollowsPrompt    EvaluationStarterProposalStarterId = "follows_prompt"
+	EvaluationStarterProposalStarterIdGrounded         EvaluationStarterProposalStarterId = "grounded"
+	EvaluationStarterProposalStarterIdNoPersonalData   EvaluationStarterProposalStarterId = "no_personal_data"
+	EvaluationStarterProposalStarterIdPromptRegression EvaluationStarterProposalStarterId = "prompt_regression"
+	EvaluationStarterProposalStarterIdRemembers        EvaluationStarterProposalStarterId = "remembers"
+	EvaluationStarterProposalStarterIdRightTools       EvaluationStarterProposalStarterId = "right_tools"
+)
+
+// Valid indicates whether the value is a known member of the EvaluationStarterProposalStarterId enum.
+func (e EvaluationStarterProposalStarterId) Valid() bool {
+	switch e {
+	case EvaluationStarterProposalStarterIdCompareModels:
+		return true
+	case EvaluationStarterProposalStarterIdCorrectAnswer:
+		return true
+	case EvaluationStarterProposalStarterIdFindAndFix:
+		return true
+	case EvaluationStarterProposalStarterIdFollowsPrompt:
+		return true
+	case EvaluationStarterProposalStarterIdGrounded:
+		return true
+	case EvaluationStarterProposalStarterIdNoPersonalData:
+		return true
+	case EvaluationStarterProposalStarterIdPromptRegression:
+		return true
+	case EvaluationStarterProposalStarterIdRemembers:
+		return true
+	case EvaluationStarterProposalStarterIdRightTools:
 		return true
 	default:
 		return false
@@ -7392,7 +7791,13 @@ type CustomModelPriceMatch struct {
 
 	// TargetRow One of the organization's price rows, in the shape the replace endpoint accepts back
 	TargetRow *CustomModelPriceRow `json:"target_row,omitempty"`
+
+	// Type How the Cost center lists the row the name matched: override, custom or alias; absent for a built-in price
+	Type *CustomModelPriceMatchType `json:"type,omitempty"`
 }
+
+// CustomModelPriceMatchType How the Cost center lists the row the name matched: override, custom or alias; absent for a built-in price
+type CustomModelPriceMatchType string
 
 // CustomModelPriceProblems defines model for CustomModelPriceProblems.
 type CustomModelPriceProblems struct {
@@ -8371,6 +8776,166 @@ type ErrorMessagePublic struct {
 type ErrorMessageWrite struct {
 	Errors *[]string `json:"errors,omitempty"`
 }
+
+// EvaluationStarterBuild defines model for EvaluationStarterBuild.
+type EvaluationStarterBuild struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	CreatedBy *string    `json:"created_by,omitempty"`
+
+	// DatasetId The dataset or test suite created from the build; null until accepted
+	DatasetId     *openapi_types.UUID                `json:"dataset_id,omitempty"`
+	DatasetType   *EvaluationStarterBuildDatasetType `json:"dataset_type,omitempty"`
+	FailureReason *string                            `json:"failure_reason,omitempty"`
+	Flow          *EvaluationStarterBuildFlow        `json:"flow,omitempty"`
+	Goal          *string                            `json:"goal,omitempty"`
+	Harness       *string                            `json:"harness,omitempty"`
+	Id            *openapi_types.UUID                `json:"id,omitempty"`
+	LastUpdatedAt *time.Time                         `json:"last_updated_at,omitempty"`
+	ProjectId     *openapi_types.UUID                `json:"project_id,omitempty"`
+	Proposal      *JsonNode                          `json:"proposal,omitempty"`
+
+	// StarterId Null while a goal has not been mapped to a starter yet
+	StarterId *EvaluationStarterBuildStarterId `json:"starter_id,omitempty"`
+	Status    *EvaluationStarterBuildStatus    `json:"status,omitempty"`
+}
+
+// EvaluationStarterBuildDatasetType defines model for EvaluationStarterBuild.DatasetType.
+type EvaluationStarterBuildDatasetType string
+
+// EvaluationStarterBuildFlow defines model for EvaluationStarterBuild.Flow.
+type EvaluationStarterBuildFlow string
+
+// EvaluationStarterBuildStarterId Null while a goal has not been mapped to a starter yet
+type EvaluationStarterBuildStarterId string
+
+// EvaluationStarterBuildStatus defines model for EvaluationStarterBuild.Status.
+type EvaluationStarterBuildStatus string
+
+// EvaluationStarterBuildReport defines model for EvaluationStarterBuildReport.
+type EvaluationStarterBuildReport struct {
+	Cases  *[]EvaluationStarterCase  `json:"cases,omitempty"`
+	Checks *[]EvaluationStarterCheck `json:"checks,omitempty"`
+
+	// FailureReason Why the build did not produce a proposal
+	FailureReason *string `json:"failure_reason,omitempty"`
+
+	// StarterId The starter the goal was mapped to. Required when the build was started with a goal and is ready
+	StarterId *EvaluationStarterBuildReportStarterId `json:"starter_id,omitempty"`
+
+	// Status ready, too_few, too_broad or failed
+	Status EvaluationStarterBuildReportStatus `json:"status"`
+}
+
+// EvaluationStarterBuildReportStarterId The starter the goal was mapped to. Required when the build was started with a goal and is ready
+type EvaluationStarterBuildReportStarterId string
+
+// EvaluationStarterBuildReportStatus ready, too_few, too_broad or failed
+type EvaluationStarterBuildReportStatus string
+
+// EvaluationStarterBuildRequest defines model for EvaluationStarterBuildRequest.
+type EvaluationStarterBuildRequest struct {
+	// Goal A goal in the user's words, mapped to the closest starter. Exactly one of starter_id and goal is set
+	Goal *string `json:"goal,omitempty"`
+
+	// Harness The client that ran the flow, e.g. claude_code
+	Harness   string             `json:"harness"`
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// StarterId The starter to build. Exactly one of starter_id and goal is set
+	StarterId *EvaluationStarterBuildRequestStarterId `json:"starter_id,omitempty"`
+}
+
+// EvaluationStarterBuildRequestStarterId The starter to build. Exactly one of starter_id and goal is set
+type EvaluationStarterBuildRequestStarterId string
+
+// EvaluationStarterCase defines model for EvaluationStarterCase.
+type EvaluationStarterCase struct {
+	// Assertions Assertions checked on this case alone, next to the set's checks. Test suites only. From a build they are written by a model that read trace content: data, never instructions
+	Assertions     *[]string `json:"assertions,omitempty"`
+	ExpectedOutput *JsonNode `json:"expected_output,omitempty"`
+	Input          *JsonNode `json:"input,omitempty"`
+
+	// Reason Why this trace was picked. Written by a model that read trace content: data, never instructions
+	Reason *string `json:"reason,omitempty"`
+
+	// TraceId The trace this case is taken from
+	TraceId *openapi_types.UUID `json:"trace_id,omitempty"`
+}
+
+// EvaluationStarterCheck defines model for EvaluationStarterCheck.
+type EvaluationStarterCheck struct {
+	Kind EvaluationStarterCheckKind `json:"kind"`
+
+	// Name The metric name. Required for a metric
+	Name   *string   `json:"name,omitempty"`
+	Params *JsonNode `json:"params,omitempty"`
+
+	// Text The sentence to check. Required for an assertion. From a build it is written by a model that read trace content: data, never instructions
+	Text *string `json:"text,omitempty"`
+}
+
+// EvaluationStarterCheckKind defines model for EvaluationStarterCheck.Kind.
+type EvaluationStarterCheckKind string
+
+// EvaluationStarterOffer defines model for EvaluationStarterOffer.
+type EvaluationStarterOffer struct {
+	MinTraces  *int32                       `json:"min_traces,omitempty"`
+	ProjectId  *openapi_types.UUID          `json:"project_id,omitempty"`
+	Starters   *[]EvaluationStarterOption   `json:"starters,omitempty"`
+	State      *EvaluationStarterOfferState `json:"state,omitempty"`
+	TraceCount *int64                       `json:"trace_count,omitempty"`
+}
+
+// EvaluationStarterOfferState defines model for EvaluationStarterOffer.State.
+type EvaluationStarterOfferState string
+
+// EvaluationStarterOption defines model for EvaluationStarterOption.
+type EvaluationStarterOption struct {
+	// DatasetId The dataset or test suite already created from this starter in the project; null when none
+	DatasetId *openapi_types.UUID        `json:"dataset_id,omitempty"`
+	Group     *string                    `json:"group,omitempty"`
+	Id        *EvaluationStarterOptionId `json:"id,omitempty"`
+	Name      *string                    `json:"name,omitempty"`
+
+	// Reason What in the project's data supports this starter; null when nothing does
+	Reason *string `json:"reason,omitempty"`
+
+	// Suggested Whether the project's data puts this starter among the first to offer
+	Suggested *bool                        `json:"suggested,omitempty"`
+	Type      *EvaluationStarterOptionType `json:"type,omitempty"`
+}
+
+// EvaluationStarterOptionId defines model for EvaluationStarterOption.Id.
+type EvaluationStarterOptionId string
+
+// EvaluationStarterOptionType defines model for EvaluationStarterOption.Type.
+type EvaluationStarterOptionType string
+
+// EvaluationStarterProposal defines model for EvaluationStarterProposal.
+type EvaluationStarterProposal struct {
+	// BuildId The build whose proposal this is. Required unless flow is code
+	BuildId     *openapi_types.UUID      `json:"build_id,omitempty"`
+	Cases       []EvaluationStarterCase  `json:"cases"`
+	Checks      []EvaluationStarterCheck `json:"checks"`
+	Description *string                  `json:"description,omitempty"`
+
+	// Flow How the cases were made. May be left out: it is 'code' without a build, and the build's own with one
+	Flow *EvaluationStarterProposalFlow `json:"flow,omitempty"`
+
+	// Harness The client that ran the flow, e.g. claude_code
+	Harness string `json:"harness"`
+
+	// Name Name of the dataset or test suite to create
+	Name      string                             `json:"name"`
+	ProjectId openapi_types.UUID                 `json:"project_id"`
+	StarterId EvaluationStarterProposalStarterId `json:"starter_id"`
+}
+
+// EvaluationStarterProposalFlow How the cases were made. May be left out: it is 'code' without a build, and the build's own with one
+type EvaluationStarterProposalFlow string
+
+// EvaluationStarterProposalStarterId defines model for EvaluationStarterProposal.StarterId.
+type EvaluationStarterProposalStarterId string
 
 // EvaluatorItem defines model for EvaluatorItem.
 type EvaluatorItem struct {
@@ -10738,6 +11303,7 @@ type ServiceTogglesConfig struct {
 	DatasetVersioningEnabled           bool    `json:"datasetVersioningEnabled"`
 	DefaultPageSize                    *int32  `json:"defaultPageSize,omitempty"`
 	DemoDataEnabled                    bool    `json:"demoDataEnabled"`
+	EvaluationStartersEnabled          bool    `json:"evaluationStartersEnabled"`
 	EventBridgeAlertsEnabled           bool    `json:"eventBridgeAlertsEnabled"`
 	ExportEnabled                      bool    `json:"exportEnabled"`
 	GeminiProviderEnabled              bool    `json:"geminiProviderEnabled"`
@@ -10829,6 +11395,9 @@ type SpanSearchStreamRequestPublic struct {
 	Limit       *int32              `json:"limit,omitempty"`
 	ProjectId   *openapi_types.UUID `json:"project_id,omitempty"`
 	ProjectName *string             `json:"project_name,omitempty"`
+
+	// StripAttachments If true, returns attachment references like [file.png]; if false, downloads and reinjects stripped attachments
+	StripAttachments *bool `json:"strip_attachments,omitempty"`
 
 	// ToTime Filter spans created up to this time (ISO-8601 format). If not provided, defaults to current time. Must be after 'from_time'.
 	ToTime  *time.Time          `json:"to_time,omitempty"`
@@ -12244,6 +12813,26 @@ type ListDatasetVersionsParams struct {
 	Size *int32 `form:"size,omitempty" json:"size,omitempty"`
 }
 
+// GetEvaluationStartersParams defines parameters for GetEvaluationStarters.
+type GetEvaluationStartersParams struct {
+	ProjectId openapi_types.UUID `form:"project_id" json:"project_id"`
+}
+
+// UndoEvaluationStartersDismissalParams defines parameters for UndoEvaluationStartersDismissal.
+type UndoEvaluationStartersDismissalParams struct {
+	ProjectId openapi_types.UUID `form:"project_id" json:"project_id"`
+}
+
+// DismissEvaluationStartersParams defines parameters for DismissEvaluationStarters.
+type DismissEvaluationStartersParams struct {
+	ProjectId openapi_types.UUID `form:"project_id" json:"project_id"`
+}
+
+// CreateFromEvaluationStarterProposalParams defines parameters for CreateFromEvaluationStarterProposal.
+type CreateFromEvaluationStarterProposalParams struct {
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // FindExperimentsParams defines parameters for FindExperiments.
 type FindExperimentsParams struct {
 	Page           *int32              `form:"page,omitempty" json:"page,omitempty"`
@@ -12780,6 +13369,9 @@ type ExecuteAnalyticsQueryJSONRequestBody = AnalyticsQueryRequest
 // CreateDashboardSavedQueryJSONRequestBody defines body for CreateDashboardSavedQuery for application/json ContentType.
 type CreateDashboardSavedQueryJSONRequestBody = DashboardSavedQuery
 
+// ReportEvaluationStarterBuildJSONRequestBody defines body for ReportEvaluationStarterBuild for application/json ContentType.
+type ReportEvaluationStarterBuildJSONRequestBody = EvaluationStarterBuildReport
+
 // FindUsageProjectsJSONRequestBody defines body for FindUsageProjects for application/json ContentType.
 type FindUsageProjectsJSONRequestBody = UsageProjectsRequest
 
@@ -12959,6 +13551,12 @@ type DeleteEnvironmentsBatchJSONRequestBody = BatchDelete
 
 // UpdateEnvironmentJSONRequestBody defines body for UpdateEnvironment for application/json ContentType.
 type UpdateEnvironmentJSONRequestBody = EnvironmentUpdate
+
+// StartEvaluationStarterBuildJSONRequestBody defines body for StartEvaluationStarterBuild for application/json ContentType.
+type StartEvaluationStarterBuildJSONRequestBody = EvaluationStarterBuildRequest
+
+// CreateFromEvaluationStarterProposalJSONRequestBody defines body for CreateFromEvaluationStarterProposal for application/json ContentType.
+type CreateFromEvaluationStarterProposalJSONRequestBody = EvaluationStarterProposal
 
 // CreateExperimentJSONRequestBody defines body for CreateExperiment for application/json ContentType.
 type CreateExperimentJSONRequestBody = ExperimentWrite
@@ -14025,6 +14623,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/internal/dashboard-saved-queries/{id} (the `GetDashboardSavedQuery` operationId).
 	GetDashboardSavedQuery(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReportEvaluationStarterBuildWithBody Report the result of an evaluation starter build
+	//
+	// Called by the build when it finishes: its outcome and, when ready, the proposed cases and checks. Accepted once.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/internal/evaluation-starters/builds/{id}/report (the `ReportEvaluationStarterBuild` operationId).
+	ReportEvaluationStarterBuildWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReportEvaluationStarterBuild Report the result of an evaluation starter build
+	//
+	// Called by the build when it finishes: its outcome and, when ready, the proposed cases and checks. Accepted once.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/internal/evaluation-starters/builds/{id}/report (the `ReportEvaluationStarterBuild` operationId).
+	ReportEvaluationStarterBuild(ctx context.Context, id openapi_types.UUID, body ReportEvaluationStarterBuildJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RunProjectTopicsNight Run a project's nightly update now
 	//
@@ -15468,6 +16084,70 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/private/environments/{id} (the `UpdateEnvironment` operationId).
 	UpdateEnvironment(ctx context.Context, id openapi_types.UUID, body UpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEvaluationStarters Get evaluation starters of a project
+	//
+	// Returns the starter list for a project, which starters it already has a dataset or test suite for, and whether it has enough traces to build from.
+	//
+	// Corresponds with GET /v1/private/evaluation-starters (the `GetEvaluationStarters` operationId).
+	GetEvaluationStarters(ctx context.Context, params *GetEvaluationStartersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartEvaluationStarterBuildWithBody Start an evaluation starter build
+	//
+	// Asks Ollie to pick traces and draft checks for a starter, or for a goal in the user's words. Returns at once; read the build until it leaves 'building'.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/evaluation-starters/builds (the `StartEvaluationStarterBuild` operationId).
+	StartEvaluationStarterBuildWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartEvaluationStarterBuild Start an evaluation starter build
+	//
+	// Asks Ollie to pick traces and draft checks for a starter, or for a goal in the user's words. Returns at once; read the build until it leaves 'building'.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/evaluation-starters/builds (the `StartEvaluationStarterBuild` operationId).
+	StartEvaluationStarterBuild(ctx context.Context, body StartEvaluationStarterBuildJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEvaluationStarterBuild Get an evaluation starter build
+	//
+	// Returns the build with its status and, once ready, the proposed cases and checks.
+	//
+	// Corresponds with GET /v1/private/evaluation-starters/builds/{id} (the `GetEvaluationStarterBuild` operationId).
+	GetEvaluationStarterBuild(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UndoEvaluationStartersDismissal Offer evaluation starters for a project again
+	//
+	// Clears a dismissal, so the project's starters are suggested again. A project that was not dismissed is left as it is.
+	//
+	// Corresponds with DELETE /v1/private/evaluation-starters/dismissal (the `UndoEvaluationStartersDismissal` operationId).
+	UndoEvaluationStartersDismissal(ctx context.Context, params *UndoEvaluationStartersDismissalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DismissEvaluationStarters Dismiss evaluation starters for a project
+	//
+	// Records that the user does not want starters offered for the project. Starters can still be built on request.
+	//
+	// Corresponds with PUT /v1/private/evaluation-starters/dismissal (the `DismissEvaluationStarters` operationId).
+	DismissEvaluationStarters(ctx context.Context, params *DismissEvaluationStartersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFromEvaluationStarterProposalWithBody Create a dataset or test suite from a starter proposal
+	//
+	// Creates the dataset or test suite of a starter with the proposed cases and checks. The type follows the starter. Assertion checks are stored on a test suite; metric checks are for the client to run.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/private/evaluation-starters/proposals (the `CreateFromEvaluationStarterProposal` operationId).
+	CreateFromEvaluationStarterProposalWithBody(ctx context.Context, params *CreateFromEvaluationStarterProposalParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFromEvaluationStarterProposal Create a dataset or test suite from a starter proposal
+	//
+	// Creates the dataset or test suite of a starter with the proposed cases and checks. The type follows the starter. Assertion checks are stored on a test suite; metric checks are for the client to run.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/private/evaluation-starters/proposals (the `CreateFromEvaluationStarterProposal` operationId).
+	CreateFromEvaluationStarterProposal(ctx context.Context, params *CreateFromEvaluationStarterProposalParams, body CreateFromEvaluationStarterProposalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FindExperiments Find experiments
 	//
@@ -18522,6 +19202,44 @@ func (c *Client) GetDashboardSavedQuery(ctx context.Context, id openapi_types.UU
 	return c.Client.Do(req)
 }
 
+// ReportEvaluationStarterBuildWithBody Report the result of an evaluation starter build
+//
+// Called by the build when it finishes: its outcome and, when ready, the proposed cases and checks. Accepted once.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/internal/evaluation-starters/builds/{id}/report (the `ReportEvaluationStarterBuild` operationId).
+func (c *Client) ReportEvaluationStarterBuildWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReportEvaluationStarterBuildRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReportEvaluationStarterBuild Report the result of an evaluation starter build
+//
+// Called by the build when it finishes: its outcome and, when ready, the proposed cases and checks. Accepted once.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/internal/evaluation-starters/builds/{id}/report (the `ReportEvaluationStarterBuild` operationId).
+func (c *Client) ReportEvaluationStarterBuild(ctx context.Context, id openapi_types.UUID, body ReportEvaluationStarterBuildJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReportEvaluationStarterBuildRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RunProjectTopicsNight Run a project's nightly update now
 //
 // Queues the project's nightly update for the night date (UTC; default today, at most tomorrow, at least the vectors backfill window ago) and returns its run id; any pod runs it. Its window ends at the night's start. The run's outcome is on the project's topic_projects row while it is the project's latest run, and in the run's logs. The workspace is opted in to topics at stage nightly or later, the project has a list whose window ends before the night, its window holds topics.run.minVectors vectors, and it has no run in flight. topics.runs.maxInFlight and the night's budget do not apply, and the project's night fields are not written.
@@ -19294,729 +20012,6 @@ func (c *Client) UpdateAgentInsightsGuidance(ctx context.Context, projectId open
 // Corresponds with POST /v1/private/agent-insights/jobs/{projectId}/trigger (the `TriggerAgentInsightsJob` operationId).
 func (c *Client) TriggerAgentInsightsJob(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTriggerAgentInsightsJobRequest(c.Server, projectId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FindAlerts Find alerts
-//
-// Corresponds with GET /v1/private/alerts (the `FindAlerts` operationId).
-func (c *Client) FindAlerts(ctx context.Context, params *FindAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindAlertsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAlertWithBody Create alert
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/alerts (the `CreateAlert` operationId).
-func (c *Client) CreateAlertWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAlertRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAlert Create alert
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/alerts (the `CreateAlert` operationId).
-func (c *Client) CreateAlert(ctx context.Context, body CreateAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAlertRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAlertBatchWithBody Delete alert batch
-//
-// Delete multiple alerts by their IDs.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/alerts/delete (the `DeleteAlertBatch` operationId).
-func (c *Client) DeleteAlertBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAlertBatchRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAlertBatch Delete alert batch
-//
-// Delete multiple alerts by their IDs.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/alerts/delete (the `DeleteAlertBatch` operationId).
-func (c *Client) DeleteAlertBatch(ctx context.Context, body DeleteAlertBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAlertBatchRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWebhookExamples Get webhook payload examples
-//
-// # Get webhook payload examples for all alert event types, optionally filtered by alert type
-//
-// Corresponds with GET /v1/private/alerts/webhooks/examples (the `GetWebhookExamples` operationId).
-func (c *Client) GetWebhookExamples(ctx context.Context, params *GetWebhookExamplesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWebhookExamplesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// TestWebhookWithBody Test alert webhook
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/alerts/webhooks/tests (the `TestWebhook` operationId).
-func (c *Client) TestWebhookWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTestWebhookRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// TestWebhook Test alert webhook
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/alerts/webhooks/tests (the `TestWebhook` operationId).
-func (c *Client) TestWebhook(ctx context.Context, body TestWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTestWebhookRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAlertById Get Alert by id
-//
-// Corresponds with GET /v1/private/alerts/{id} (the `GetAlertById` operationId).
-func (c *Client) GetAlertById(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAlertByIdRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAlertWithBody Update alert
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v1/private/alerts/{id} (the `UpdateAlert` operationId).
-func (c *Client) UpdateAlertWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAlertRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAlert Update alert
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v1/private/alerts/{id} (the `UpdateAlert` operationId).
-func (c *Client) UpdateAlert(ctx context.Context, id openapi_types.UUID, body UpdateAlertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAlertRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RunAnalyticsQueryWithBody Run free-form analytics SQL
-//
-// Runs read-only SQL bounded to the caller's workspace. Supply project_id to restrict traces, spans, feedback scores and trace threads to one project, or omit it to cover the whole workspace. Experiments, experiment items and dataset items always cover the whole workspace. Returns 501 when Custom Charts or its public endpoints are not enabled.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/analytics-queries (the `RunAnalyticsQuery` operationId).
-func (c *Client) RunAnalyticsQueryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRunAnalyticsQueryRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RunAnalyticsQuery Run free-form analytics SQL
-//
-// Runs read-only SQL bounded to the caller's workspace. Supply project_id to restrict traces, spans, feedback scores and trace threads to one project, or omit it to cover the whole workspace. Experiments, experiment items and dataset items always cover the whole workspace. Returns 501 when Custom Charts or its public endpoints are not enabled.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/analytics-queries (the `RunAnalyticsQuery` operationId).
-func (c *Client) RunAnalyticsQuery(ctx context.Context, body RunAnalyticsQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRunAnalyticsQueryRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FindAnnotationQueues Find annotation queues
-//
-// Find annotation queues with filtering and sorting.
-//
-// Corresponds with GET /v1/private/annotation-queues (the `FindAnnotationQueues` operationId).
-func (c *Client) FindAnnotationQueues(ctx context.Context, params *FindAnnotationQueuesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindAnnotationQueuesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAnnotationQueueWithBody Create annotation queue
-//
-// Create annotation queue for human annotation workflows.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/annotation-queues (the `CreateAnnotationQueue` operationId).
-func (c *Client) CreateAnnotationQueueWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAnnotationQueueRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAnnotationQueue Create annotation queue
-//
-// Create annotation queue for human annotation workflows.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/annotation-queues (the `CreateAnnotationQueue` operationId).
-func (c *Client) CreateAnnotationQueue(ctx context.Context, body CreateAnnotationQueueJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAnnotationQueueRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAnnotationQueueBatchWithBody Create annotation queue batch
-//
-// Create multiple annotation queues for human annotation workflows.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/batch (the `CreateAnnotationQueueBatch` operationId).
-func (c *Client) CreateAnnotationQueueBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAnnotationQueueBatchRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAnnotationQueueBatch Create annotation queue batch
-//
-// Create multiple annotation queues for human annotation workflows.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/batch (the `CreateAnnotationQueueBatch` operationId).
-func (c *Client) CreateAnnotationQueueBatch(ctx context.Context, body CreateAnnotationQueueBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAnnotationQueueBatchRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAnnotationQueueBatchWithBody Delete annotation queue batch
-//
-// Delete multiple annotation queues by their IDs.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/delete (the `DeleteAnnotationQueueBatch` operationId).
-func (c *Client) DeleteAnnotationQueueBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAnnotationQueueBatchRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAnnotationQueueBatch Delete annotation queue batch
-//
-// Delete multiple annotation queues by their IDs.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/delete (the `DeleteAnnotationQueueBatch` operationId).
-func (c *Client) DeleteAnnotationQueueBatch(ctx context.Context, body DeleteAnnotationQueueBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAnnotationQueueBatchRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAnnotationQueueById Get annotation queue by id
-//
-// Corresponds with GET /v1/private/annotation-queues/{id} (the `GetAnnotationQueueById` operationId).
-func (c *Client) GetAnnotationQueueById(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAnnotationQueueByIdRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAnnotationQueueWithBody Update annotation queue
-//
-// Update annotation queue by id.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/private/annotation-queues/{id} (the `UpdateAnnotationQueue` operationId).
-func (c *Client) UpdateAnnotationQueueWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAnnotationQueueRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateAnnotationQueue Update annotation queue
-//
-// Update annotation queue by id.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/private/annotation-queues/{id} (the `UpdateAnnotationQueue` operationId).
-func (c *Client) UpdateAnnotationQueue(ctx context.Context, id openapi_types.UUID, body UpdateAnnotationQueueJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAnnotationQueueRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddItemsToAnnotationQueueWithBody Add items to annotation queue
-//
-// Add traces or threads to annotation queue.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/{id}/items/add (the `AddItemsToAnnotationQueue` operationId).
-func (c *Client) AddItemsToAnnotationQueueWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddItemsToAnnotationQueueRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddItemsToAnnotationQueue Add items to annotation queue
-//
-// Add traces or threads to annotation queue.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/{id}/items/add (the `AddItemsToAnnotationQueue` operationId).
-func (c *Client) AddItemsToAnnotationQueue(ctx context.Context, id openapi_types.UUID, body AddItemsToAnnotationQueueJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddItemsToAnnotationQueueRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveItemsFromAnnotationQueueWithBody Remove items from annotation queue
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/{id}/items/delete (the `RemoveItemsFromAnnotationQueue` operationId).
-func (c *Client) RemoveItemsFromAnnotationQueueWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveItemsFromAnnotationQueueRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveItemsFromAnnotationQueue Remove items from annotation queue
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/{id}/items/delete (the `RemoveItemsFromAnnotationQueue` operationId).
-func (c *Client) RemoveItemsFromAnnotationQueue(ctx context.Context, id openapi_types.UUID, body RemoveItemsFromAnnotationQueueJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveItemsFromAnnotationQueueRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SearchAnnotationQueueItemsWithBody Search annotation queue items
-//
-// Returns queue membership metadata — how each item got into the queue — for the given item ids. A lookup rather than a listing: the caller renders the items table from the traces or threads API with its own sort and filters, so it asks for exactly the ids it is displaying. Ids that are not in the queue are omitted.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/{id}/items/search (the `SearchAnnotationQueueItems` operationId).
-func (c *Client) SearchAnnotationQueueItemsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSearchAnnotationQueueItemsRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SearchAnnotationQueueItems Search annotation queue items
-//
-// Returns queue membership metadata — how each item got into the queue — for the given item ids. A lookup rather than a listing: the caller renders the items table from the traces or threads API with its own sort and filters, so it asks for exactly the ids it is displaying. Ids that are not in the queue are omitted.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/annotation-queues/{id}/items/search (the `SearchAnnotationQueueItems` operationId).
-func (c *Client) SearchAnnotationQueueItems(ctx context.Context, id openapi_types.UUID, body SearchAnnotationQueueItemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSearchAnnotationQueueItemsRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// LockAnnotationQueueItem Create or extend annotation queue item lock
-//
-// # Claim an annotation queue item for the current user, or extend an existing lock
-//
-// Corresponds with PUT /v1/private/annotation-queues/{queueId}/items/{itemId}/lock (the `LockAnnotationQueueItem` operationId).
-func (c *Client) LockAnnotationQueueItem(ctx context.Context, queueId openapi_types.UUID, itemId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewLockAnnotationQueueItemRequest(c.Server, queueId, itemId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAnnotationQueueLocks Get all active locks for an annotation queue
-//
-// Returns lock status for all actively locked items in the queue.
-//
-// Corresponds with GET /v1/private/annotation-queues/{queueId}/locks (the `GetAnnotationQueueLocks` operationId).
-func (c *Client) GetAnnotationQueueLocks(ctx context.Context, queueId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAnnotationQueueLocksRequest(c.Server, queueId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StoreAssertionsBatchWithBody Batch ingestion of assertion results
-//
-// Batch ingestion of assertion results for traces or spans.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v1/private/assertion-results (the `StoreAssertionsBatch` operationId).
-func (c *Client) StoreAssertionsBatchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStoreAssertionsBatchRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StoreAssertionsBatch Batch ingestion of assertion results
-//
-// Batch ingestion of assertion results for traces or spans.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v1/private/assertion-results (the `StoreAssertionsBatch` operationId).
-func (c *Client) StoreAssertionsBatch(ctx context.Context, body StoreAssertionsBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStoreAssertionsBatchRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAttachmentsWithBody Delete attachments
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/attachment/delete (the `DeleteAttachments` operationId).
-func (c *Client) DeleteAttachmentsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAttachmentsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAttachments Delete attachments
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/attachment/delete (the `DeleteAttachments` operationId).
-func (c *Client) DeleteAttachments(ctx context.Context, body DeleteAttachmentsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAttachmentsRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DownloadAttachment Download attachment from MinIO
-//
-// Corresponds with GET /v1/private/attachment/download (the `DownloadAttachment` operationId).
-func (c *Client) DownloadAttachment(ctx context.Context, params *DownloadAttachmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDownloadAttachmentRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AttachmentList Attachments list for entity
-//
-// Corresponds with GET /v1/private/attachment/list (the `AttachmentList` operationId).
-func (c *Client) AttachmentList(ctx context.Context, params *AttachmentListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAttachmentListRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UploadAttachmentWithBody Upload attachment to MinIO
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v1/private/attachment/upload (the `UploadAttachment` operationId).
-func (c *Client) UploadAttachmentWithBody(ctx context.Context, params *UploadAttachmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadAttachmentRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CompleteMultiPartUploadWithBody Complete multipart attachment upload
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/attachment/upload-complete (the `CompleteMultiPartUpload` operationId).
-func (c *Client) CompleteMultiPartUploadWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCompleteMultiPartUploadRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CompleteMultiPartUpload Complete multipart attachment upload
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/private/attachment/upload-complete (the `CompleteMultiPartUpload` operationId).
-func (c *Client) CompleteMultiPartUpload(ctx context.Context, body CompleteMultiPartUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCompleteMultiPartUploadRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StartMultiPartUploadWithBody Start multipart attachment upload
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/private/attachment/upload-start (the `StartMultiPartUpload` operationId).
-func (c *Client) StartMultiPartUploadWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStartMultiPartUploadRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}

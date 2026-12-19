@@ -7878,7 +7878,7 @@ type CustomModelPriceResolution struct {
 	// RowProviders For a model with no provider and no price: the providers of the organization's rows for it, which only spans with that provider use; absent otherwise
 	RowProviders *[]string `json:"row_providers,omitempty"`
 
-	// UnitLines What each custom rate added; absent when none applied
+	// UnitLines What each custom rate billed; absent when none applied
 	UnitLines *[]CustomModelPriceUnitLine `json:"unit_lines,omitempty"`
 }
 
@@ -7949,9 +7949,9 @@ type CustomModelPriceRowRef struct {
 	Provider *string `json:"provider,omitempty"`
 }
 
-// CustomModelPriceUnitLine What one of the organization's custom rates added on top of the token cost
+// CustomModelPriceUnitLine What one of the organization's custom rates billed. A rate on a built-in token slice (audio_input_tokens, audio_output_tokens, reasoning_tokens) bills tokens the input or output already count, so its cost is part of the token cost; every other rate bills on top of it
 type CustomModelPriceUnitLine struct {
-	// Amount The amount the usage carries under the key
+	// Amount The amount billed at the rate: the usage's count under the key, or for a built-in token slice the tokens split out of the input or output
 	Amount *int64 `json:"amount,omitempty"`
 
 	// Cost amount × rate ÷ rate_per, in USD

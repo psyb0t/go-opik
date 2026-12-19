@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.15.1, 2026-12-19
+
+- Updated the doc comments on `CustomModelPriceResolution.UnitLines`, `CustomModelPriceUnitLine` and `CustomModelPriceUnitLine.Amount`. A custom rate now "billed" an amount, not "added" it. A rate on a built-in token slice (`audio_input_tokens`, `audio_output_tokens`, `reasoning_tokens`) bills tokens the input or output already count, so its cost is part of the token cost. Every other rate bills on top of it. No code or signature changes.
+
 ## v0.15.0, 2026-12-18
 
 - Added evaluation starter methods on `Client` and `ClientWithResponses`: `GetEvaluationStarters` (`GET /v1/private/evaluation-starters`), `StartEvaluationStarterBuild` and `StartEvaluationStarterBuildWithBody` (`POST /v1/private/evaluation-starters/builds`), `GetEvaluationStarterBuild` (`GET /v1/private/evaluation-starters/builds/{id}`), `CreateFromEvaluationStarterProposal` and `CreateFromEvaluationStarterProposalWithBody` (`POST /v1/private/evaluation-starters/proposals`), `DismissEvaluationStarters` (`PUT .../dismissal`) and `UndoEvaluationStartersDismissal` (`DELETE .../dismissal`). Each has a `WithResponse` form.

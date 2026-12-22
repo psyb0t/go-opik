@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.16.0, 2026-12-22
+
+- Changed `ServiceTogglesConfig.SpanUserDefinedMetricPythonEnabled` and `ServiceTogglesConfig.TraceThreadPythonEvaluatorEnabled` from `bool` to `*bool`. Both are now optional and omitted from JSON when nil. Callers that read or set them must change their code.
+- Added `OpikConnectEnabled` and `OptimizationStudioRunsEnabled` (`bool`) to `ServiceTogglesConfig`.
+
 ## v0.15.1, 2026-12-19
 
 - Updated the doc comments on `CustomModelPriceResolution.UnitLines`, `CustomModelPriceUnitLine` and `CustomModelPriceUnitLine.Amount`. A custom rate now "billed" an amount, not "added" it. A rate on a built-in token slice (`audio_input_tokens`, `audio_output_tokens`, `reasoning_tokens`) bills tokens the input or output already count, so its cost is part of the token cost. Every other rate bills on top of it. No code or signature changes.

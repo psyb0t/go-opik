@@ -11316,12 +11316,14 @@ type ServiceTogglesConfig struct {
 	OpenaiProviderEnabled              bool    `json:"openaiProviderEnabled"`
 	OpenrouterProviderEnabled          bool    `json:"openrouterProviderEnabled"`
 	OpikAIEnabled                      bool    `json:"opikAIEnabled"`
+	OpikConnectEnabled                 bool    `json:"opikConnectEnabled"`
+	OptimizationStudioRunsEnabled      bool    `json:"optimizationStudioRunsEnabled"`
 	ProjectHomepageEnabled             bool    `json:"projectHomepageEnabled"`
 	PythonEvaluatorEnabled             bool    `json:"pythonEvaluatorEnabled"`
 	SpanLlmAsJudgeEnabled              bool    `json:"spanLlmAsJudgeEnabled"`
-	SpanUserDefinedMetricPythonEnabled bool    `json:"spanUserDefinedMetricPythonEnabled"`
+	SpanUserDefinedMetricPythonEnabled *bool   `json:"spanUserDefinedMetricPythonEnabled,omitempty"`
 	TopicsEnabled                      *bool   `json:"topicsEnabled,omitempty"`
-	TraceThreadPythonEvaluatorEnabled  bool    `json:"traceThreadPythonEvaluatorEnabled"`
+	TraceThreadPythonEvaluatorEnabled  *bool   `json:"traceThreadPythonEvaluatorEnabled,omitempty"`
 	VertexaiProviderEnabled            bool    `json:"vertexaiProviderEnabled"`
 	WelcomeWizardEnabled               bool    `json:"welcomeWizardEnabled"`
 }
